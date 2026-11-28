@@ -1,0 +1,1 @@
+{"business": {"A": 6, "B": 8, "C": 29, "D": 0}, "numeric": {"A": 6, "B": 8, "C": 0, "D": 29}, "previous_release": {"B": 8, "C": 8, "D": 21, "A": 6}, "surface_AB_pct": "32.55813953488372093023255814", "business_pass_pct": "100", "production_reruns": 7, "retained_productions": 36, "counterfactual_reruns": 7, "rules": {"数值": 14, "C-3": 21, "C-2": 2, "C-1": 6}}

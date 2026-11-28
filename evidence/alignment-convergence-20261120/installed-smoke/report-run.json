@@ -1,0 +1,629 @@
+{
+  "generated_at": "2026-11-21T01:59:49+0800",
+  "summary": {
+    "tag": "run",
+    "start": "2012-01-04",
+    "end": "2012-01-11",
+    "sessions": 6,
+    "requested_sessions": 6,
+    "run_complete": true,
+    "failure": null,
+    "fills": 3,
+    "unknown_execution_days": 0,
+    "elapsed_seconds": 3.3,
+    "kdj_mode": "window_restart_50",
+    "corporate_events": [],
+    "account_id": "rebuild-08e68dc9b467c6ee",
+    "exit_reasons": {
+      "none": 12
+    },
+    "exit_unknown": {},
+    "corporate_deferred_sessions": 0,
+    "rule_deferred_sessions": 0,
+    "exit_policy": "frozen_close",
+    "exit_deferred_resume": 0,
+    "rule_changes": []
+  },
+  "metrics": {
+    "sessions": 6,
+    "start": "2012-01-04",
+    "end": "2012-01-11",
+    "initial": 1000000.0,
+    "final": 1065370.36,
+    "total_return": 0.06537036000000018,
+    "cagr": 26.22341112718967,
+    "max_drawdown": 0.007844153552970412,
+    "volatility": 0.30400237476431563,
+    "sharpe": 10.618786035015255,
+    "positive_days": 3,
+    "negative_days": 2,
+    "trades": 3,
+    "buy_trades": 3,
+    "sell_trades": 0,
+    "closed_positions": 0,
+    "winning_positions": 0,
+    "win_rate": null,
+    "win_rate_rule": "closed_position_net_pnl_v1",
+    "position_grouping": "acquisition_lot_with_bonus_and_exchange_descendants_v2",
+    "fill_model": "capped",
+    "participation": "1",
+    "exit_policy": "frozen_close",
+    "dividend_tax": "jq",
+    "quantity_mode": "jq_100",
+    "liquidity_capped_orders": 0,
+    "liquidity_deferred_shares": 0,
+    "equity_unknown_days": 0,
+    "equity_unknown_first": null,
+    "metric_definition_version": "daily-research-metrics-v1",
+    "calmar": 3343.051732746796,
+    "payoff_ratio": null,
+    "profit_factor": null,
+    "average_holding_sessions": null,
+    "annual_two_way_turnover": 36.487253598078,
+    "total_transaction_fees": "89.64",
+    "total_dividend_tax": "0",
+    "fees_to_positive_gross_profit": 0.0013693858845096243,
+    "annual": [
+      {
+        "year": "2012",
+        "start": "2012-01-04",
+        "end": "2012-01-11",
+        "sessions": 6,
+        "initial": 1000000.0,
+        "final": 1065370.36,
+        "total_return": 0.06537036000000018,
+        "max_drawdown": 0.007844153552970412
+      }
+    ],
+    "continuous_account_segments": [
+      {
+        "label": "截至2021年",
+        "start": "2012-01-04",
+        "end": "2012-01-11",
+        "sessions": 6,
+        "initial": 1000000.0,
+        "final": 1065370.36,
+        "total_return": 0.06537036000000018,
+        "max_drawdown": 0.007844153552970412
+      },
+      {
+        "label": "2022年起",
+        "sessions": 0,
+        "total_return": null,
+        "max_drawdown": null
+      }
+    ],
+    "definitions": {
+      "calmar": "日历日年化收益 / 最大回撤；回撤为零时不适用",
+      "payoff_ratio": "已平仓盈利持仓平均盈利 / 已平仓亏损持仓平均亏损绝对值；缺任一类时不适用",
+      "holding_sessions": "买入至最后卖出经过的交易日数；不含买入日",
+      "turnover": "买卖成交额之和 / 日均权益 × 252 / 交易日数（双边）",
+      "segments": "沿用连续账户；分段起始资产为上一段期末资产",
+      "fees_ratio": "费用 / 扣费前盈利；扣费前盈利非正时不适用"
+    },
+    "research_label": "最新历史序列探索；模拟账户，不是券商到账认证",
+    "benchmark_summaries": {
+      "CSI300": {
+        "status": "known",
+        "reason": null,
+        "versions": [
+          {
+            "series_id": "CSI300",
+            "status": "known",
+            "reason": null,
+            "kind": "price_index",
+            "version": "original-5136d1ce9012ee4d74612cb286115fe841e2048ddf5a61a1f83452234f33d816",
+            "source_refs": [
+              "1f478fb79d3a9fa10eec830c1be32d82675e0cffb27503509864c041a8bf4be8",
+              "36c0ee10d2c2c4804c3306b08d4e5e16b32476dbd5540b535c043d24bd28c36d"
+            ],
+            "baseline_date": "2011-12-30",
+            "start_date": "2012-01-04",
+            "end_date": "2012-01-11",
+            "period_count": 6,
+            "net_return": "0.038310266005383371231789344",
+            "annualized_return": 3.849982997019249,
+            "account_net_return": "0.06537036",
+            "excess_return": "0.027060093994616628768210656",
+            "daily": [
+              {
+                "date": "2012-01-04",
+                "close": "2298.753",
+                "return": "-0.0200316147300086710303179122",
+                "cumulative_return": "-0.0200316147300086710303179122"
+              },
+              {
+                "date": "2012-01-05",
+                "close": "2276.385",
+                "return": "-0.0097304930107758423806298458",
+                "cumulative_return": "-0.0295671902536596096245878703"
+              },
+              {
+                "date": "2012-01-06",
+                "close": "2290.601",
+                "return": "0.006244989314197730173059478",
+                "cumulative_return": "-0.0235068477266468349886730936"
+              },
+              {
+                "date": "2012-01-09",
+                "close": "2368.57",
+                "return": "0.034038664961728384821276163",
+                "cumulative_return": "0.009731675521007851673372434"
+              },
+              {
+                "date": "2012-01-10",
+                "close": "2447.349",
+                "return": "0.033260152750393697463026214",
+                "cumulative_return": "0.043315505285747537452967973"
+              },
+              {
+                "date": "2012-01-11",
+                "close": "2435.608",
+                "return": "-0.0047974359194377262907742214",
+                "cumulative_return": "0.038310266005383371231789344"
+              }
+            ],
+            "scope": "observed_account_dates_only",
+            "content_sha256": "df02989453a84a99d676ada51640ee0afb0fa9aed2948a0376f3f1c124cb87e5",
+            "annualized_return_reason": null,
+            "comparison_status": "known",
+            "dividend_basis": "原始价格指数，不推算分红再投资",
+            "title": "沪深300价格指数"
+          },
+          {
+            "series_id": "CSI300",
+            "status": "known",
+            "reason": null,
+            "kind": "total_return",
+            "version": "original-f478009df61216f103e8b5c46c3a5d1628b0ddfd41c17fcc7cc28a89cac4e0ed",
+            "source_refs": [
+              "8fdfa4ae1afe407d44b852756485b94c1180b5fa7c504ec3e7020259d3324f23"
+            ],
+            "baseline_date": "2011-12-30",
+            "start_date": "2012-01-04",
+            "end_date": "2012-01-11",
+            "period_count": 6,
+            "net_return": "0.038311375481261173023096555",
+            "annualized_return": 3.8502006625880227,
+            "account_net_return": "0.06537036",
+            "excess_return": "0.027058984518738826976903445",
+            "daily": [
+              {
+                "date": "2012-01-04",
+                "close": "2461.32",
+                "return": "-0.0200308166409861325115562404",
+                "cumulative_return": "-0.0200308166409861325115562404"
+              },
+              {
+                "date": "2012-01-05",
+                "close": "2437.37",
+                "return": "-0.0097305510864089187915427494",
+                "cumulative_return": "-0.0295664568427674458419432799"
+              },
+              {
+                "date": "2012-01-06",
+                "close": "2452.59",
+                "return": "0.006244435600667933058993916",
+                "cumulative_return": "-0.0235066470777941018382484681"
+              },
+              {
+                "date": "2012-01-09",
+                "close": "2536.075",
+                "return": "0.034039525562772416098899531",
+                "cumulative_return": "0.009732723370878672415921135"
+              },
+              {
+                "date": "2012-01-10",
+                "close": "2620.425",
+                "return": "0.033260057372120304013091095",
+                "cumulative_return": "0.043316491680701377193296783"
+              },
+              {
+                "date": "2012-01-11",
+                "close": "2607.854",
+                "return": "-0.0047973134129005791045345698",
+                "cumulative_return": "0.038311375481261173023096555"
+              }
+            ],
+            "scope": "observed_account_dates_only",
+            "content_sha256": "3d9b3998acaf231cdb0941638b307c4bdef56d66bcfb2cd912002ad362ee0449",
+            "annualized_return_reason": null,
+            "comparison_status": "known",
+            "dividend_basis": "使用已登记全收益指数原始序列，不由价格指数自行补造股息",
+            "title": "沪深300全收益指数"
+          }
+        ],
+        "missing_kinds": [],
+        "unavailable_kinds": []
+      },
+      "CSI_ALL": {
+        "status": "known",
+        "reason": null,
+        "versions": [
+          {
+            "series_id": "CSI_ALL",
+            "status": "known",
+            "reason": null,
+            "kind": "price_index",
+            "version": "original-84d6a78399bc8e77f2bf8b438eb4c08f02959e0590fa2fe4c92a5c51e298811c",
+            "source_refs": [
+              "a58c9dcb3d68559598b7cd337d89669b1392a93f4e1bac89ccf89f18c437995e",
+              "c5ccf80deefe9d70c67c11cd22813b48bc2849f3c2a94afa1233781a9c490f28"
+            ],
+            "baseline_date": "2011-12-30",
+            "start_date": "2012-01-04",
+            "end_date": "2012-01-11",
+            "period_count": 6,
+            "net_return": "0.029835925041464667843384688",
+            "annualized_return": 2.437617781125375,
+            "account_net_return": "0.06537036",
+            "excess_return": "0.035534434958535332156615312",
+            "daily": [
+              {
+                "date": "2012-01-04",
+                "close": "2571.951",
+                "return": "-0.0218289940430076364968184116",
+                "cumulative_return": "-0.0218289940430076364968184116"
+              },
+              {
+                "date": "2012-01-05",
+                "close": "2513.699",
+                "return": "-0.0226489540430591407068019570",
+                "cumulative_return": "-0.0439835442031804854969693996"
+              },
+              {
+                "date": "2012-01-06",
+                "close": "2527.247",
+                "return": "0.005389666781901890401356726",
+                "cumulative_return": "-0.0388309340684207904091776399"
+              },
+              {
+                "date": "2012-01-09",
+                "close": "2619.638",
+                "return": "0.036557962082851418955092241",
+                "cumulative_return": "-0.0036925518008844020967943752"
+              },
+              {
+                "date": "2012-01-10",
+                "close": "2713.529",
+                "return": "0.035841211648326982583089725",
+                "cumulative_return": "0.032016314316824671677036161"
+              },
+              {
+                "date": "2012-01-11",
+                "close": "2707.796",
+                "return": "-0.0021127469063348871524866696",
+                "cumulative_return": "0.029835925041464667843384688"
+              }
+            ],
+            "scope": "observed_account_dates_only",
+            "content_sha256": "9ebe5f04c0163fbe58399e336238779a213c1abc6358fc86fbc0db69b2fdd08a",
+            "annualized_return_reason": null,
+            "comparison_status": "known",
+            "dividend_basis": "原始价格指数，不推算分红再投资",
+            "title": "中证全指价格指数"
+          },
+          {
+            "series_id": "CSI_ALL",
+            "status": "known",
+            "reason": null,
+            "kind": "total_return",
+            "version": "original-7beaa748e640d24f252946d53d157577e0906fb71a32e71c9702d6e80192f2aa",
+            "source_refs": [
+              "ee2e6b3fe3a935ce4aad82294bf1755242de4c44907795f02f3f6c02a8fdd2bc"
+            ],
+            "baseline_date": "2011-12-30",
+            "start_date": "2012-01-04",
+            "end_date": "2012-01-11",
+            "period_count": 6,
+            "net_return": "0.029835752212389380530973451",
+            "annualized_return": 2.437593551084219,
+            "account_net_return": "0.06537036",
+            "excess_return": "0.035534607787610619469026549",
+            "daily": [
+              {
+                "date": "2012-01-04",
+                "close": "2763.33",
+                "return": "-0.0218300884955752212389380531",
+                "cumulative_return": "-0.0218300884955752212389380531"
+              },
+              {
+                "date": "2012-01-05",
+                "close": "2700.75",
+                "return": "-0.0226465894410005319668660638",
+                "cumulative_return": "-0.0439823008849557522123893805"
+              },
+              {
+                "date": "2012-01-06",
+                "close": "2715.3",
+                "return": "0.005387392391002499305748403",
+                "cumulative_return": "-0.0388318584070796460176991150"
+              },
+              {
+                "date": "2012-01-09",
+                "close": "2814.567",
+                "return": "0.036558391337973704563031709",
+                "cumulative_return": "-0.0036930973451327433628318584"
+              },
+              {
+                "date": "2012-01-10",
+                "close": "2915.445",
+                "return": "0.035841392299419413359141921",
+                "cumulative_return": "0.032015929203539823008849558"
+              },
+              {
+                "date": "2012-01-11",
+                "close": "2909.286",
+                "return": "-0.0021125419961618209227064822",
+                "cumulative_return": "0.029835752212389380530973451"
+              }
+            ],
+            "scope": "observed_account_dates_only",
+            "content_sha256": "efce2f22c36853f45731298944053ff75b3ca2a7922057f7bf502525f48b33cf",
+            "annualized_return_reason": null,
+            "comparison_status": "known",
+            "dividend_basis": "使用已登记全收益指数原始序列，不由价格指数自行补造股息",
+            "title": "中证全指全收益指数"
+          }
+        ],
+        "missing_kinds": [],
+        "unavailable_kinds": []
+      }
+    },
+    "benchmark_comparisons": [
+      {
+        "series_id": "CSI300",
+        "status": "known",
+        "reason": null,
+        "kind": "price_index",
+        "version": "original-5136d1ce9012ee4d74612cb286115fe841e2048ddf5a61a1f83452234f33d816",
+        "source_refs": [
+          "1f478fb79d3a9fa10eec830c1be32d82675e0cffb27503509864c041a8bf4be8",
+          "36c0ee10d2c2c4804c3306b08d4e5e16b32476dbd5540b535c043d24bd28c36d"
+        ],
+        "baseline_date": "2011-12-30",
+        "start_date": "2012-01-04",
+        "end_date": "2012-01-11",
+        "period_count": 6,
+        "net_return": "0.038310266005383371231789344",
+        "annualized_return": 3.849982997019249,
+        "account_net_return": "0.06537036",
+        "excess_return": "0.027060093994616628768210656",
+        "daily": [
+          {
+            "date": "2012-01-04",
+            "close": "2298.753",
+            "return": "-0.0200316147300086710303179122",
+            "cumulative_return": "-0.0200316147300086710303179122"
+          },
+          {
+            "date": "2012-01-05",
+            "close": "2276.385",
+            "return": "-0.0097304930107758423806298458",
+            "cumulative_return": "-0.0295671902536596096245878703"
+          },
+          {
+            "date": "2012-01-06",
+            "close": "2290.601",
+            "return": "0.006244989314197730173059478",
+            "cumulative_return": "-0.0235068477266468349886730936"
+          },
+          {
+            "date": "2012-01-09",
+            "close": "2368.57",
+            "return": "0.034038664961728384821276163",
+            "cumulative_return": "0.009731675521007851673372434"
+          },
+          {
+            "date": "2012-01-10",
+            "close": "2447.349",
+            "return": "0.033260152750393697463026214",
+            "cumulative_return": "0.043315505285747537452967973"
+          },
+          {
+            "date": "2012-01-11",
+            "close": "2435.608",
+            "return": "-0.0047974359194377262907742214",
+            "cumulative_return": "0.038310266005383371231789344"
+          }
+        ],
+        "scope": "observed_account_dates_only",
+        "content_sha256": "df02989453a84a99d676ada51640ee0afb0fa9aed2948a0376f3f1c124cb87e5",
+        "annualized_return_reason": null,
+        "comparison_status": "known",
+        "dividend_basis": "原始价格指数，不推算分红再投资",
+        "title": "沪深300价格指数"
+      },
+      {
+        "series_id": "CSI300",
+        "status": "known",
+        "reason": null,
+        "kind": "total_return",
+        "version": "original-f478009df61216f103e8b5c46c3a5d1628b0ddfd41c17fcc7cc28a89cac4e0ed",
+        "source_refs": [
+          "8fdfa4ae1afe407d44b852756485b94c1180b5fa7c504ec3e7020259d3324f23"
+        ],
+        "baseline_date": "2011-12-30",
+        "start_date": "2012-01-04",
+        "end_date": "2012-01-11",
+        "period_count": 6,
+        "net_return": "0.038311375481261173023096555",
+        "annualized_return": 3.8502006625880227,
+        "account_net_return": "0.06537036",
+        "excess_return": "0.027058984518738826976903445",
+        "daily": [
+          {
+            "date": "2012-01-04",
+            "close": "2461.32",
+            "return": "-0.0200308166409861325115562404",
+            "cumulative_return": "-0.0200308166409861325115562404"
+          },
+          {
+            "date": "2012-01-05",
+            "close": "2437.37",
+            "return": "-0.0097305510864089187915427494",
+            "cumulative_return": "-0.0295664568427674458419432799"
+          },
+          {
+            "date": "2012-01-06",
+            "close": "2452.59",
+            "return": "0.006244435600667933058993916",
+            "cumulative_return": "-0.0235066470777941018382484681"
+          },
+          {
+            "date": "2012-01-09",
+            "close": "2536.075",
+            "return": "0.034039525562772416098899531",
+            "cumulative_return": "0.009732723370878672415921135"
+          },
+          {
+            "date": "2012-01-10",
+            "close": "2620.425",
+            "return": "0.033260057372120304013091095",
+            "cumulative_return": "0.043316491680701377193296783"
+          },
+          {
+            "date": "2012-01-11",
+            "close": "2607.854",
+            "return": "-0.0047973134129005791045345698",
+            "cumulative_return": "0.038311375481261173023096555"
+          }
+        ],
+        "scope": "observed_account_dates_only",
+        "content_sha256": "3d9b3998acaf231cdb0941638b307c4bdef56d66bcfb2cd912002ad362ee0449",
+        "annualized_return_reason": null,
+        "comparison_status": "known",
+        "dividend_basis": "使用已登记全收益指数原始序列，不由价格指数自行补造股息",
+        "title": "沪深300全收益指数"
+      },
+      {
+        "series_id": "CSI_ALL",
+        "status": "known",
+        "reason": null,
+        "kind": "price_index",
+        "version": "original-84d6a78399bc8e77f2bf8b438eb4c08f02959e0590fa2fe4c92a5c51e298811c",
+        "source_refs": [
+          "a58c9dcb3d68559598b7cd337d89669b1392a93f4e1bac89ccf89f18c437995e",
+          "c5ccf80deefe9d70c67c11cd22813b48bc2849f3c2a94afa1233781a9c490f28"
+        ],
+        "baseline_date": "2011-12-30",
+        "start_date": "2012-01-04",
+        "end_date": "2012-01-11",
+        "period_count": 6,
+        "net_return": "0.029835925041464667843384688",
+        "annualized_return": 2.437617781125375,
+        "account_net_return": "0.06537036",
+        "excess_return": "0.035534434958535332156615312",
+        "daily": [
+          {
+            "date": "2012-01-04",
+            "close": "2571.951",
+            "return": "-0.0218289940430076364968184116",
+            "cumulative_return": "-0.0218289940430076364968184116"
+          },
+          {
+            "date": "2012-01-05",
+            "close": "2513.699",
+            "return": "-0.0226489540430591407068019570",
+            "cumulative_return": "-0.0439835442031804854969693996"
+          },
+          {
+            "date": "2012-01-06",
+            "close": "2527.247",
+            "return": "0.005389666781901890401356726",
+            "cumulative_return": "-0.0388309340684207904091776399"
+          },
+          {
+            "date": "2012-01-09",
+            "close": "2619.638",
+            "return": "0.036557962082851418955092241",
+            "cumulative_return": "-0.0036925518008844020967943752"
+          },
+          {
+            "date": "2012-01-10",
+            "close": "2713.529",
+            "return": "0.035841211648326982583089725",
+            "cumulative_return": "0.032016314316824671677036161"
+          },
+          {
+            "date": "2012-01-11",
+            "close": "2707.796",
+            "return": "-0.0021127469063348871524866696",
+            "cumulative_return": "0.029835925041464667843384688"
+          }
+        ],
+        "scope": "observed_account_dates_only",
+        "content_sha256": "9ebe5f04c0163fbe58399e336238779a213c1abc6358fc86fbc0db69b2fdd08a",
+        "annualized_return_reason": null,
+        "comparison_status": "known",
+        "dividend_basis": "原始价格指数，不推算分红再投资",
+        "title": "中证全指价格指数"
+      },
+      {
+        "series_id": "CSI_ALL",
+        "status": "known",
+        "reason": null,
+        "kind": "total_return",
+        "version": "original-7beaa748e640d24f252946d53d157577e0906fb71a32e71c9702d6e80192f2aa",
+        "source_refs": [
+          "ee2e6b3fe3a935ce4aad82294bf1755242de4c44907795f02f3f6c02a8fdd2bc"
+        ],
+        "baseline_date": "2011-12-30",
+        "start_date": "2012-01-04",
+        "end_date": "2012-01-11",
+        "period_count": 6,
+        "net_return": "0.029835752212389380530973451",
+        "annualized_return": 2.437593551084219,
+        "account_net_return": "0.06537036",
+        "excess_return": "0.035534607787610619469026549",
+        "daily": [
+          {
+            "date": "2012-01-04",
+            "close": "2763.33",
+            "return": "-0.0218300884955752212389380531",
+            "cumulative_return": "-0.0218300884955752212389380531"
+          },
+          {
+            "date": "2012-01-05",
+            "close": "2700.75",
+            "return": "-0.0226465894410005319668660638",
+            "cumulative_return": "-0.0439823008849557522123893805"
+          },
+          {
+            "date": "2012-01-06",
+            "close": "2715.3",
+            "return": "0.005387392391002499305748403",
+            "cumulative_return": "-0.0388318584070796460176991150"
+          },
+          {
+            "date": "2012-01-09",
+            "close": "2814.567",
+            "return": "0.036558391337973704563031709",
+            "cumulative_return": "-0.0036930973451327433628318584"
+          },
+          {
+            "date": "2012-01-10",
+            "close": "2915.445",
+            "return": "0.035841392299419413359141921",
+            "cumulative_return": "0.032015929203539823008849558"
+          },
+          {
+            "date": "2012-01-11",
+            "close": "2909.286",
+            "return": "-0.0021125419961618209227064822",
+            "cumulative_return": "0.029835752212389380530973451"
+          }
+        ],
+        "scope": "observed_account_dates_only",
+        "content_sha256": "efce2f22c36853f45731298944053ff75b3ca2a7922057f7bf502525f48b33cf",
+        "annualized_return_reason": null,
+        "comparison_status": "known",
+        "dividend_basis": "使用已登记全收益指数原始序列，不由价格指数自行补造股息",
+        "title": "中证全指全收益指数"
+      }
+    ],
+    "benchmark_gaps": [],
+    "benchmark_definition": "以前一交易日收盘为起点；累计超额为账户累计收益减指数累计收益。价格与全收益分别比较。"
+  },
+  "elapsed_seconds": 20.1
+}

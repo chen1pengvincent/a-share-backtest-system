@@ -1,0 +1,77 @@
+{
+  "dividend_receipts_scanned": 5519,
+  "matching_raw_rows": [
+    {
+      "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/provider-ledgers/cn-historical-a-2012-through-latest-20261011/receipts/25410.json",
+      "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/provider-ledgers/cn-historical-a-2012-through-latest-20261011/bodies/59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42.bin",
+      "body_sha256": "59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42",
+      "hash_matches": true,
+      "row_index": 11,
+      "rows_in_response": 31,
+      "raw_row": {
+        "ts_code": "688339.SH",
+        "end_date": "20231231",
+        "ann_date": "20240629",
+        "div_proc": "实施",
+        "stk_div": 0.4,
+        "stk_bo_rate": null,
+        "stk_co_rate": 0.4,
+        "cash_div": null,
+        "cash_div_tax": null,
+        "record_date": "20240719",
+        "ex_date": "20240722",
+        "pay_date": null,
+        "div_listdate": "20240722",
+        "imp_ann_date": "20240712"
+      }
+    },
+    {
+      "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/provider-ledgers/cn-historical-a-2012-through-latest-20261011/receipts/25410.json",
+      "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/provider-ledgers/cn-historical-a-2012-through-latest-20261011/bodies/59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42.bin",
+      "body_sha256": "59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42",
+      "hash_matches": true,
+      "row_index": 16,
+      "rows_in_response": 31,
+      "raw_row": {
+        "ts_code": "688339.SH",
+        "end_date": "20221231",
+        "ann_date": "20230617",
+        "div_proc": "实施",
+        "stk_div": 0.4,
+        "stk_bo_rate": null,
+        "stk_co_rate": 0.4,
+        "cash_div": null,
+        "cash_div_tax": null,
+        "record_date": "20230704",
+        "ex_date": "20230705",
+        "pay_date": null,
+        "div_listdate": "20230705",
+        "imp_ann_date": "20230629"
+      }
+    },
+    {
+      "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/provider-ledgers/cn-historical-a-2012-through-latest-20261011/receipts/21901.json",
+      "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/provider-ledgers/cn-historical-a-2012-through-latest-20261011/bodies/15be278b569302dfb16352ca1f09ec439c476df184a02c762c3f2b363891b851.bin",
+      "body_sha256": "15be278b569302dfb16352ca1f09ec439c476df184a02c762c3f2b363891b851",
+      "hash_matches": true,
+      "row_index": 4,
+      "rows_in_response": 37,
+      "raw_row": {
+        "ts_code": "002943.SZ",
+        "end_date": "20251231",
+        "ann_date": "20260529",
+        "div_proc": "实施",
+        "stk_div": 0.3,
+        "stk_bo_rate": null,
+        "stk_co_rate": 0.3,
+        "cash_div": null,
+        "cash_div_tax": null,
+        "record_date": "20260605",
+        "ex_date": "20260608",
+        "pay_date": null,
+        "div_listdate": "20260608",
+        "imp_ann_date": "20260602"
+      }
+    }
+  ]
+}

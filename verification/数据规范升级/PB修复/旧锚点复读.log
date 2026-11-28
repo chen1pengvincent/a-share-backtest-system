@@ -1,0 +1,2 @@
+{'old_manifest': '54cfcc457e4967bb0e97a0dc815fcd48cfa266dd7acc437af7b9ba999dc49015', 'new_manifest': '0e344f21cb08f01d6a6dfb6db87f27cdbbe10e6c4580c5020f8385d030b3825a', 'first_added': '2026-10-12', 'old_anchor_conflicts': 28, 'unresolved_prior_codes': 0, 'actual_same_day_conflicts': 0, 'prior_missing': 863, 'prior_still_missing': 0, 'all_added_missing': 0, 'historical_all_missing': 14048, 'historical_old_missing': 2034, 'all_traded_missing': 0}
+14048 {'全窗无锚': 1431, '首个锚前': 12152, '末个锚后': 3, '两个有效锚间': 462}

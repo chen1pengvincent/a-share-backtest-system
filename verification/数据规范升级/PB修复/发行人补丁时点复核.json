@@ -1,0 +1,13 @@
+{
+  "input_versions": 1302,
+  "missing_from_active_latest_report_timeline": [
+    [
+      "600021.SH",
+      "20181231",
+      "20190425",
+      "20190331",
+      "20190425"
+    ]
+  ],
+  "matched_active_unique": 1301
+}

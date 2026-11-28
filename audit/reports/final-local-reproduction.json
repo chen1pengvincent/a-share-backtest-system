@@ -1,0 +1,25 @@
+{
+  "source_changed": [
+    "audit/rebuild/acceptance.py: verify all evidence files and position grouping"
+  ],
+  "daily_records_exact": true,
+  "trade_financial_fields_exact": true,
+  "trade_financial_fields": [
+    "date",
+    "security_id",
+    "side",
+    "quantity",
+    "open_price",
+    "fill_price",
+    "notional",
+    "fees",
+    "execution_rule",
+    "rule_evidence",
+    "strategy_version",
+    "exit_version"
+  ],
+  "sessions": 810,
+  "fills": 731,
+  "previous_run_manifest_sha256": "ce70d5ccd7e0221f4858cb80edce35d0161090287f905da53e23afa92b595753",
+  "final_run_manifest_sha256": "43f59717d9b647408c46a2165d3983c43f2b5c0104135f7350165800c408f4ac"
+}

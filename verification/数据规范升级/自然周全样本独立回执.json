@@ -1,0 +1,17 @@
+{
+  "securities": 39,
+  "counts": {
+    "one_to_four_session_security_weeks": 4677,
+    "weekly_bull_mismatches": 0,
+    "daily_rows": 147645,
+    "daily_j": 147333,
+    "week_j": 145959,
+    "six_field_completed_weeks": 31194
+  },
+  "maximum_absolute_error": {
+    "daily_j": 2.3732127374387346e-12,
+    "week_j": 1.0302869668521453e-12
+  },
+  "bars_sha256": "aca37fcd6cbc59567eb55daac394c260616a911ce82ef5086e1c2ec7aea070e4",
+  "coverage": "含预热，至发布窗末日。六字段合成截至 2026-10-08 的上一已结束自然周。"
+}

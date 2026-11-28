@@ -1,0 +1,21 @@
+{
+  "case": "F01_BP-1000000",
+  "production_manifest": "9ebfc46549fd4ab6a19a946175bd5a986711bf4399daa46200a9777494b116bd",
+  "native": "7193bcfa9905bf54aa8fe2e5d9ca501037f7340436658ef06235b3bc63b0d68f",
+  "counterfactual_manifest": "b466394001d8b123bf1789349da32e1d56785c5ae940d8d1b2d5f5ff61f3ea87",
+  "counterfactual_grade": "B",
+  "daily": "0.1137113699998099676148647035",
+  "terminal": "0.0614537379999200",
+  "production_min_cash": "87034.35",
+  "counterfactual_min_cash": "88175.60",
+  "intervention": {
+    "production": false,
+    "parent": "24280227e7a044d9fe9a68133dcc2dc8fe482cd8a0ea704798439bbe0edfdb56",
+    "changed_fields": [
+      "pb_financial"
+    ],
+    "rows": 105565,
+    "observed_sha256": "0727865696ef11ce33c664ba43ff53ceaf24093febb67cf836eab3beefc8cf78",
+    "previous_control_sha256": "eff6b5d38ee862a86ee3827cb92124d4e59431c234c616058487835b3fb99142"
+  }
+}

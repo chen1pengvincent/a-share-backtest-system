@@ -1,0 +1,81 @@
+{
+  "case": "IND_03_MACD_KDJ_RESONANCE",
+  "production": "ed71ad75a717ddd745f2048a094c0915478796746a97554b13a5e1747e20c3ca",
+  "counterfactual": "47550ea15c792c04493ea00315290918d985be7b077b3f0fb8414f96e04cfcb7",
+  "native_index_sha256": "2d604b0b4b954f045d6ac4621cb5dbb891db02aa9f8a3bad95c25587d71d9202",
+  "exact_days": 36,
+  "exact_quantities_equal": [
+    36,
+    36
+  ],
+  "all_disclosed_dates": 176,
+  "source_switched_quantity_equal": 176,
+  "observed_signals": 7,
+  "source_switched_signals_equal": 7,
+  "changed_membership_dates": 3,
+  "changed_holding_dates": 526,
+  "first_changed_rebalance": {
+    "day": "2013-09-27",
+    "outgoing": [
+      "VENDOR_IDENTITY_SSE_601111_20060818"
+    ],
+    "incoming": [
+      "VENDOR_IDENTITY_SSE_601857_20071105"
+    ],
+    "production_top6": [
+      [
+        "14.102134095575508",
+        "CN_A_SH_600000_19991110"
+      ],
+      [
+        "13.952369362356372",
+        "VENDOR_IDENTITY_SZSE_002142_20070719"
+      ],
+      [
+        "10.87807226347229",
+        "VENDOR_IDENTITY_SSE_601717_20100803"
+      ],
+      [
+        "10.723781865917097",
+        "VENDOR_IDENTITY_SSE_601288_20100715"
+      ],
+      [
+        "9.49603392562095",
+        "VENDOR_IDENTITY_SSE_601111_20060818"
+      ],
+      [
+        "9.490635521257346",
+        "VENDOR_IDENTITY_SSE_601857_20071105"
+      ]
+    ],
+    "control_top6": [
+      [
+        "14.102134095576602",
+        "CN_A_SH_600000_19991110"
+      ],
+      [
+        "13.95236956037315",
+        "VENDOR_IDENTITY_SZSE_002142_20070719"
+      ],
+      [
+        "10.878072264657856",
+        "VENDOR_IDENTITY_SSE_601717_20100803"
+      ],
+      [
+        "10.723781861775251",
+        "VENDOR_IDENTITY_SSE_601288_20100715"
+      ],
+      [
+        "9.668437586408082",
+        "VENDOR_IDENTITY_SSE_601857_20071105"
+      ],
+      [
+        "9.496033838890042",
+        "VENDOR_IDENTITY_SSE_601111_20060818"
+      ]
+    ]
+  },
+  "first_changed_holding": "2013-09-30",
+  "min_cash": "0.59",
+  "proof_on_disclosed_scope": true
+}

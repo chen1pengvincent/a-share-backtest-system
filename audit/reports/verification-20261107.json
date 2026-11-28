@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-07",
+  "python_regression": {
+    "command": "python -m pytest audit/tests tests/test_app.py tests/test_v04_execution.py tests/test_v04_corporate_actions.py tests/test_v04_dividend_completions.py tests/test_corporate_model.py tests/test_daily_backtests.py -q tests/test_dataset_rules.py",
+    "passed": 347,
+    "log_sha256": "5aeda64c20fb85f5391a8555f85a5311a2a817e3bfc8fea845b3bca35710a1cd",
+    "runtime": "<REPO_ROOT>/.venv/bin/python",
+    "note": "Full suite before final acceptance-only file validation change; targeted acceptance/import/result tests rerun afterwards."
+  },
+  "frontend": {
+    "tests_passed": 46,
+    "build": "passed",
+    "source": "daily-integration-checks.json"
+  },
+  "web_e2e": "daily-ui-real-run.json",
+  "data_provenance": "seed-provenance-repair.json",
+  "independent_acceptance": "PASS",
+  "local_full_run": {
+    "directory": "audit/evidence/independent-20261106/local-v3",
+    "sessions": 810,
+    "fills": 731,
+    "closed_positions": 362,
+    "winning_positions": 99,
+    "total_return": "-0.130939961",
+    "max_drawdown": "0.1613028684110266523412334718",
+    "unknown_equity_days": 0,
+    "unknown_execution_days": 0
+  },
+  "additional_targeted_checks": {
+    "effective_bar_window": 4,
+    "existing_strategy_adapter": 10,
+    "launcher_reopen_process_check": "passed",
+    "native_importer_source_binding": "12 passed",
+    "final_acceptance_import_results": "60 passed"
+  },
+  "independent_ledger_check": "independent-ledger-check.json",
+  "final_local_reproduction": "final-local-reproduction.json",
+  "joinquant_backtest_id": "4b5f8abec29a3eceeeb89c6e39e23048",
+  "joinquant_platform_environment_tests": {
+    "passed": 28,
+    "file": "audit/tests/test_joinquant_independent.py",
+    "cases": "standard and observed NumPy-export namespace; UTF-8 chunked export and empty-file semantics"
+  },
+  "independent_acceptance_report": "independent-acceptance-20261107.json",
+  "joinquant_native_inputs": {
+    "bytes": 92710746,
+    "sha256": "f27ebfa6f1eba75fb14bfe5f0deacee996af67e64ea41ef9a5186033c59637e0",
+    "input_file": "audit/evidence/independent-20261106/joinquant-v1/joinquant-inputs.json",
+    "result_file": "audit/evidence/independent-20261106/joinquant-v1/joinquant-result.json",
+    "sessions": 810,
+    "fills": 731,
+    "closed_positions": 362,
+    "winning_positions": 99,
+    "run_complete": true,
+    "closed_trades_complete": true
+  },
+  "metrics": {
+    "total_return": {
+      "local": "-0.130939961",
+      "reference": "-0.1309910284576016",
+      "difference_percentage_points": "0.0051067457601600",
+      "pass": true
+    },
+    "max_drawdown": {
+      "local": "0.1613028684110266523412334718",
+      "reference": "0.1612869291285956894959319581",
+      "difference_percentage_points": "0.0015939282430962845301513700",
+      "pass": true
+    },
+    "win_rate": {
+      "local": "0.2734806629834254143646408840",
+      "reference": "0.2734806629834254143646408840",
+      "difference_percentage_points": "0E-28",
+      "pass": true
+    }
+  },
+  "joinquant_export_probe": "joinquant-append-probe-original.json",
+  "joinquant_independent_ledger_check": "joinquant-independent-ledger-check.json",
+  "joinquant_independent_ledger_issue_count": 0
+}

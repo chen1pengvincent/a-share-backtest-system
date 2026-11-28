@@ -1,0 +1,72 @@
+{
+  "name": "IND_01_KDJ_DAILY",
+  "family_id": "IND_01_KDJ_DAILY",
+  "kind": "python",
+  "purpose": "日周指标全窗复验；上周已完成周线，次日开盘等权",
+  "price_basis": "adjusted",
+  "universe": {
+    "markets": [
+      "SSE",
+      "SZSE"
+    ],
+    "exclude_st": true,
+    "exclude_delisting": true,
+    "min_circ_mv_yuan": null,
+    "include_codes": []
+  },
+  "entry": {
+    "window": 56,
+    "threshold": "0"
+  },
+  "portfolio": {
+    "target_weight": "0.90",
+    "max_single_weight": "1",
+    "max_positions": 5,
+    "max_buy_securities": 5,
+    "add_to_existing": true,
+    "cross_lot_policy": "explicit_lots_only"
+  },
+  "exit": {
+    "stop_loss_multiple": null,
+    "stop_loss_anchor": "signal_low",
+    "take_profit_multiple": null,
+    "max_hold_days": null,
+    "trend_exit": false,
+    "risk_exit": true,
+    "paused_policy": "count_days_wait",
+    "conflict": "exit_priority",
+    "pending": "until_fill",
+    "known_true_exit": "proceed"
+  },
+  "execution": {
+    "model": "strict_b",
+    "cash_policy": "shrink_before_publish",
+    "commission_rate": "0.0001",
+    "minimum_commission": "5",
+    "slippage_bps": "7.5",
+    "quantity_reference": "signal_close",
+    "reserve": "known_upper_price_plus_fees",
+    "price_rounding": "nearest"
+  },
+  "buy_conditions": null,
+  "factor_layers": [],
+  "missing_policy": "block_affected",
+  "tie_break": "security_id",
+  "unused_exit_types": [
+    "trailing_stop"
+  ],
+  "state_policy": "explicit_json",
+  "parameters": {
+    "case": {
+      "id": "IND_01_KDJ_DAILY",
+      "frequency": "daily",
+      "holdings": 5,
+      "window": 1
+    },
+    "week_ends": [],
+    "signal_start": "2012-01-04",
+    "last_signal": "2026-10-07"
+  },
+  "source": "\"\"\"Registered multi-frequency validation strategies. The engine supplies only as-of indicator observations.\"\"\"\ndef evaluate(context,parameters,state):\n    day=context['date']\n    family=parameters['case']['id']\n    active=day<=parameters['last_signal'] and (family=='IND_01_KDJ_DAILY' or day in parameters['week_ends'])\n    if not active:\n        return {'candidates':[],'exits':[],'state':{'date':day,'rebalance':False,'selected':(state or {}).get('selected',[])}}\n    ranked=[]; rejected={}\n    for sid in context['securities']:\n        row=context['current'].get(sid)\n        if not row or context['membership'][sid]['status']!='included' or any(row.get(k) is not False for k in ('st','delisting','suspended')):\n            rejected[sid]='eligibility';continue\n        ind=row.get('technical') or {}\n        score=ind.get('week_j') if family=='IND_02_KDJ_WEEKLY' else ind.get('daily_j')\n        if score is None or family=='IND_03_MACD_KDJ_RESONANCE' and not ind.get('weekly_bull'):\n            rejected[sid]='warmup_or_filter';continue\n        ranked.append((score,sid))\n    ranked.sort()\n    chosen=[sid for _,sid in ranked[:5]]\n    result={'date':day,'rebalance':True,'selected':chosen,'scores':[[str(-score),sid] for score,sid in ranked],'rejected':rejected}\n    candidates=[]\n    if context['phase']=='new_opportunities':\n        for score,sid in ranked[:5]:\n            row=context['current'][sid]\n            candidates.append({'security_id':sid,'score':str(-score),'target_weight':str(1.0/len(chosen)),\n                         'anchors':{'signal_date':day,'signal_low':row['low'],'signal_close':row['close']},'reason':family})\n    return {'candidates':candidates,'exits':[],'state':result}\n",
+  "schema_version": "v04-strategy-1"
+}

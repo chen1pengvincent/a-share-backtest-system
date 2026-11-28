@@ -1,0 +1,346 @@
+{
+  "schema": "v04-ui-smoke-4",
+  "recorded_at": "2026-10-22T19:04:48.712624+00:00",
+  "workspace": "/tmp/lqw-v04-ui-smoke-20261023",
+  "browser": "Chrome",
+  "frontend_assets": [
+    "index-59pkGc0N.js",
+    "index-IkNxLbES.css"
+  ],
+  "build_passed": true,
+  "browser_warnings": [],
+  "browser_errors": [],
+  "daily_view_tests": {
+    "passed": 6,
+    "seconds": 1.27
+  },
+  "update": {
+    "id": "v04-update-run-57eb38aed31bcfdccf24e793164e8fc0f736d71cf352f293cf2f52f17c7f13e4",
+    "dataset_id": "v04-dataset-6efcd774660bf57d972e0ed281b34590e6265998e901088a75f22e0ad4b6531f",
+    "status": "partial",
+    "coverage": {
+      "calendar_sessions": 80,
+      "daily_rows": 80,
+      "expected_daily_rows": 80,
+      "expected_history_sessions": 80,
+      "expected_securities": 1
+    },
+    "gaps": [
+      {
+        "code": "effective_rule_or_corporate_coverage_missing",
+        "security_id": "CN_A_SZ_SDB_1991"
+      },
+      {
+        "code": "field_missing",
+        "date": "2026-10-22",
+        "field": "rule",
+        "security_id": "CN_A_SZ_SDB_1991"
+      },
+      {
+        "code": "field_missing",
+        "date": "2026-10-22",
+        "field": "next_session",
+        "security_id": "CN_A_SZ_SDB_1991"
+      }
+    ],
+    "request_count": 11,
+    "request_limit": 20,
+    "acquired_at": "2026-10-23T02:50:41.734531+08:00",
+    "validated_at": "2026-10-23T02:50:41.753092+08:00",
+    "formal_signal_eligible": false
+  },
+  "daily": {
+    "id": "v04-daily-5a19aa81a13e9bfb580b33e30493393e6e4bca8cca61ed0525e6b6d29a520157",
+    "dataset_id": "v04-dataset-180bcb715f2adc9c76bf1b40dbc0ab43865c37c00fa24b269e8e102ba62710a8",
+    "candidate_count": 8,
+    "all_fill_count": 3,
+    "filtered_export_rows": 1,
+    "filtered_security": "DEMO_08",
+    "filtered_quantity": 9000,
+    "chart_rows": 90,
+    "chart_fills": 1,
+    "chart_dataset_matches": true
+  },
+  "factor_report": {
+    "id": "v04-run-task-1b13ae11125e4efdabf08c3abad7c7fa",
+    "rows": 544,
+    "date_dependence": {
+      "assumptions": [
+        "选定日期段近似平稳且主要依赖能由日期区块保留。",
+        "标签重叠长度只是区块长度下限，不能保证捕捉全部长期依赖。"
+      ],
+      "block_length_policy": "max(label_horizon,ceil(selected_date_count**(1/3))); not optimized on returns",
+      "block_length_sessions": 5,
+      "complete_nonoverlapping_blocks": 13,
+      "confidence_level": 0.95,
+      "excluded_dates": [],
+      "independent_sample_count": null,
+      "independent_samples_claimed": false,
+      "interval": {
+        "lower": -1.0,
+        "upper": -1.0
+      },
+      "label_horizon_sessions": 1,
+      "limitations": [
+        "区间为探索性日期依赖诊断，不校正多次研究筛选。",
+        "若有缺失，区间只对应明确列出的连续日期段，不对应全部日期均值。",
+        "日期数或可分区块数不等于已证明独立的样本数。"
+      ],
+      "mean_on_selected_dates": -1.0,
+      "method": "circular_date_block_bootstrap_v1",
+      "minimum_dates": 25,
+      "numpy_version": "2.5.3",
+      "observed_dates": 68,
+      "random_generator": "NumPy PCG64",
+      "reason": null,
+      "reference": "https://bashtage.github.io/arch/bootstrap/timeseries-bootstraps.html",
+      "resamples": 2000,
+      "seed": 20261023,
+      "segment_lengths": [
+        68
+      ],
+      "segment_policy": "longest contiguous valid segment; earliest on ties; missing dates split segments",
+      "selected_dates": [
+        "2026-02-03",
+        "2026-02-04",
+        "2026-02-05",
+        "2026-02-06",
+        "2026-02-09",
+        "2026-02-10",
+        "2026-02-11",
+        "2026-02-12",
+        "2026-02-13",
+        "2026-02-16",
+        "2026-02-17",
+        "2026-02-18",
+        "2026-02-19",
+        "2026-02-20",
+        "2026-02-23",
+        "2026-02-24",
+        "2026-02-25",
+        "2026-02-26",
+        "2026-02-27",
+        "2026-03-02",
+        "2026-03-03",
+        "2026-03-04",
+        "2026-03-05",
+        "2026-03-06",
+        "2026-03-09",
+        "2026-03-10",
+        "2026-03-11",
+        "2026-03-12",
+        "2026-03-13",
+        "2026-03-16",
+        "2026-03-17",
+        "2026-03-18",
+        "2026-03-19",
+        "2026-03-20",
+        "2026-03-23",
+        "2026-03-24",
+        "2026-03-25",
+        "2026-03-26",
+        "2026-03-27",
+        "2026-03-30",
+        "2026-03-31",
+        "2026-04-01",
+        "2026-04-02",
+        "2026-04-03",
+        "2026-04-06",
+        "2026-04-07",
+        "2026-04-08",
+        "2026-04-09",
+        "2026-04-10",
+        "2026-04-13",
+        "2026-04-14",
+        "2026-04-15",
+        "2026-04-16",
+        "2026-04-17",
+        "2026-04-20",
+        "2026-04-21",
+        "2026-04-22",
+        "2026-04-23",
+        "2026-04-24",
+        "2026-04-27",
+        "2026-04-28",
+        "2026-04-29",
+        "2026-04-30",
+        "2026-05-01",
+        "2026-05-04",
+        "2026-05-05",
+        "2026-05-06",
+        "2026-05-07"
+      ],
+      "standard_error": 0.0,
+      "status": "estimated",
+      "target": "mean_daily_rank_ic_on_longest_contiguous_valid_segment",
+      "valid_dates": 68
+    },
+    "research_attempt_counts": {
+      "logical_run_count": 10,
+      "offline_reproduction_count": 2,
+      "same_question_attempt_count": 1,
+      "search_attempt_count": 8,
+      "technical_retry_count": 0,
+      "technical_task_count": 10,
+      "unique_request_configuration_count": 8
+    }
+  },
+  "automatic_schedule_enabled": false,
+  "launchd_installed": false,
+  "raw_requests_repeated_after_first_update": false,
+  "files": {
+    "ui-v4-daily-chart-input.json": {
+      "bytes": 69919,
+      "sha256": "ec5b46bb0179e57e115e1c014ee5fb0b420f889b3bf7b2770ed8030a74b04a90"
+    },
+    "ui-v4-daily-chart.png": {
+      "bytes": 83838,
+      "sha256": "11e1ebd919878dddcbc10fa01d6842ea4e05df36f21b61813f5115337f9c8a21"
+    },
+    "ui-v4-daily-filter-export.png": {
+      "bytes": 64555,
+      "sha256": "4afe4355d460c8f872603fe3e452a745de9be90cb83fe24d3f8fc497faff3674"
+    },
+    "ui-v4-daily-filter.csv": {
+      "bytes": 1163,
+      "sha256": "3dea5cd7cd4f90e85113497d93f7e47690ac5ef0a18e169aa22afdc6b87e1ce5"
+    },
+    "ui-v4-daily-full.json": {
+      "bytes": 108056,
+      "sha256": "a3bbcf874a6ff5472ac3c6f3c9b0a3af53363b9cbd59b3700db640a8d5953ff1"
+    },
+    "ui-v4-data-update-receipts.json": {
+      "bytes": 3330905,
+      "sha256": "dd727bed42d67d7f1eb616b9218305aab9428e55a332be882b51aeab35af6031"
+    },
+    "ui-v4-data-updates.json": {
+      "bytes": 4358,
+      "sha256": "ff086cea1514afab340f6c4c1cc4c6cd391458b07e7f092645ddc1b99615c130"
+    },
+    "ui-v4-date-block-and-attempts.png": {
+      "bytes": 69443,
+      "sha256": "a781232f0473c2a00803aaed9a28e45d6939d9b3357e3429fa52c25c8fb01551"
+    },
+    "ui-v4-factor-diagnostics.json": {
+      "bytes": 427805,
+      "sha256": "be35ebd9ef3c59183ff459ee8cd5f8df9f0a42c582aca9e2fbcdc841e61cafcc"
+    },
+    "ui-v4-real-update-partial.png": {
+      "bytes": 64088,
+      "sha256": "45c124f732a6cdbaf92678824a976fb940acbe3cf26f1fa7696980cc768bf523"
+    },
+    "ui-v4-research-attempts.png": {
+      "bytes": 59497,
+      "sha256": "76f615a62d6570c54ca186fc07d5ca5d3cc81594a117c9498833f3d56ecb21c7"
+    },
+    "ui-v4-schedule-bound-disabled.png": {
+      "bytes": 58201,
+      "sha256": "018a16182af6edcac9c9ef010462882a362894079ae30e32e662b8d64bbedb96"
+    },
+    "ui-v4-schedule-evidence.json": {
+      "bytes": 1154,
+      "sha256": "2969eb692545731c7159cc8db46947eea8828431434716561edcecb5e93bb4d4"
+    },
+    "ui-v4-schedule-unbound.png": {
+      "bytes": 57510,
+      "sha256": "98a201dfe1002a1651b3c8ce3808436f60fda6c1c0770f6ae0b007351619f8be"
+    },
+    "ui-v4-update-config.png": {
+      "bytes": 57446,
+      "sha256": "f7e98941ca64220827dc82b89f502bfb04750ad650811de0f683bacad194a66d"
+    },
+    "ui-v4-execution-wait-comparison.png": {
+      "bytes": 64570,
+      "sha256": "55bd7261b916ed6abef382a4f0a33d4c0e7d33a08809714dcd68598a85d06524"
+    },
+    "ui-v4-execution-wait-detail.png": {
+      "bytes": 67983,
+      "sha256": "2677a9e9fb2f9eec39fdb91a8108961ce197efb7c0834a25a8073ecc29da4e0f"
+    },
+    "ui-v4-execution-wait-report.json": {
+      "bytes": 27904041,
+      "sha256": "5c3120a45e150fd33c5630b5e59361abdd2d64eb62c725b0b1358def7bbfa1d9"
+    }
+  },
+  "execution_waiting": {
+    "id": "v04-run-task-11af65f482024866971a830c5413dcba",
+    "evidence_origin": "read_only_saved_report",
+    "study": {
+      "conclusion_policy": "保留失败、无改善和证据不足，不自动启用",
+      "control": "相同范围与费用的基础策略",
+      "end_date": "2026-05-07",
+      "groups": 4,
+      "hypothesis": "变体相对基线可能改善，也可能无效或恶化",
+      "label": {
+        "as_of": "2026-05-08",
+        "definition": "next_open_raw_close",
+        "horizon": 1
+      },
+      "question": "UI v4 验证成交等待统计和基线变体比较，不作投资结论",
+      "scope": "declared_subset",
+      "seen_history": "该合成区间已用于工程验证，不称未见样本",
+      "selection_process": "预先指定单一版本，不搜索最佳参数",
+      "start_date": "2026-02-03"
+    },
+    "by_result": [
+      {
+        "buy": {
+          "average_waiting_sessions": 0,
+          "delayed_count": 0,
+          "fill_portion_count": 20,
+          "known_count": 20,
+          "known_subset_average": 0,
+          "maximum_waiting_sessions": 0,
+          "signal_reason_counts": {
+            "满足完整入场规则": 20
+          },
+          "unknown_count": 0
+        },
+        "sell": {
+          "average_waiting_sessions": 0,
+          "delayed_count": 0,
+          "fill_portion_count": 15,
+          "known_count": 15,
+          "known_subset_average": 0,
+          "maximum_waiting_sessions": 0,
+          "signal_reason_counts": {
+            "time": 15
+          },
+          "unknown_count": 0
+        }
+      },
+      {
+        "buy": {
+          "average_waiting_sessions": 0,
+          "delayed_count": 0,
+          "fill_portion_count": 20,
+          "known_count": 20,
+          "known_subset_average": 0,
+          "maximum_waiting_sessions": 0,
+          "signal_reason_counts": {
+            "满足完整入场规则": 20
+          },
+          "unknown_count": 0
+        },
+        "sell": {
+          "average_waiting_sessions": 0,
+          "delayed_count": 0,
+          "fill_portion_count": 15,
+          "known_count": 15,
+          "known_subset_average": 0,
+          "maximum_waiting_sessions": 0,
+          "signal_reason_counts": {
+            "time": 15
+          },
+          "unknown_count": 0
+        }
+      }
+    ],
+    "fill_detail_counts": [
+      35,
+      35
+    ],
+    "comparison_present": true,
+    "browser_warn_error_count": 0
+  }
+}

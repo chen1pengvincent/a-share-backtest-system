@@ -1,0 +1,97 @@
+{
+ "a": "m3/formal-r020-a2",
+ "b": "m3/formal-r020-b2",
+ "compared_files": 9,
+ "files": {
+  "closed-trades-*.jsonl": {
+   "comparable": true,
+   "rows": [
+    13,
+    13
+   ],
+   "same": true,
+   "sha": [
+    "35c9fa3ddd0ca33367fe603b165adbb88da13ad94aecb3fa9d57e58b5d5ffaa0",
+    "35c9fa3ddd0ca33367fe603b165adbb88da13ad94aecb3fa9d57e58b5d5ffaa0"
+   ]
+  },
+  "corporate-*.jsonl": {
+   "comparable": true,
+   "rows": [
+    102,
+    102
+   ],
+   "same": true,
+   "sha": [
+    "24c43ec1c01d7e939d85f1827783113704e982bb3690e0afa712a2fcb02923c0",
+    "24c43ec1c01d7e939d85f1827783113704e982bb3690e0afa712a2fcb02923c0"
+   ]
+  },
+  "daily-*.jsonl": {
+   "comparable": true,
+   "rows": [
+    106,
+    106
+   ],
+   "same": true,
+   "sha": [
+    "6c01424bcdf382613c904d1fcd1818fb7cbbf4b5d632362900dedfe87b968ac9",
+    "6c01424bcdf382613c904d1fcd1818fb7cbbf4b5d632362900dedfe87b968ac9"
+   ]
+  },
+  "execution-config-*.json": {
+   "comparable": true,
+   "same": true,
+   "sha": [
+    "8b6aad017eac0e1eb6d18c07af3476f5c72154a0110d69277664f084eb4242a3",
+    "8b6aad017eac0e1eb6d18c07af3476f5c72154a0110d69277664f084eb4242a3"
+   ]
+  },
+  "final-account-*.json": {
+   "comparable": true,
+   "same": true,
+   "sha": [
+    "73293b093dd4590aef4bbf8f4f7ea641dfe8fea4559744829db490a0bd70f16a",
+    "73293b093dd4590aef4bbf8f4f7ea641dfe8fea4559744829db490a0bd70f16a"
+   ]
+  },
+  "open-positions-*.jsonl": {
+   "comparable": true,
+   "rows": [
+    1,
+    1
+   ],
+   "same": true,
+   "sha": [
+    "bbaa014f84aae0802ffbe79f947d14903a7e8dd2e1e95fe04665934836ccc9ee",
+    "bbaa014f84aae0802ffbe79f947d14903a7e8dd2e1e95fe04665934836ccc9ee"
+   ]
+  },
+  "resolved-strategy-*.json": {
+   "comparable": true,
+   "same": true,
+   "sha": [
+    "328010b6a3a3d177bc843ec862de891120112ed6588f88af1569533b82efb6e4",
+    "328010b6a3a3d177bc843ec862de891120112ed6588f88af1569533b82efb6e4"
+   ]
+  },
+  "run_manifest.json": {
+   "comparable": true,
+   "same": true,
+   "sha": [
+    "b2838bfa43ca3d8e14f7fdf1c62c6cd43e8c5f6ce8a1c2da309c31f73422a3ee",
+    "b2838bfa43ca3d8e14f7fdf1c62c6cd43e8c5f6ce8a1c2da309c31f73422a3ee"
+   ]
+  },
+  "summary-*.json": {
+   "comparable": true,
+   "same": true,
+   "sha": [
+    "0e05796ad0bd2aa3a9f71e7472cad7d6bbd88ce0f0fc6de8efb5638a8eab540e",
+    "0e05796ad0bd2aa3a9f71e7472cad7d6bbd88ce0f0fc6de8efb5638a8eab540e"
+   ]
+  }
+ },
+ "ok": true,
+ "schema": "m3-run-determinism-v1"
+}

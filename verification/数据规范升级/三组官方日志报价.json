@@ -1,0 +1,23 @@
+[
+  {
+    "f": "IND_01_网页回执.json",
+    "url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=aedb8ec0bc6931902e4896b973b1eee8",
+    "quote": [
+      "×\n导出日志\n\nIND_01_KDJ_DAILY\n\n3积分\n\n可用积分：7\n\n取消确定\n\n加入聚宽VIP，获得更多免费回测时长>>>"
+    ]
+  },
+  {
+    "f": "IND_02_KDJ_WEEKLY_网页回执.json",
+    "url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=76be04eccb67725cce0c75ac8e744467",
+    "quote": [
+      "×\n导出日志\n\nIND_02_KDJ_WEEKLY\n\n3积分\n\n可用积分：7\n\n取消确定\n\n加入聚宽VIP，获得更多免费回测时长>>>"
+    ]
+  },
+  {
+    "f": "IND_03_MACD_KDJ_RESONANCE_网页回执.json",
+    "url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=a2f383d953af0bcd8293630a85cc703c",
+    "quote": [
+      "×\n导出日志\n\nIND_03_MACD_KDJ_RESONANCE\n\n3积分\n\n可用积分：7\n\n取消确定\n\n加入聚宽VIP，获得更多免费回测时长>>>"
+    ]
+  }
+]

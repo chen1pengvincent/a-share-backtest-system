@@ -1,0 +1,31 @@
+{
+  "python": "3.14.8",
+  "python_path": "<REPO_ROOT>/.venv/bin/python",
+  "sqlite": "3.53.4",
+  "scipy": "1.18.1",
+  "core_regression": {
+    "passed": 221,
+    "files": [
+      "tests/test_app.py",
+      "tests/test_v04_execution.py",
+      "tests/test_v04_corporate_actions.py",
+      "tests/test_v04_dividend_completions.py",
+      "tests/test_corporate_model.py"
+    ]
+  },
+  "daily_job_api": {
+    "passed": 13,
+    "file": "tests/test_daily_backtests.py"
+  },
+  "frontend_existing_tests": {
+    "passed": 46
+  },
+  "build": "passed",
+  "existing_missing_fixture": "evidence/daily-research-20261011/research-plan-v2.json prevents collecting legacy tests/test_daily_research.py",
+  "ui_initial": "connected final v2 data; 50-session actual MA run and ZIP verified",
+  "provenance_tests": {
+    "passed": 6,
+    "file": "audit/tests/test_enrich_dataset_provenance.py"
+  },
+  "ui_actual_run_report": "daily-ui-real-run.json"
+}

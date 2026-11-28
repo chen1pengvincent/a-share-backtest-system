@@ -1,0 +1,192 @@
+{
+  "verification_scope": "11月27日真实订阅增量与11月23至27日三个普通研究回测，隔离目录签发",
+  "data_date": "2026-11-27",
+  "official_seed": "0e344f21cb08f01d6a6dfb6db87f27cdbbe10e6c4580c5020f8385d030b3825a",
+  "release": {
+    "path": "日常隔离验收/releases/2026-11-27_2026-11-27/receipt.json",
+    "sha256": "165a5f110817bfb3a7025933a4f1ff539a202ff4845b72cb5950656961e0b982"
+  },
+  "data": {
+    "path": "日常隔离验收/releases/2026-11-27_2026-11-27/data/manifest.json",
+    "sha256": "67a377a2a24a4e344060c20113744549f9ec2b35da9ccce7329b9a2414ed0d20"
+  },
+  "raw_archive": [
+    {
+      "name": "2026-11-27_2026-11-27",
+      "ledger": "010d04abb75b32149fc5443ce7423e5877e0113f94d45ede0c65d814c50b7f97",
+      "raw_index": "5560c6ba58d5116b80c0201f676187ceda78fe45b2c4e724534e886e0a5832b7",
+      "sections": {
+        "calendar": [
+          "020188f4e7094cffcc0ea70b016d157e09f8de7e3fa50c671631c2d006726c14",
+          "bf4224496c22bc93a4c71c0a07c8928e108283e7ceb19f8989244b49a8059203"
+        ],
+        "market": [
+          "2f2f34473564beec797744c1e7482c590b52f52ea2ea2f06febf2360feb2b7e0",
+          "65bc4ef0c22942972a7083595307cc7c8ef364c1ec6764374c23a5a3969df82a"
+        ],
+        "financial": [
+          "323c267040020755528d82643bb39d72e6aaade6351791a79fc10c69dd9ecfe7",
+          "e2211dddce6c92dc8d14226f01bc7c1c451843dde3038537deb037ada0d924b2"
+        ]
+      }
+    }
+  ],
+  "scope": "沪深运行面板；市场原件含北交所",
+  "raw_market_rows": {
+    "adj_factor": 5586,
+    "daily": 5576,
+    "daily_basic": 5576
+  },
+  "full_quarter_requests": 213,
+  "newly_visible_rows": {
+    "income_vip": 0,
+    "balancesheet_vip": 0,
+    "fina_indicator_vip": 0
+  },
+  "delayed_example": {
+    "ts_code": "000520.SZ",
+    "end_date": "20221231",
+    "ann_date": "20230428",
+    "f_ann_date": "20261121",
+    "source_sha256": "e1205bdee71982414a14990f2e7ec8fe1729e22c6e7af3579a93b7f4a7b70587",
+    "admitted_on_actual_announcement": true,
+    "repeated_on_1127": false
+  },
+  "financial_quarters": 71,
+  "unchanged_equity_timeline": true,
+  "factor_calendar_days": 3907,
+  "known_positive_controls": 24453,
+  "false_positives": 0,
+  "panel": {
+    "sessions": 1,
+    "new_rows": 5222,
+    "traded_rows": 5217,
+    "verified_prefix_rows": 14328407,
+    "verified_columns": 63
+  },
+  "same_cutoff_retry_unchanged": true,
+  "settlement_view": {
+    "calendar_archive": "/Users/vincentchen/Desktop/Agents/Codex/股票/核验记录/数据规范升级/PB修复/日常隔离验收/正式结算视图/calendar/2026-11-27",
+    "exchange_response_sha256": {
+      "SSE": [
+        "c78f6c7bea0e88ba047308a466c4580a3144b158a2b3864fe41779f4aee64a39"
+      ],
+      "SZSE": [
+        "4a3587c23af61ac28a41e442279825574e893de98548342201081cca5aebc125"
+      ]
+    },
+    "last_market_session": "2026-11-27",
+    "market_rows_on_settlement_session": 0,
+    "next_settlement_session": "2026-11-30",
+    "omitted_parent_files": 39312,
+    "parent_manifest_sha256": "67a377a2a24a4e344060c20113744549f9ec2b35da9ccce7329b9a2414ed0d20",
+    "verified_parent_files": 12087,
+    "manifest": {
+      "path": "日常隔离验收/正式结算视图/views/67a377a2a24a4e344060c20113744549f9ec2b35da9ccce7329b9a2414ed0d20/manifest.json",
+      "sha256": "990f88e761542b9cc2bc3ab199e1176eda321854502f8df896eac28873bafb1e"
+    },
+    "day_ptr_terminal_equal": true
+  },
+  "short_window_runs": {
+    "R4_04_VALUE_BLEND": {
+      "run": {
+        "path": "日常隔离验收/最终五日回测/R4_04_VALUE_BLEND/run_manifest.json",
+        "sha256": "9c9f909eaa0dac6a8c750ba02ec789c250fdd3cac38514ca55468d8a88bb18b3"
+      },
+      "report": {
+        "path": "日常隔离验收/最终五日回测/R4_04_VALUE_BLEND/report-daily.json",
+        "sha256": "578f0152768e1b3823d618f51e0db71648a0977e869b79f4ab1be5f298440b62"
+      },
+      "difference": "parameters.last_signal",
+      "previous_end": "2026-09-30",
+      "current_end": "2026-11-27",
+      "registered_strategy_sha256": "4f7147f6a5c2286a5f32bda03e94f141f344f1905e9905ec5d4638c7a0ea29d0",
+      "local_spec": {
+        "path": "日常隔离验收/最终五日回测/specs/R4_04_VALUE_BLEND.json",
+        "sha256": "527b7f61810dc654b80368e2997420f6cc5ad21d764af0a52548a8007bc82cbc"
+      },
+      "sessions": 5,
+      "fills": 0,
+      "end_equity": "1000000.00",
+      "min_cash": "1000000.00"
+    },
+    "R4_03_REV5": {
+      "run": {
+        "path": "日常隔离验收/最终五日回测/R4_03_REV5/run_manifest.json",
+        "sha256": "aa9769c5c6a1ac08cb9a600cba34e6970653c4f401170b9908502b003bbcc5d3"
+      },
+      "report": {
+        "path": "日常隔离验收/最终五日回测/R4_03_REV5/report-daily.json",
+        "sha256": "7e8fa618cd5440efb1323fa8c7e156313ecca7a2bda1235aa467eb70ec06066c"
+      },
+      "difference": "parameters.last_signal",
+      "previous_end": "2026-09-30",
+      "current_end": "2026-11-27",
+      "registered_strategy_sha256": "fc1843f42f85a15482f4766143f9f1b22bc5b35fc8f352d99537e424d3df3292",
+      "local_spec": {
+        "path": "日常隔离验收/最终五日回测/specs/R4_03_REV5.json",
+        "sha256": "539d96b999e6bebf1eb5a91ec75375c2bf040710fb6f520f1526626a1c846031"
+      },
+      "sessions": 5,
+      "fills": 20,
+      "end_equity": "998225.0000",
+      "min_cash": "16369.00"
+    },
+    "R4_08_RANGE20": {
+      "run": {
+        "path": "日常隔离验收/最终五日回测/R4_08_RANGE20/run_manifest.json",
+        "sha256": "01e8f0b87e9de41ca08b8b39335b29101ab9ba1ae539080928313594a0f06aca"
+      },
+      "report": {
+        "path": "日常隔离验收/最终五日回测/R4_08_RANGE20/report-daily.json",
+        "sha256": "f2a0f88cca1a5fe45ec3291fe075d2e9ca3dbe00b0c48e145e04eba533de9221"
+      },
+      "difference": "parameters.last_signal",
+      "previous_end": "2026-09-30",
+      "current_end": "2026-11-27",
+      "registered_strategy_sha256": "0e68be22154b78b6dddb92533885eae187031d48358dc87522975765ed21bb31",
+      "local_spec": {
+        "path": "日常隔离验收/最终五日回测/specs/R4_08_RANGE20.json",
+        "sha256": "e27b2dd8c0577679a16ebc42c78267497e6af8d8fbbe899dc9a85be9ceca5ca1"
+      },
+      "sessions": 5,
+      "fills": 46,
+      "end_equity": "1005868.4700",
+      "min_cash": "773.26"
+    }
+  },
+  "unchanged_strategy_crossweek_control": {
+    "run": {
+      "path": "日常隔离验收/跨周五成交示例/run_manifest.json",
+      "sha256": "e3458b24f5a45962fdad0f419c54700237374ad095a96305dc55dfa80015c6c9"
+    },
+    "case": "R4_03_REV5",
+    "from_date": "2026-11-19",
+    "end": "2026-11-27",
+    "sessions": 7,
+    "fills": 0,
+    "last_signal": "2026-09-30",
+    "scope": "原版登记策略信号已截止"
+  },
+  "portable_formal_preflight": {
+    "receipt": {
+      "path": "日常隔离验收/预检1126/preflight-daily.json",
+      "sha256": "0bf295421c7c6e2ab464c3491f0ad1743826c984b15bfac66a0ebface054479a"
+    },
+    "status": "CONFLICT",
+    "passed": false,
+    "blocking_units": 39313,
+    "scope": "11月26日签发基准的价值策略预检"
+  },
+  "daily_source_sha256": {
+    "scripts/update_daily_precision.py": "3223fde0d0ddf86eaabcbd037a123afd3d56565cead8325df83a465252e84430",
+    "scripts/prepare_settlement_view.py": "6180ff06e81951d3ca8e0466d8dbe3e54d6901722126082d2aa8b5cb36bda524",
+    "scripts/collect_release_increment.py": "37e93e8b169cd6f1c3e752e4786a417b83b2b7ae2eca6244ec39be6a2150e29c",
+    "scripts/stage_release_increment.py": "a070db0c7fa2d3705344c058d1a654ca69bed40a850298e28d95b79826e89a52",
+    "scripts/extend_release_runtime.py": "f6e160aa6add1c1481fa481c1dde909de63bb3ab21c816425060f79a7821a957",
+    "scripts/build_precision_runtime.py": "e2ffabb1a5bcbe63c529063e6fd8af24b08c0af34d0df94ecec95ed8b5b36098",
+    "scripts/precision_equity.py": "28002a4c170f2ef2355960438a48f9d4055c39fd9d52ebbfb2c3ea12133cbdcc"
+  },
+  "manual_sha256": "e3812fa5bae630f74ce450e03c50949b539d06169678af53cf6bd0d1392a339d",
+  "jq_credits": 0
+}

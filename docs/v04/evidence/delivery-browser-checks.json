@@ -1,0 +1,51 @@
+{
+  "default_v04": true,
+  "tab_id": "76487289",
+  "browser": "Chrome",
+  "url": "http://127.0.0.1:56464/",
+  "tabs": [
+    "策略与因子",
+    "全市场研究",
+    "独立宏观研究",
+    "每日计划与账户",
+    "研究报告"
+  ],
+  "reports": [
+    {
+      "id": "v04-run-task-e2046f712cac40b68172fb710cd47a04",
+      "kind": "macro",
+      "detail_visible": true
+    },
+    {
+      "id": "v04-run-task-abdd34031c6e440a86c462235e497934",
+      "kind": "factor",
+      "detail_visible": true
+    },
+    {
+      "id": "v04-run-task-980fcb4bef204a78bcc43f624a786707",
+      "kind": "compare",
+      "detail_visible": true
+    },
+    {
+      "id": "v04-run-task-967d52d4769f4a8f866cdf692de09f1a",
+      "kind": "backtest_bbi",
+      "detail_visible": true
+    },
+    {
+      "id": "v04-run-task-fef6835b158e4a5693eaf932df7e517e",
+      "kind": "backtest_declarative",
+      "detail_visible": true
+    },
+    {
+      "id": "v04-run-task-6b0f4185c5d542ad86fe746c5be50aa6",
+      "kind": "backtest_python",
+      "detail_visible": true
+    },
+    {
+      "id": "v04-run-task-4b1dc65244954740b678c5febee31552",
+      "kind": "sensitivity_compare",
+      "detail_visible": true
+    }
+  ],
+  "warnings_and_errors": []
+}

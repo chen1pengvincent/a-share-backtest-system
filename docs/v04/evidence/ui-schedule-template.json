@@ -1,0 +1,9 @@
+{
+  "status": "template_only",
+  "path": "/private/tmp/lqw-v04-ui-smoke-20261023/diagnostics/v04-launchd-template.plist",
+  "installed": false,
+  "label": "local.quant.workbench.v04.63e65449-3c79-46aa-b639-aa5a3d585637",
+  "interval_seconds": 30,
+  "business_timezone": "Asia/Shanghai",
+  "enabled": false
+}

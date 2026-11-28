@@ -1,0 +1,18 @@
+[
+  {
+    "path": "bars.npz",
+    "sha256": "cb4fbba9151c425bfb91eaab9dfbaa2ac1fab353dc39ed6bf079b25f7fa7a827"
+  },
+  {
+    "path": "corporate.json",
+    "sha256": "e4a4a04976accec2f0cb34d3d9b3789b9c8a76fb9d4382ab9acf426284fd543f"
+  },
+  {
+    "path": "day_index.npz",
+    "sha256": "6e77f6965ab464b854d3cd9ca82ee4fc87d5804441173421bcd5c6fa3bfa9665"
+  },
+  {
+    "path": "meta.json",
+    "sha256": "aff2c55b59a38d1b24cb35486900dfd9274e9e7d012e89152128e10240e06fd4"
+  }
+]

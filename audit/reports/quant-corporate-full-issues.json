@@ -1,0 +1,167 @@
+[
+  {
+    "code": "corporate_terms_unknown",
+    "dates": {
+      "ann_date": "20240629",
+      "div_listdate": "20240722",
+      "ex_date": "20240722",
+      "imp_ann_date": "20240712",
+      "pay_date": null,
+      "record_date": "20240719"
+    },
+    "missing_fields": [
+      "cash_div_tax"
+    ],
+    "original_row": {
+      "ann_date": "20240629",
+      "cash_div": null,
+      "cash_div_tax": null,
+      "div_listdate": "20240722",
+      "div_proc": "实施",
+      "end_date": "20231231",
+      "ex_date": "20240722",
+      "imp_ann_date": "20240712",
+      "pay_date": null,
+      "record_date": "20240719",
+      "stk_bo_rate": null,
+      "stk_co_rate": 0.4,
+      "stk_div": 0.4,
+      "ts_code": "688339.SH"
+    },
+    "raw_row": {
+      "report_period": "20231231",
+      "row_index": 11,
+      "row_sha256": "d03ff3a21a5c77b3c1af7567015c27fd696d21a63a07fb670bd6228daedb557b",
+      "source_ref": "59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42"
+    },
+    "security_id": "VENDOR_IDENTITY_SSE_688339_20200810",
+    "source_refs": [
+      "59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42"
+    ],
+    "sources": [
+      {
+        "acquired_at": "2026-10-24T07:48:34.481126+00:00",
+        "availability_evidence": {
+          "available_no_later_than": "2026-10-24T07:48:34.481126+00:00",
+          "kind": "observed_provider_response",
+          "source_ref": "59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42"
+        },
+        "evidence_kind": "latest_series",
+        "id": "59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42",
+        "publication_time_status": "unknown",
+        "published_at": null,
+        "validated_at": "2026-10-24T10:55:54.170338+00:00"
+      }
+    ]
+  },
+  {
+    "code": "corporate_terms_unknown",
+    "dates": {
+      "ann_date": "20230617",
+      "div_listdate": "20230705",
+      "ex_date": "20230705",
+      "imp_ann_date": "20230629",
+      "pay_date": null,
+      "record_date": "20230704"
+    },
+    "missing_fields": [
+      "cash_div_tax"
+    ],
+    "original_row": {
+      "ann_date": "20230617",
+      "cash_div": null,
+      "cash_div_tax": null,
+      "div_listdate": "20230705",
+      "div_proc": "实施",
+      "end_date": "20221231",
+      "ex_date": "20230705",
+      "imp_ann_date": "20230629",
+      "pay_date": null,
+      "record_date": "20230704",
+      "stk_bo_rate": null,
+      "stk_co_rate": 0.4,
+      "stk_div": 0.4,
+      "ts_code": "688339.SH"
+    },
+    "raw_row": {
+      "report_period": "20221231",
+      "row_index": 16,
+      "row_sha256": "a58610d8437b39e46c04e34e61c06e033367dc237632dbc459dfb8a63f6568bd",
+      "source_ref": "59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42"
+    },
+    "security_id": "VENDOR_IDENTITY_SSE_688339_20200810",
+    "source_refs": [
+      "59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42"
+    ],
+    "sources": [
+      {
+        "acquired_at": "2026-10-24T07:48:34.481126+00:00",
+        "availability_evidence": {
+          "available_no_later_than": "2026-10-24T07:48:34.481126+00:00",
+          "kind": "observed_provider_response",
+          "source_ref": "59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42"
+        },
+        "evidence_kind": "latest_series",
+        "id": "59fbe27c3ef2644338eec75c2c9c8324fc9385b299d395e2e301ed89c484dc42",
+        "publication_time_status": "unknown",
+        "published_at": null,
+        "validated_at": "2026-10-24T10:55:54.170338+00:00"
+      }
+    ]
+  },
+  {
+    "code": "corporate_terms_unknown",
+    "dates": {
+      "ann_date": "20260529",
+      "div_listdate": "20260608",
+      "ex_date": "20260608",
+      "imp_ann_date": "20260602",
+      "pay_date": null,
+      "record_date": "20260605"
+    },
+    "missing_fields": [
+      "cash_div_tax"
+    ],
+    "original_row": {
+      "ann_date": "20260529",
+      "cash_div": null,
+      "cash_div_tax": null,
+      "div_listdate": "20260608",
+      "div_proc": "实施",
+      "end_date": "20251231",
+      "ex_date": "20260608",
+      "imp_ann_date": "20260602",
+      "pay_date": null,
+      "record_date": "20260605",
+      "stk_bo_rate": null,
+      "stk_co_rate": 0.3,
+      "stk_div": 0.3,
+      "ts_code": "002943.SZ"
+    },
+    "raw_row": {
+      "report_period": "20251231",
+      "row_index": 4,
+      "row_sha256": "0a4f4fefa4287be7b7268281c2d6f9cbf6dd9c8a73938cee5cafaa0581910d01",
+      "source_ref": "15be278b569302dfb16352ca1f09ec439c476df184a02c762c3f2b363891b851"
+    },
+    "security_id": "VENDOR_IDENTITY_SZSE_002943_20181129",
+    "source_refs": [
+      "15be278b569302dfb16352ca1f09ec439c476df184a02c762c3f2b363891b851"
+    ],
+    "sources": [
+      {
+        "acquired_at": "2026-10-24T06:19:03.602512+00:00",
+        "availability_evidence": {
+          "available_no_later_than": "2026-10-24T06:19:03.602512+00:00",
+          "kind": "observed_provider_response",
+          "source_ref": "15be278b569302dfb16352ca1f09ec439c476df184a02c762c3f2b363891b851"
+        },
+        "evidence_kind": "latest_series",
+        "id": "15be278b569302dfb16352ca1f09ec439c476df184a02c762c3f2b363891b851",
+        "publication_time_status": "unknown",
+        "published_at": null,
+        "validated_at": "2026-10-24T10:55:45.675595+00:00"
+      }
+    ]
+  }
+]

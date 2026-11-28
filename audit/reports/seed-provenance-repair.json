@@ -1,0 +1,602 @@
+{
+  "cause": "Two early response receipts were later imported with status external_audited_accepted and skipped by the accepted-only bulk reader. Restored from original receipts registered in frozen dataset source_manifest. Event amount/date matching unchanged.",
+  "source_data": "<AUDIT_ROOT>/rebuild/data2-ready20261106",
+  "result_data": "<AUDIT_ROOT>/rebuild/data2-ready-v2-20261106",
+  "dividend_receipts_verified": 5497,
+  "matched": 44896,
+  "unmatched": 0,
+  "missing_implementation_date": 0,
+  "only_changed_distributions": 29,
+  "unchanged_price_files": {
+    "bars.npz": "bbb35b80a7ded97f21b028af94421f277fe93866c2914ef9dceee37dfb68072c",
+    "day_index.npz": "159d7b55c127749ce5ad6041938f3067bbaf8c6faf061254ce98a619f732f5a6"
+  },
+  "historical_rule_catalog_unchanged": true,
+  "changes": [
+    {
+      "event_id": "v04-ca-0427d0ffd3853d64d13765505d0be52bcfb842a36a9894357c1fc5c7502b7b1f",
+      "ex_date": "2022-07-22",
+      "implementation_announcement_date": "2022-07-15",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 25,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-1a6e2dad3e9ab6d7e10436b70ca3344b37cd88be7b5a93649d29c61f268ade45",
+      "ex_date": "2024-06-14",
+      "implementation_announcement_date": "2024-06-06",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 15,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-1eaa5a34b9ddd95c70559eb2660ad6cb925a89842d2d99b33c64cd16ddc141c7",
+      "ex_date": "2012-10-19",
+      "implementation_announcement_date": "2012-10-12",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 54,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-3235d31365813b34fe32e41d2eeed0059e7bfbd21478ebbacf23b8210f71d153",
+      "ex_date": "2016-06-16",
+      "implementation_announcement_date": "2016-06-08",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "share_available_date",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 47,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-066426b18476a1207089c815e398309dd1f2bc445d7a56de0562f10059ba43a2",
+      "ex_date": "2021-07-05",
+      "implementation_announcement_date": "2021-06-28",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb.bin",
+          "row_index": 32,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/3777b4da9ae0884aac4c3599a40c54cbed0f1bce0628c1e8b4dee4ebfb3a8b32.json",
+          "acquired_at": "2026-10-24T03:22:12.152754+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-1b14a726a96aee7c5c752339434e527a519bc7d63d8404e232ce2fcfa0530ddb",
+      "ex_date": "2023-04-26",
+      "implementation_announcement_date": "2023-04-18",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "share_available_date",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb.bin",
+          "row_index": 22,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/3777b4da9ae0884aac4c3599a40c54cbed0f1bce0628c1e8b4dee4ebfb3a8b32.json",
+          "acquired_at": "2026-10-24T03:22:12.152754+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-244691763f32104f8c8b9a7619a104481967fcec59cdc67d1892f408d47dd33e",
+      "ex_date": "2025-04-22",
+      "implementation_announcement_date": "2025-04-15",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb.bin",
+          "row_index": 8,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/3777b4da9ae0884aac4c3599a40c54cbed0f1bce0628c1e8b4dee4ebfb3a8b32.json",
+          "acquired_at": "2026-10-24T03:22:12.152754+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-2c76ed1eb219a02249da5a7b2b32da3befeb81e9d0e5dfa590185d22708a7cf9",
+      "ex_date": "2025-01-24",
+      "implementation_announcement_date": "2025-01-17",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb.bin",
+          "row_index": 11,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/3777b4da9ae0884aac4c3599a40c54cbed0f1bce0628c1e8b4dee4ebfb3a8b32.json",
+          "acquired_at": "2026-10-24T03:22:12.152754+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-468cd3bf4c81fa71d9cb2222f880653ca182473c639c3046184a3a48b97adcc6",
+      "ex_date": "2017-07-21",
+      "implementation_announcement_date": "2017-07-17",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 45,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-47845a90c76c944d997d8f7a53cfaa4dfb48a268b1a95f93499194b85af804b5",
+      "ex_date": "2026-09-24",
+      "implementation_announcement_date": "2026-09-17",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 2,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-55d0e46b47a1ac70dedd47498f1f050d66da5b92c3ced4e31c4bd82ed89c4770",
+      "ex_date": "2015-04-13",
+      "implementation_announcement_date": "2015-04-07",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "share_available_date",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 49,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-571012fd26522e26bfdb8bf9f6a25e121e3adb4dbe431ae6db2bc0ba75c01d75",
+      "ex_date": "2026-06-12",
+      "implementation_announcement_date": "2026-06-05",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 5,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-5ee96f511f3247b087934c760631ce7c98c6f56c8cf4c473fc87429a01036cf4",
+      "ex_date": "2020-05-28",
+      "implementation_announcement_date": "2020-05-22",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 35,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-791cf344175516af8089a60247fc72f35d36ca2c6c60395e1ce1ab6413b0741a",
+      "ex_date": "2024-10-10",
+      "implementation_announcement_date": "2024-09-26",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 12,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-7b4eb5f835920798dc73a81f1af49f1175497c92001e8f23e6265ab56b8f971f",
+      "ex_date": "2014-06-12",
+      "implementation_announcement_date": "2014-06-06",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "share_available_date",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 51,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-7b916cad2fbc07f3a2447744e0df9bfdb7ba55c4414a98c811cb70424400e681",
+      "ex_date": "2025-06-12",
+      "implementation_announcement_date": "2025-06-05",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 10,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-8ce7745a76fa7e598a13e1a65cf7ca2c3a5d175fa49ad584941b5c4159f86135",
+      "ex_date": "2018-07-12",
+      "implementation_announcement_date": "2018-07-06",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 43,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-5e4bdce97c5f98518b989192a5330bdd79e8b2a19e213eb2bc7707f8fdef6b94",
+      "ex_date": "2022-09-28",
+      "implementation_announcement_date": "2022-09-21",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb.bin",
+          "row_index": 25,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/3777b4da9ae0884aac4c3599a40c54cbed0f1bce0628c1e8b4dee4ebfb3a8b32.json",
+          "acquired_at": "2026-10-24T03:22:12.152754+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-63df320d767f8b34caf2c439d3d9a8f230dce1ec6cec29c7a9ae48d516d35e65",
+      "ex_date": "2025-08-20",
+      "implementation_announcement_date": "2025-08-13",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb.bin",
+          "row_index": 5,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/3777b4da9ae0884aac4c3599a40c54cbed0f1bce0628c1e8b4dee4ebfb3a8b32.json",
+          "acquired_at": "2026-10-24T03:22:12.152754+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-989e17ab9f33f8042ccbe3105c64817b2cd460a06c1076062a767662fca8a7dc",
+      "ex_date": "2019-07-22",
+      "implementation_announcement_date": "2019-07-16",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb.bin",
+          "row_index": 42,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/3777b4da9ae0884aac4c3599a40c54cbed0f1bce0628c1e8b4dee4ebfb3a8b32.json",
+          "acquired_at": "2026-10-24T03:22:12.152754+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-a82c19e5ba122d1418ce78cfd1f4034264b1a67e6f487899740ed2daa63db602",
+      "ex_date": "2026-08-10",
+      "implementation_announcement_date": "2026-08-04",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb.bin",
+          "row_index": 0,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/3777b4da9ae0884aac4c3599a40c54cbed0f1bce0628c1e8b4dee4ebfb3a8b32.json",
+          "acquired_at": "2026-10-24T03:22:12.152754+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-9e00975aab776b7dca248abb4c4965d08d330f21dff8556057b1704b653a61a8",
+      "ex_date": "2025-10-15",
+      "implementation_announcement_date": "2025-09-30",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 7,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-b24efd1b6b43e22fdf818b21bad052beca2f7d0d534234a31b2a90331f456169",
+      "ex_date": "2023-06-14",
+      "implementation_announcement_date": "2023-06-07",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 20,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-bc5c61b4c6a548d17d256f15e5764591978af19dde6df49cf96a55705bea412d",
+      "ex_date": "2019-06-26",
+      "implementation_announcement_date": "2019-06-20",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 40,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-dbe5ac47c89c8757e4dc058366f6e7fbac7f44e3a59f35b4ba2516535abd458a",
+      "ex_date": "2013-06-20",
+      "implementation_announcement_date": "2013-06-14",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "share_available_date",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 53,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-dc6dcfffc2874cfd9a037dfa0b1d2d2954d2574a162eaf9191f8ef117941e729",
+      "ex_date": "2021-05-14",
+      "implementation_announcement_date": "2021-05-07",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/82858d81ece536bf7ab2ec9bbb458d191312f99a67c49a16da6ed43f5e302cdc.bin",
+          "row_index": 30,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/9b964a4c6bdf1e2732e42eb9c7cdc1ebb60a3f14ead8fd7945cb9b6e4b4ba828.json",
+          "acquired_at": "2026-10-24T03:22:11.622302+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-bbd67594adcded888033cb4b32b7728d7de0293a80713ecb49feed76c8a4f9fa",
+      "ex_date": "2026-04-22",
+      "implementation_announcement_date": "2026-04-15",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb.bin",
+          "row_index": 3,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/3777b4da9ae0884aac4c3599a40c54cbed0f1bce0628c1e8b4dee4ebfb3a8b32.json",
+          "acquired_at": "2026-10-24T03:22:12.152754+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-c06086ba229b36b133464567a86e77133b6cea903c2d56ecd511aff6e565b825",
+      "ex_date": "2020-06-04",
+      "implementation_announcement_date": "2020-05-28",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb.bin",
+          "row_index": 37,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/3777b4da9ae0884aac4c3599a40c54cbed0f1bce0628c1e8b4dee4ebfb3a8b32.json",
+          "acquired_at": "2026-10-24T03:22:12.152754+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v04-ca-cc291e89fdbddf3846101255427a22d48d1312f3320f7daf8b5cadc55e86290b",
+      "ex_date": "2024-04-30",
+      "implementation_announcement_date": "2024-04-23",
+      "fields": [
+        "implementation_announcement_date",
+        "implementation_date_source",
+        "original_rows",
+        "source_refs"
+      ],
+      "original_rows": [
+        {
+          "body_sha256": "93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb",
+          "body_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/93d43b4e38005a378980625873bdbaa0c2da945c2b21ff951b9cacee6a580deb.bin",
+          "row_index": 17,
+          "receipt_path": "<LEGACY_HANDOFF>/data/local-quant-workbench/workspaces/v04-readiness-full-20261024-v2/v04-originals/v04-independent-evidence-3ccc8c73d881595a1f4a7c08cfc486da1586f9732c27f7bdcb4017fcdca1a3ae/3777b4da9ae0884aac4c3599a40c54cbed0f1bce0628c1e8b4dee4ebfb3a8b32.json",
+          "acquired_at": "2026-10-24T03:22:12.152754+00:00"
+        }
+      ]
+    }
+  ]
+}

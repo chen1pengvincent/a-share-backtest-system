@@ -1,0 +1,32 @@
+{
+  "scope": "发布窗5562，2012-01-04 起至 2026-10-09，正成交量与正收盘",
+  "vendor_field": "Tushare daily_basic.pb 对应运行列 pb_ratio",
+  "tolerance": "abs(total_mv / parent_equity - pb_ratio) <= 0.000050000001",
+  "base_manifest_sha256": "e0db30ef64683ebf6c13f918400437d2f977a2859b38802748a05e5f3733fe3c",
+  "needed_for_strict_98pct": 459,
+  "unknown": {
+    "rows": 173498,
+    "with_vendor_pb": 173408,
+    "within_half_unit_4dp": 116262,
+    "securities_matching": 325
+  },
+  "unknown_before_201404": {
+    "rows": 8252,
+    "with_vendor_pb": 8252,
+    "within_half_unit_4dp": 4899,
+    "securities_matching": 24
+  },
+  "positive_other_equity_negative_control": {
+    "rows": 996672,
+    "with_vendor_pb": 992539,
+    "within_half_unit_4dp": 35964,
+    "securities_matching": 266
+  },
+  "zero_other_equity_control": {
+    "rows": 11872964,
+    "with_vendor_pb": 11871738,
+    "within_half_unit_4dp": 8486417,
+    "securities_matching": 5448
+  },
+  "source_limits": "单日显示值一致是数值旁证，若已知工具非零的行也能匹配，则该条件不能独立判定会计上的零。"
+}

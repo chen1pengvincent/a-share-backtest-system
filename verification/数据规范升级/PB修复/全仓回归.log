@@ -1,0 +1,124 @@
+运行目录 /Users/vincentchen/Desktop/Agents/Codex/股票/股票系统交接包-v3.1.1/source
+开始时间 2026-11-28T01:57:56.478165+00:00
+$ .venv/bin/python -m pytest -q --tb=short -ra tests audit/tests --junitxml=<临时目录>/results.xml
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+............................................................................................................................................. [ 11%]
+............................................................sssssss... [ 12%]
+.................................................................................................................................. [ 16%]
+..................................................................... [ 18%]
+.................................................. [ 19%]
+..................................................................... [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........ss................................................................................................................ [ 27%]
+..................................................................... [ 29%]
+........................................................................ [ 31%]
+......................s................................................. [ 33%]
+......................................sssssss........................... [ 35%]
+.................................................................. [ 37%]
+.................................................... [ 38%]
+........................................................................ [ 40%]
+...................................................................................................................... [ 43%]
+........................................................................ [ 45%]
+...................................................................s.... [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+.......................................................................s [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+.................sssssssssssssssssssssssss.sssss........................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+..............................ss........................................ [ 74%]
+.........................................ssssssss...............s....sss [ 76%]
+sss.s................................................................... [ 78%]
+...................................................s.................... [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+..................s..................................................... [ 89%]
+.................................sssssssss.............ssssssss......... [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+..................................                                       [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/vincentchen/Desktop/Agents/Codex/股票/股票系统交接包-v3.1.1/source/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_m3_supplement.py::test_strategy
+  /Users/vincentchen/Desktop/Agents/Codex/股票/股票系统交接包-v3.1.1/source/.venv/lib/python3.14/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_m3_supplement.py::test_strategy returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_corporate_price_review.py:20: 精简交接包未附历史归档 evidence/differential-dividend-20261120/review-bundle
+SKIPPED [1] tests/test_corporate_scope.py:19: 精简交接包未附历史归档 evidence/adjustment-semantics-20261120/preferred-share-review
+SKIPPED [1] tests/test_historical_states_real_components.py:23: 精简交接包未附历史归档 evidence/multiyear-research-20261011/review/offline-purpose-product-batch-v1
+SKIPPED [1] tests/test_v04_szse_disclosures_adversarial_independent.py:14: 精简交接包未附历史归档 evidence/v04-readiness/szse-residual-halt-disclosures-v2
+SKIPPED [1] audit/tests/test_reference_config_repair.py:7: 精简交接包未附历史归档 audit/repair-20261107
+SKIPPED [9] tests/test_daily_research.py:23: 精简交接包未附历史归档 evidence/daily-research-20261011
+SKIPPED [1] tests/test_m3_supplement.py:255: 需要 M3 工作区里的 r019 基线版本
+SKIPPED [1] tests/test_m3_supplement.py:262: 需要 M3 工作区里的 r019 基线版本
+SKIPPED [1] tests/test_opening_state_halts.py:64: 精简交接包未附历史归档 evidence/multiyear-research-20261011/purpose/primary
+SKIPPED [7] tests/test_provider_addresses.py:311: 精简交接包未附历史归档 evidence/multiyear-research-20261011/review/offline-purpose-product-batch-v1
+SKIPPED [1] tests/test_v04_adversarial.py:1333: 精简交接包未附历史归档 evidence/v04
+SKIPPED [1] tests/test_v04_corporate_ui.py:77: 精简交接包未附历史归档 evidence/v04-readiness/corporate-originals
+SKIPPED [4] tests/test_v04_historical_rules.py:25: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:37: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:46: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [9] tests/test_v04_historical_rules.py:56: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:75: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:82: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:96: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:101: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:107: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:125: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:134: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:142: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:151: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:159: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:176: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:186: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_historical_rules.py:205: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [2] tests/test_v04_historical_rules.py:216: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_readiness_alias_adversarial_independent.py:68: 精简交接包未附历史归档 evidence/v04-readiness/price-factor-followup-independent-v2/alias-identity-review
+SKIPPED [1] tests/test_v04_readiness_alias_adversarial_independent.py:84: 精简交接包未附历史归档 evidence/v04-readiness/price-factor-followup-independent-v2/alias-identity-review
+SKIPPED [1] tests/test_v04_readiness_full_scope.py:20: 精简交接包未附历史归档 evidence/v04-readiness/official-long-history-universe
+SKIPPED [6] tests/test_v04_readiness_full_scope.py:28: 精简交接包未附历史归档 evidence/v04-readiness/official-long-history-universe
+SKIPPED [1] tests/test_v04_readiness_full_scope.py:45: 精简交接包未附历史归档 evidence/v04-readiness/official-long-history-universe
+SKIPPED [1] tests/test_v04_readiness_official_suspension.py:93: 精简交接包未附历史归档 evidence/v04-readiness/official-suspension-intervals-v1
+SKIPPED [1] tests/test_v04_readiness_preparation_adversarial.py:19: The preserved real readiness seed is unavailable
+SKIPPED [1] tests/test_v04_readiness_prepare_daily.py:58: The explicitly retained real 2026-10-23 acceptance source is unavailable
+SKIPPED [1] tests/test_v04_readiness_prepare_daily.py:100: The explicitly retained real 2026-10-23 acceptance source is unavailable
+SKIPPED [1] tests/test_v04_readiness_prepare_daily.py:109: The explicitly retained real 2026-10-23 acceptance source is unavailable
+SKIPPED [1] tests/test_v04_readiness_prepare_daily.py:122: The explicitly retained real 2026-10-23 acceptance source is unavailable
+SKIPPED [1] tests/test_v04_readiness_prepare_daily.py:129: The explicitly retained real 2026-10-23 acceptance source is unavailable
+SKIPPED [1] tests/test_v04_readiness_prepare_daily.py:146: The explicitly retained real 2026-10-23 acceptance source is unavailable
+SKIPPED [1] tests/test_v04_readiness_szse_disclosures.py:92: 精简交接包未附历史归档 evidence/v04-readiness/szse-residual-halt-disclosures-v2
+SKIPPED [1] tests/test_v04_scope_binding_adversarial_independent.py:80: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [3] tests/test_v04_special_listing_rules.py:32: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [3] tests/test_v04_special_listing_rules.py:49: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_special_listing_rules.py:60: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_special_listing_rules.py:72: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [1] tests/test_v04_special_listing_rules.py:79: 精简交接包未附历史归档 evidence/v04-readiness/official-rule-review
+SKIPPED [8] tests/test_v04_suspension_adversarial_independent.py:54: 精简交接包未附历史归档 evidence/v04-readiness/official-suspension-intervals-v1
+3784 passed, 93 skipped, 2 warnings, 122 subtests passed in 284.67s (0:04:44)
+
+$ .venv/bin/python /Users/vincentchen/Desktop/Agents/Codex/股票/核验记录/数据规范升级/PB修复/分档反例核验.py
+17 项通过
+PYTEST_RESULT {"passed": 3784, "skipped": 93, "failed": 0, "errors": 0, "warnings": 2, "xfailed": 0, "xpassed": 0, "subtests_passed": 122, "finance33": 33, "grading17": 17, "finance_in_pytest": true, "grading_in_pytest": true, "daily_operations": 8, "settlement_view": 2, "standalone_grading_passed": 17, "spec_sha256": "38610da38f7d4c22d7546288efdb8cfa32f8e59cb351343b87a877aa3af7b2a1", "operations_sha256_start": {"source/scripts/update_daily_precision.py": "3223fde0d0ddf86eaabcbd037a123afd3d56565cead8325df83a465252e84430", "source/scripts/collect_release_increment.py": "37e93e8b169cd6f1c3e752e4786a417b83b2b7ae2eca6244ec39be6a2150e29c", "source/scripts/stage_release_increment.py": "a070db0c7fa2d3705344c058d1a654ca69bed40a850298e28d95b79826e89a52", "source/scripts/extend_release_runtime.py": "f6e160aa6add1c1481fa481c1dde909de63bb3ab21c816425060f79a7821a957", "source/scripts/build_precision_runtime.py": "e2ffabb1a5bcbe63c529063e6fd8af24b08c0af34d0df94ecec95ed8b5b36098", "source/scripts/precision_equity.py": "28002a4c170f2ef2355960438a48f9d4055c39fd9d52ebbfb2c3ea12133cbdcc", "source/scripts/prepare_settlement_view.py": "6180ff06e81951d3ca8e0466d8dbe3e54d6901722126082d2aa8b5cb36bda524"}, "operations_sha256_end": {"source/scripts/update_daily_precision.py": "3223fde0d0ddf86eaabcbd037a123afd3d56565cead8325df83a465252e84430", "source/scripts/collect_release_increment.py": "37e93e8b169cd6f1c3e752e4786a417b83b2b7ae2eca6244ec39be6a2150e29c", "source/scripts/stage_release_increment.py": "a070db0c7fa2d3705344c058d1a654ca69bed40a850298e28d95b79826e89a52", "source/scripts/extend_release_runtime.py": "f6e160aa6add1c1481fa481c1dde909de63bb3ab21c816425060f79a7821a957", "source/scripts/build_precision_runtime.py": "e2ffabb1a5bcbe63c529063e6fd8af24b08c0af34d0df94ecec95ed8b5b36098", "source/scripts/precision_equity.py": "28002a4c170f2ef2355960438a48f9d4055c39fd9d52ebbfb2c3ea12133cbdcc", "source/scripts/prepare_settlement_view.py": "6180ff06e81951d3ca8e0466d8dbe3e54d6901722126082d2aa8b5cb36bda524"}, "command_exit": 0, "standalone_exit": 0}

@@ -1,0 +1,105 @@
+{
+  "name": "55日通道强势",
+  "family_id": "R4_01_CHANNEL55",
+  "kind": "python",
+  "purpose": "第四轮冻结策略；次日开盘等权调仓；需要 --rebalance-at-open",
+  "price_basis": "adjusted",
+  "universe": {
+    "markets": [
+      "SSE",
+      "SZSE"
+    ],
+    "exclude_st": true,
+    "exclude_delisting": true,
+    "min_circ_mv_yuan": null,
+    "include_codes": [
+      "000001.SZ",
+      "000060.SZ",
+      "000423.SZ",
+      "000623.SZ",
+      "000725.SZ",
+      "000800.SZ",
+      "000927.SZ",
+      "002001.SZ",
+      "002142.SZ",
+      "002405.SZ",
+      "600009.SH",
+      "600031.SH",
+      "600089.SH",
+      "600125.SH",
+      "600177.SH",
+      "600256.SH",
+      "600316.SH",
+      "600395.SH",
+      "600500.SH",
+      "600549.SH",
+      "600642.SH",
+      "600717.SH",
+      "600811.SH",
+      "600879.SH",
+      "600999.SH",
+      "601111.SH",
+      "601288.SH",
+      "601558.SH",
+      "601717.SH",
+      "601898.SH"
+    ]
+  },
+  "entry": {
+    "window": 56,
+    "threshold": "0"
+  },
+  "portfolio": {
+    "target_weight": "0.90",
+    "max_single_weight": "1",
+    "max_positions": 5,
+    "max_buy_securities": 5,
+    "add_to_existing": true,
+    "cross_lot_policy": "explicit_lots_only"
+  },
+  "exit": {
+    "stop_loss_multiple": null,
+    "stop_loss_anchor": "signal_low",
+    "take_profit_multiple": null,
+    "max_hold_days": null,
+    "trend_exit": false,
+    "risk_exit": true,
+    "paused_policy": "count_days_wait",
+    "conflict": "exit_priority",
+    "pending": "until_fill",
+    "known_true_exit": "proceed"
+  },
+  "execution": {
+    "model": "strict_b",
+    "cash_policy": "shrink_before_publish",
+    "commission_rate": "0.0001",
+    "minimum_commission": "5",
+    "slippage_bps": "7.5",
+    "quantity_reference": "signal_close",
+    "reserve": "known_upper_price_plus_fees",
+    "price_rounding": "nearest"
+  },
+  "buy_conditions": null,
+  "factor_layers": [],
+  "missing_policy": "block_affected",
+  "tie_break": "security_id",
+  "unused_exit_types": [
+    "trailing_stop"
+  ],
+  "state_policy": "explicit_json",
+  "parameters": {
+    "case": {
+      "id": "R4_01_CHANNEL55",
+      "name": "55日通道强势",
+      "family": "趋势",
+      "frequency": "weekly",
+      "holdings": 5,
+      "window": 56,
+      "rule": "收盘价/此前55个有效交易日最高收盘价，降序选5只；每周第一个交易日收盘决策。"
+    },
+    "signal_start": "2012-01-04",
+    "last_signal": "2026-09-30"
+  },
+  "source": "\"\"\"Registered, pure signal rules shared by two independent data adapters.\n\nOnly information through the decision date is accepted. This module does not\nread files, accounts, future rows, production code, or platform result lists.\n\"\"\"\nfrom decimal import Decimal\n\ndef number(value):\n    if value is None:\n        return None\n    result=Decimal(str(value))\n    return result if result.is_finite() else None\n\ndef week_number(day):\n    y,m,d=[int(x) for x in day.split('-')]\n    p=y-1\n    days=365*p+p//4-p//100+p//400\n    lengths=[31,28+int(y%4==0 and (y%100!=0 or y%400==0)),31,30,31,30,31,31,30,31,30,31]\n    return (days+sum(lengths[:m-1])+d-1)//7\n\ndef is_rebalance(day, previous_day, frequency):\n    if previous_day is None or frequency=='daily':\n        return True\n    if frequency=='weekly':\n        return week_number(day)!=week_number(previous_day)\n    return (day[:4],(int(day[5:7])-1)//3)!=(previous_day[:4],(int(previous_day[5:7])-1)//3)\n\ndef select(case, day, securities, current, history, membership):\n    scores=[]; rejected={}; value_rows=[]\n    for sid in securities:\n        row=current.get(sid)\n        if not row or row.get('suspended') is not False or row.get('st') is not False or row.get('delisting') is not False or membership.get(sid)!='included':\n            rejected[sid]='not_eligible_or_unknown_status';continue\n        close=number(row.get('close'))\n        if close is None or close<=0:\n            rejected[sid]='close_missing';continue\n        key=case['id']\n        if key=='R4_04_VALUE_BLEND':\n            pe=number(row.get('pe_ttm'));pb=number(row.get('pb_financial'))\n            if pe is None or pb is None or min(pe,pb)<=0:\n                rejected[sid]='positive_PE_and_PB_required';continue\n            value_rows.append((sid,pe,pb));continue\n        rows=[r for r in (history.get(sid) or []) if r['date']<=day and r.get('suspended') is False][-case['window']:]\n        if len(rows)<case['window'] or rows[-1]['date']!=day:\n            rejected[sid]='insufficient_effective_history';continue\n        prices=[]\n        for r in rows:\n            c=number(r.get('close'));factor=number(r.get('adj_factor'))\n            if c is None or factor is None or c<=0 or factor<=0:\n                break\n            prices.append(c*factor)\n        if len(prices)!=len(rows):\n            rejected[sid]='history_value_missing';continue\n        if key=='R4_01_CHANNEL55':\n            score=prices[-1]/max(prices[:-1])\n        elif key=='R4_02_RSI2':\n            changes=[prices[i+1]-prices[i] for i in range(2)]\n            gains=sum(max(v,Decimal(0)) for v in changes)\n            losses=sum(max(-v,Decimal(0)) for v in changes)\n            if gains+losses==0:\n                rejected[sid]='flat_RSI_denominator';continue\n            score=-gains/(gains+losses)\n        elif key=='R4_03_REV5':\n            score=-(prices[-1]/prices[0]-1)\n        elif key=='R4_05_DOWNSIDE60':\n            returns=[prices[i+1]/prices[i]-1 for i in range(60)]\n            score=-sum(min(v,Decimal(0))**2 for v in returns)/60\n        elif key=='R4_06_VOLUME_EVENT':\n            volumes=[number(r.get('volume')) for r in rows]\n            if any(v is None or v<0 for v in volumes) or sum(volumes[:-1])<=0:\n                rejected[sid]='volume_missing_or_zero_baseline';continue\n            score=volumes[-1]*20/sum(volumes[:-1])\n        elif key=='R4_07_ROT120_20':\n            score=prices[-21]/prices[0]-1\n        elif key=='R4_08_RANGE20':\n            span=max(prices)-min(prices)\n            if span==0:\n                rejected[sid]='zero_price_range';continue\n            score=-(prices[-1]-min(prices))/span\n        else:\n            raise ValueError('Unknown registered strategy')\n        scores.append((score,sid))\n    if case['id']=='R4_04_VALUE_BLEND':\n        pe_rank={r[0]:i+1 for i,r in enumerate(sorted(value_rows,key=lambda r:(r[1],r[0])))}\n        pb_rank={r[0]:i+1 for i,r in enumerate(sorted(value_rows,key=lambda r:(r[2],r[0])))}\n        scores=[(Decimal(-pe_rank[sid]-pb_rank[sid]),sid) for sid,pe,pb in value_rows]\n    scores.sort(key=lambda r:(-r[0],r[1]))\n    return dict(selected=[r[1] for r in scores[:case['holdings']]], scores=[[str(r[0]),r[1]] for r in scores], rejected=rejected)\n\ndef evaluate(context, parameters, state):\n    day=context['date']\n    if day>parameters['last_signal']:\n        return {'candidates':[],'exits':[],'state':{'rebalance':False,'selected':(state or {}).get('selected',[])}}\n    visible=[d for d in context['calendar_through_date'] if d>=parameters['signal_start']]\n    previous=visible[-2] if len(visible)>1 else None\n    case=parameters['case']\n    if not is_rebalance(day,previous,case['frequency']):\n        return {'candidates':[],'exits':[],'state':{'date':day,'rebalance':False,'selected':(state or {}).get('selected',[])}}\n    result=select(case,day,context['securities'],context['current'],context['history'],\n                  {sid:context['membership'][sid]['status'] for sid in context['securities']})\n    state=dict(result,date=day,rebalance=True)\n    weight=str(Decimal(1)/len(result['selected'])) if result['selected'] else '0'\n    score_by={sid:score for score,sid in result['scores']}\n    candidates=[]\n    if context['phase']=='new_opportunities':\n        for sid in result['selected']:\n            bar=context['current'][sid]\n            candidates.append({'security_id':sid,'score':score_by[sid],'target_weight':weight,\n                'anchors':{'signal_date':day,'signal_low':bar['low'],'signal_close':bar['close']},'reason':case['id']})\n    # The unchanged opening-target engine owns all reductions and additions.\n    return {'candidates':candidates,'exits':[],'state':state}\n",
+  "schema_version": "v04-strategy-1"
+}

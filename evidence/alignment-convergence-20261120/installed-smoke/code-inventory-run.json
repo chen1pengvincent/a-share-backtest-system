@@ -1,0 +1,502 @@
+[
+  {
+    "path": "rebuild/acceptance.py",
+    "sha256": "a22789a931270b7d5a708e67840f93d197b51b678a010d7b2b6bf8ffd6e57f82"
+  },
+  {
+    "path": "rebuild/corporate_model.py",
+    "sha256": "c80660106d22d6d4546439163629e430ab394dd3d787df8f03e68c93f1e55a0e"
+  },
+  {
+    "path": "rebuild/dataset_rules.py",
+    "sha256": "b23083bc2716abc91d68b3f90fe20b6b0931e29dc6831fd460a29ee41b0ca84f"
+  },
+  {
+    "path": "rebuild/engine.py",
+    "sha256": "526df315d2f72b8c1c398f21b1b3813ed18b81f3e80c2b0fd26f425a7f1299dc"
+  },
+  {
+    "path": "rebuild/indicators.py",
+    "sha256": "a1ab6c1e88aa3ba4ba5119b3bc6e07989e3cfcb8b9ef4ed4c34f95cc33322d6d"
+  },
+  {
+    "path": "rebuild/run_backtest.py",
+    "sha256": "15866e94dfcefe0390b58213a1b882b40f7a12a449ebbf52604ef9aa3d51945f"
+  },
+  {
+    "path": "rebuild/run_results.py",
+    "sha256": "c630ebe7580b1dc5a4a1984acf21c31f08ad2ad1b732048997e4a2eea1549aa8"
+  },
+  {
+    "path": "rebuild/signals.py",
+    "sha256": "71f1fb4e5b5305ab60a6a963fdefaa960528affc88c100c0ee58c635c8e164eb"
+  },
+  {
+    "path": "rebuild/strategy_adapter.py",
+    "sha256": "592bf08feda45036c66d7ffc440bdc65a37ddd71cf5e409df2b7e3a0bd66d598"
+  },
+  {
+    "path": "source/lqw/__init__.py",
+    "sha256": "b908f8a263410d628e794e9d9f2c41799cc09d8f0723aa75519da58918f5a52f"
+  },
+  {
+    "path": "source/lqw/__main__.py",
+    "sha256": "1fd474429c9779602e31cfcca18c5fb42f6758410db34be48c9fe55112c31107"
+  },
+  {
+    "path": "source/lqw/account_records.py",
+    "sha256": "fb5bfc69acdf005f60a629b9fb03f48deef2b29f7c650ef4a7a640b94265f48b"
+  },
+  {
+    "path": "source/lqw/ai.py",
+    "sha256": "6f0a80e21f94670af723045b6ef79729b803a4b8f01b078f37c970fd9a9aec23"
+  },
+  {
+    "path": "source/lqw/ai_budget.py",
+    "sha256": "3c781defb4b5eca4834443b59b67dea2e8a49e1ce4860a78b9f9e87175e8e780"
+  },
+  {
+    "path": "source/lqw/ai_semantics.py",
+    "sha256": "c96e6c58f8e49951d162fe8b19703f306d4dcc500c728a94bdd6d2b9f09e724e"
+  },
+  {
+    "path": "source/lqw/ai_workflow.py",
+    "sha256": "1443cb9c0df824595690105330037ad39208c3d2225ef684414414c6779f897a"
+  },
+  {
+    "path": "source/lqw/akshare_provider.py",
+    "sha256": "6d48afe8cf051e1d14ad409d02cb4664a78d3bf0ebe6188ef99070f25091f34c"
+  },
+  {
+    "path": "source/lqw/app.py",
+    "sha256": "d9566cdf3dfe7c2486226f9d5674ce521d99cacea353be107720db2be231dd3d"
+  },
+  {
+    "path": "source/lqw/build_info.py",
+    "sha256": "486011ffa30a19030b1955ad84f1fcc5ad5b4fb48e58040e312e0fd2f7011ae9"
+  },
+  {
+    "path": "source/lqw/capacity.py",
+    "sha256": "946c011a51557a1df3d9b3fd6853c06a98bff86537745adc340b224f7320ad8f"
+  },
+  {
+    "path": "source/lqw/contracts.py",
+    "sha256": "f3a68736d2e03dbb1aa35930bed71f853955042c8f1ff46abba1f1004528f187"
+  },
+  {
+    "path": "source/lqw/conversion_claim.py",
+    "sha256": "c924f7b022c09a6dcf884802d733acfab1c64afc51919aa2655106c5df9d3886"
+  },
+  {
+    "path": "source/lqw/corporate_actions.py",
+    "sha256": "d679beca9713e1ce2291c30dfa779978429c23877b945da2bc0e1589d1d7b90e"
+  },
+  {
+    "path": "source/lqw/corporate_price_review.py",
+    "sha256": "bbfe136b305155b23251cbaa5391011cfe437782c928ee56538ed2582ff771fe"
+  },
+  {
+    "path": "source/lqw/corporate_scope.py",
+    "sha256": "04a03647506a7ace091ee852299a4bce2dc809b5992c4c9db9056f81839463c7"
+  },
+  {
+    "path": "source/lqw/daily_backtest_launcher.py",
+    "sha256": "f1565698f06ae289e3a8161915f2b7f1bdda4ed917b9ba95ba7fd4d24405b940"
+  },
+  {
+    "path": "source/lqw/daily_backtests.py",
+    "sha256": "bff2bc3a0530833966b175cb9534adc989711c88f703c318b5bdc58da9cc5360"
+  },
+  {
+    "path": "source/lqw/daily_chart.py",
+    "sha256": "d6c39aec96118da05498fb1ae2c6689cd15bff8ee052c01819c2a48b360e3120"
+  },
+  {
+    "path": "source/lqw/daily_checkpoint.py",
+    "sha256": "7dd493b01776704e31df89590ea583d682093ead9a82ed26466c50f55e1003fb"
+  },
+  {
+    "path": "source/lqw/daily_comparison.py",
+    "sha256": "356410d1f420d9a1988006ba22e154d73d082c5c286cb43268314193e430e8ac"
+  },
+  {
+    "path": "source/lqw/daily_contract.py",
+    "sha256": "d832b90d06a10e9a74e3ab6010791db3b4e50b1ecc1d89afc8098c7bad5f921f"
+  },
+  {
+    "path": "source/lqw/daily_research.py",
+    "sha256": "3b8df3667e1b3ae90dc1f87527c45a3a18023a89e26ac3b6d5b8baa780efe56a"
+  },
+  {
+    "path": "source/lqw/daily_statistics.py",
+    "sha256": "b0077f7b58f6dac69809d1eeaa2efff891bdc4838acaa27b54bf6325a6c083ba"
+  },
+  {
+    "path": "source/lqw/daily_trace.py",
+    "sha256": "a344de59f9b03fed96b3d8c2d90259269eb359fc1b2f0a109d38444a84520698"
+  },
+  {
+    "path": "source/lqw/daily_verification.py",
+    "sha256": "753db0e925016e09eda52b2a1a4eb07b46e568bcfc19be51e2a48c11d2a271d0"
+  },
+  {
+    "path": "source/lqw/data.py",
+    "sha256": "43dd66410ff540d9518e50504d309e1148d711d38dca0b405ce9f0cb870be45c"
+  },
+  {
+    "path": "source/lqw/data_integrity.py",
+    "sha256": "66bd37c639b3b4d199222ab891d30dfe4a2b04fae7144750811a9f36f4f1b5ed"
+  },
+  {
+    "path": "source/lqw/dated_price_rules.py",
+    "sha256": "b86d480646c62ba9c167ba1452b94ddb0fe14eb6152cff065e5365395d5a822d"
+  },
+  {
+    "path": "source/lqw/detail_store.py",
+    "sha256": "441d0caa9cd4e48eef70b2f69010005e9642aa50cd55cee602416e19b2b87dc5"
+  },
+  {
+    "path": "source/lqw/drafts.py",
+    "sha256": "fa9fa4edce468273d2de3392da2ccbcb9f9f9267fda84266164efcaade86fa42"
+  },
+  {
+    "path": "source/lqw/engine.py",
+    "sha256": "2fef176bc8e3ed072d4182869c127cb431dc487c6ba883d057840edd0f83c2e0"
+  },
+  {
+    "path": "source/lqw/errors.py",
+    "sha256": "3789c780fb972204c25389f9f5ced5d83c21ba3f595455ad18f2c4346d6f2b4c"
+  },
+  {
+    "path": "source/lqw/evidence.py",
+    "sha256": "8c290d891ce0aff9b18717fcd3f85baea038f3c2b9296f2e32c256a9828c7c52"
+  },
+  {
+    "path": "source/lqw/factors.py",
+    "sha256": "0fa16880c6fb0d6558b246180fd2c77fcb8a814e2ea1ce54e3d45361ec0120bb"
+  },
+  {
+    "path": "source/lqw/financial_valuation.py",
+    "sha256": "b5465b6b17913825c7cfbf440c98d5ad4dc055b81f8707558c8bf25f3b4993a5"
+  },
+  {
+    "path": "source/lqw/historical_access.py",
+    "sha256": "f8f9bb8fe6bfe786b13411fff429ad6d7a2a93a38d5795757595b0fc8d23dcce"
+  },
+  {
+    "path": "source/lqw/historical_data.py",
+    "sha256": "e065f64070363e1a7250c85b33a4ff180966390530ea33c165f706130a164182"
+  },
+  {
+    "path": "source/lqw/historical_source_compare.py",
+    "sha256": "45b0f290e033f7d04f7c95cbbe683d8efce5960589f2f1b59945181186e06b28"
+  },
+  {
+    "path": "source/lqw/historical_states.py",
+    "sha256": "b64214bc2422e8035f1f5da6f5754181e02878596c6cbadfc27d2091a8119e61"
+  },
+  {
+    "path": "source/lqw/historical_update.py",
+    "sha256": "139475d7ad2b61e4d32942f8b67384acbd50a814c881b598f6aab10e686ca930"
+  },
+  {
+    "path": "source/lqw/identity_scope.py",
+    "sha256": "9c7d92244260d3a14094d78c5d02c456ed1d51a9d3ab1743d73f4e84e5358c88"
+  },
+  {
+    "path": "source/lqw/ingestion.py",
+    "sha256": "5c3dccc08b73d45079cbc993f8ec867582d0533afe0a20b14d3c8f8de13b7171"
+  },
+  {
+    "path": "source/lqw/intraday_halts.py",
+    "sha256": "f57998d7ab40ff842522c9fab0f93dd0f8e94bc1010989608c015444f67b5383"
+  },
+  {
+    "path": "source/lqw/issuer_equity.py",
+    "sha256": "e03a4b47c5866335cdb558e4e45e3a6045ec36caa45a1334afb2750adc4387ec"
+  },
+  {
+    "path": "source/lqw/issuer_profit.py",
+    "sha256": "e7d30f99300f1b8df35abe3de052651759b8f8e5c4841977450ae3341620b704"
+  },
+  {
+    "path": "source/lqw/labels.py",
+    "sha256": "265e656b096e0c992b8ce18274fa997e3ddf226dca768d24c5d91b853057ca65"
+  },
+  {
+    "path": "source/lqw/launcher.py",
+    "sha256": "f86848d65527ff60ae4e5b259ef7c647686b8906bd1b7350f0c325b97f32c4cd"
+  },
+  {
+    "path": "source/lqw/listing_intervals.py",
+    "sha256": "008d0eca4149c52658632f65e653bd8bb96b5fc46fda51339835620a3fd941e6"
+  },
+  {
+    "path": "source/lqw/macro.py",
+    "sha256": "f4f3291fb4eede6fd0c1e6699d25fcdd25f699dc62eac615c7242d8205f1da05"
+  },
+  {
+    "path": "source/lqw/macro_overlay.py",
+    "sha256": "c387c875cadee442a97d7ed0d75e37b4e4358638d0f4d3a12ab45269a335cc3b"
+  },
+  {
+    "path": "source/lqw/market_view.py",
+    "sha256": "2f7579ce596ad95f4795413643ddc16f143907a7e3e92acff8d828c97cc47bf8"
+  },
+  {
+    "path": "source/lqw/migration.py",
+    "sha256": "656f104c291b45d40f648d52ccfc9f6ac29ec71fa01cf9ab0150001e6fc8675d"
+  },
+  {
+    "path": "source/lqw/multiyear_contract.py",
+    "sha256": "da144966869eff81ed16633854a064a0fe399ce0a64ac6b0a261fa156f6550e1"
+  },
+  {
+    "path": "source/lqw/multiyear_inputs.py",
+    "sha256": "3c2b796590eab2058d6d86bbe94872ec23b8e2811e3758c04721c40a9e4e3cbf"
+  },
+  {
+    "path": "source/lqw/multiyear_provider.py",
+    "sha256": "9b32e428df893bbf95e228817fd413d7e8e1d2443bc18226353c4266a049d8cc"
+  },
+  {
+    "path": "source/lqw/native_notifications.py",
+    "sha256": "ee486e4aff5b4d8a7941e9d5888feb2f8131dec1e025b1d50d276b1042a46249"
+  },
+  {
+    "path": "source/lqw/normalization.py",
+    "sha256": "4a6dd84497a19197e78ea7c6e07e6bf27d6d782439347480c64505c75115bcaa"
+  },
+  {
+    "path": "source/lqw/opening_targets.py",
+    "sha256": "5ae44975de300119448f25b20bdcbda59d96efd2ebef04004b563d89b22df219"
+  },
+  {
+    "path": "source/lqw/provider_addresses.py",
+    "sha256": "45b3c227a73ab449100186b1e4d5ea3d2271dfd073c93c93849e14b2c25df0d7"
+  },
+  {
+    "path": "source/lqw/research.py",
+    "sha256": "70fe5073037203e605854998e82126191924af9d3244f24c5505f338c2a5e9bc"
+  },
+  {
+    "path": "source/lqw/research_fields.py",
+    "sha256": "d4f19f983fb74bfdac8fe515b4a9ae5d1ad41ba47dab24cdc30675208eddcd7e"
+  },
+  {
+    "path": "source/lqw/research_policy.py",
+    "sha256": "a6b57b5e6bad8801b7a71f982bfe37ec40dbdc01d03da85d1ff8ef1c2d97ebe5"
+  },
+  {
+    "path": "source/lqw/research_scope.py",
+    "sha256": "8b962a53ec8446e4d24710d8baaf50af4943b37d209b857c50ab6204ad3edc50"
+  },
+  {
+    "path": "source/lqw/rolling_pipeline.py",
+    "sha256": "2ff992652c0c911e6de4af422e3786353ed3d8b1757ebb1875a6d6e9a9935a9b"
+  },
+  {
+    "path": "source/lqw/rules.py",
+    "sha256": "0f5ee36d4dae8cc268faa78ba48dc0056005811d528d10f2e50fdba7873f3f95"
+  },
+  {
+    "path": "source/lqw/runtime_command.py",
+    "sha256": "4f3f566f0c6bbb61e03b75f9d876bfeee6b53fd80aa7f486476f3c3091397fa1"
+  },
+  {
+    "path": "source/lqw/scheduled_models.py",
+    "sha256": "c94c48cd37310373c9925899b2cab2f173a095b339f7b604782b5505252d1c80"
+  },
+  {
+    "path": "source/lqw/scheduler.py",
+    "sha256": "18212c8bfcfc44d9ad16c0f54c83752e7fb4243f10b875a37066ab2e228825df"
+  },
+  {
+    "path": "source/lqw/scope_contracts.py",
+    "sha256": "c18532f6861a48680dc1a97ae8a41a8a9fe4a2beca5b5609af8074d3a7345b05"
+  },
+  {
+    "path": "source/lqw/security.py",
+    "sha256": "ddf56bdee296483198991224fca73141ab35bd7b811254d16df4a55611fc885c"
+  },
+  {
+    "path": "source/lqw/share_exchange_inputs.py",
+    "sha256": "b73b8d54dfc333bdefe36bdc6e084e5501cbf8f987ae15b4ed88c8538aac1ca8"
+  },
+  {
+    "path": "source/lqw/share_transfer.py",
+    "sha256": "1b706bcdc437b4a49fdd5b489d9606355a744769a61980ca6ff757081bda895b"
+  },
+  {
+    "path": "source/lqw/state_admission.py",
+    "sha256": "6aa53834587087e0aa78cf590f7f6c638b8953a20ace7657b3b3182b0c2f562b"
+  },
+  {
+    "path": "source/lqw/store.py",
+    "sha256": "22a5a42436179e774ac4128105bc73bdd79215c6edfc39dcc8dceaa07580339c"
+  },
+  {
+    "path": "source/lqw/strategies.py",
+    "sha256": "86622bc862fdf0c3cb946d25f2e96f7a6d5492c8ab56aa9c72893ccbacae29e9"
+  },
+  {
+    "path": "source/lqw/stream_snapshot.py",
+    "sha256": "f44ca4641033f56ea03ca67608f84707c8f43fab77798bc4f2e9d9b12149e2a6"
+  },
+  {
+    "path": "source/lqw/supplement.py",
+    "sha256": "5c56380ba9e3da9dd0370c3d43185cf1f57ef448111521cd0eb64184e595898b"
+  },
+  {
+    "path": "source/lqw/tickflow_provider.py",
+    "sha256": "35d6046babbf3b0274b2ed587e8fa8070f0f1cb086f4096b8e287f2a05a0c782"
+  },
+  {
+    "path": "source/lqw/timing.py",
+    "sha256": "15e2643a38464fb03c2d127008915a0163c0221279fa701f4e46e1611ede5f4d"
+  },
+  {
+    "path": "source/lqw/v04_account_storage.py",
+    "sha256": "a29bb8a7a3b2452186fcfd712d39d561f5ad17dea6026149da78270f672b57b8"
+  },
+  {
+    "path": "source/lqw/v04_api.py",
+    "sha256": "b2f03a90ff8e722c8d32cc88a819641103c696d071326fc73525c58216f9163f"
+  },
+  {
+    "path": "source/lqw/v04_corporate.py",
+    "sha256": "1e4fd3d7f6d2762c491f84f6dac313f62626330de947721e937072dafd7fe50d"
+  },
+  {
+    "path": "source/lqw/v04_corporate_evidence.py",
+    "sha256": "23fa3c136df83b3b1e7d352d8f5418d3d7c57e46e430f96f8de1116d9c61958f"
+  },
+  {
+    "path": "source/lqw/v04_corporate_ledger.py",
+    "sha256": "f02b8ca4e4195c88dfa6dfa6dea7e819a8e1d1a74fe46159021a78c73a63432f"
+  },
+  {
+    "path": "source/lqw/v04_corporate_partitions.py",
+    "sha256": "8b88236755b37e3f82e67b4801e7d7e5bb8e313e9fc59fb452db84f53ce4872f"
+  },
+  {
+    "path": "source/lqw/v04_corporate_policy.py",
+    "sha256": "7ee6715d7b52c4523cafb0bce858f70e0b067e355cb3df70cc26cfd5ce191e10"
+  },
+  {
+    "path": "source/lqw/v04_corporate_ui.py",
+    "sha256": "d9f0001712db2ef3d2198a56327389bce2d6696a767ebe44b3d38d947ad0f89e"
+  },
+  {
+    "path": "source/lqw/v04_daily_view.py",
+    "sha256": "50ae3e24e46ec4ba28c1755546dc401cf7a25a7a5cbf7247b76c4dd7ba0f529a"
+  },
+  {
+    "path": "source/lqw/v04_document_graph.py",
+    "sha256": "fe969d0688fac483d8c327025c343220659a8871e84b629b21696a637b48eb64"
+  },
+  {
+    "path": "source/lqw/v04_errors.py",
+    "sha256": "8b01f0ea3f48f5112839bbc1f6f4ab742da8689fd7f6b2c16817de6699dbe353"
+  },
+  {
+    "path": "source/lqw/v04_execution.py",
+    "sha256": "e5419b85645e55ead5b966834c34b781a6b788a565a9325b4022baad6fed5caf"
+  },
+  {
+    "path": "source/lqw/v04_historical_rules.py",
+    "sha256": "2b16a47bd63c1959edabc2a63ee162875315f0edcff20cd1e1b7a26f55b021b1"
+  },
+  {
+    "path": "source/lqw/v04_immutable.py",
+    "sha256": "fe5a9f4c8bc77551b783d429abb2989c27f06ef47971f5868d689df288a69bf0"
+  },
+  {
+    "path": "source/lqw/v04_ingestion.py",
+    "sha256": "51690b95c215685ec0fce40475154863a20d5cb058acb5998f8f38c444f622cd"
+  },
+  {
+    "path": "source/lqw/v04_inputs.py",
+    "sha256": "6cc30403a6bb27d177b4358efc063d7b7f1c7d14c525b01ddd8ab74aa96494ba"
+  },
+  {
+    "path": "source/lqw/v04_macro_gate.py",
+    "sha256": "c0703504ab8d07629a52c88695458fcb819a33f36a60867f419e7c999e32f53e"
+  },
+  {
+    "path": "source/lqw/v04_objects.py",
+    "sha256": "31082543a633c7065e06af40e48912120d42106124a44775b23958d9bfa99cdf"
+  },
+  {
+    "path": "source/lqw/v04_partitioned.py",
+    "sha256": "8fdaa4de237674e6328ca2e6d1c88739b8a5d344f3910b0afbc8a3751060bbfa"
+  },
+  {
+    "path": "source/lqw/v04_plan_storage.py",
+    "sha256": "6f2a6879346a1bd9e27c7f334b48deec6184a228bdf6a9a155bc5c29cfaadc8d"
+  },
+  {
+    "path": "source/lqw/v04_postprocess.py",
+    "sha256": "2bf4673431552e0f784d93952cb8435c78bc02e5a9aa3473b4a6ab585be2aab2"
+  },
+  {
+    "path": "source/lqw/v04_price_limits.py",
+    "sha256": "0b9b49514e4b9e43f3c27bef0bb3cf25a8f7abebe4d60b39a8f52c05e93a173e"
+  },
+  {
+    "path": "source/lqw/v04_python.py",
+    "sha256": "83b58a6b43d99d9e5d69c49672f568f513015e2f8e86aa46d6615862d8a0ac58"
+  },
+  {
+    "path": "source/lqw/v04_python_child.py",
+    "sha256": "9c2e0b573c962d639f8e3eab0892091a29225e0658aeb37c10bd253a081f52fe"
+  },
+  {
+    "path": "source/lqw/v04_python_wire.py",
+    "sha256": "b7b8ef32881274ebe256fbf7fab7e6ee66e118f55f1a176068fa6764d31a6148"
+  },
+  {
+    "path": "source/lqw/v04_replay.py",
+    "sha256": "1bd7fcbd1b5dc99f2d3bd065a3494398e1aa36e704926d78c08623563b22a12a"
+  },
+  {
+    "path": "source/lqw/v04_reports.py",
+    "sha256": "8fa0be9fe0f79a96d7b93a25821e37355e5c43ed82db32a304176e890d63459d"
+  },
+  {
+    "path": "source/lqw/v04_research.py",
+    "sha256": "b5529849c527a8646518ea492f98a57eda395fab7bf8573b2a55e1a091955bb6"
+  },
+  {
+    "path": "source/lqw/v04_result_rows.py",
+    "sha256": "b4290318612ec328919cc73c8c0e137a432bc1d2d5470923d1da6dada5471f26"
+  },
+  {
+    "path": "source/lqw/v04_runtime_history.py",
+    "sha256": "e3903e56def2aade104e86c24df2c8ca1e90570165adfceedcc6b058309e40b0"
+  },
+  {
+    "path": "source/lqw/v04_scheduler.py",
+    "sha256": "e4a8fd8066fa16f7d0f4155a592078d3764719eff6c20893edc4cdd1e5a7c485"
+  },
+  {
+    "path": "source/lqw/v04_scope.py",
+    "sha256": "a3577231797049e395fd1a1d41a413359317c3161b0828941cac2c1966f46af3"
+  },
+  {
+    "path": "source/lqw/v04_service.py",
+    "sha256": "a684f4fed77f066f60ebc5bbdaa6f1393be33862bc72298e6a42bb7db6f4c4ef"
+  },
+  {
+    "path": "source/lqw/v04_strategy.py",
+    "sha256": "d70c91d53e0ecda5902f9f13f145edd4d024610e2bc6ed14c75d7ce7dabc87ab"
+  },
+  {
+    "path": "source/lqw/v04_streaming.py",
+    "sha256": "e7e4d2af2e670ce19cf220fca0591f66455665cfc8fef3b37a98145ccdeeeb4b"
+  },
+  {
+    "path": "source/lqw/worker.py",
+    "sha256": "dd7193f3cff78637e5031c2eb9de780b8dc3a3ec08a3b1a29b99108bd0fb827a"
+  }
+]

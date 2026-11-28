@@ -1,0 +1,17 @@
+{
+  "flat_from_listing": {
+    "bars": 100,
+    "last_j": 50.0,
+    "max_abs_error": 0.0
+  },
+  "flat_after_prices": {
+    "bars": 103,
+    "last_j": 33.21576321910034,
+    "max_abs_error": 2.842170943040401e-14
+  },
+  "nonflat": {
+    "bars": 90,
+    "last_j": 31.192636423404508,
+    "max_abs_error": 2.842170943040401e-14
+  }
+}

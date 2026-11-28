@@ -1,0 +1,31 @@
+{
+  "source": "actual Chrome UI download",
+  "download_name": "v04-v04-run-task-88e5dbda93d74961bcb675c10f208894-rows.csv",
+  "rows": 544,
+  "report_rows": 544,
+  "row_identity_and_factor_match": true,
+  "columns": [
+    "dataset_id",
+    "date",
+    "evidence_kind",
+    "factor_reason",
+    "factor_status",
+    "factor_value",
+    "label_end",
+    "label_reason",
+    "label_start",
+    "label_status",
+    "label_value",
+    "membership_status",
+    "mode",
+    "observed_factor_status",
+    "observed_factor_value",
+    "observed_label_status",
+    "observed_label_value",
+    "run_id",
+    "scope",
+    "security_id",
+    "strategy_version"
+  ],
+  "sha256": "7b3628256e202a13b15826362a8c5c42b9fd6b5cf33a7b2935122a28aca7f5e0"
+}

@@ -1,0 +1,277 @@
+{
+  "valuation_sha256": "ce46db22225df7964be9743e1af0105cb80865553fb8c86bf59204569c951e8e",
+  "decision_sha256": "76d943604aa9bf85124a50f1b757c617cfbb69a28ba1828dfce044e7d68cd381",
+  "base_manifest_sha256": "e0db30ef64683ebf6c13f918400437d2f977a2859b38802748a05e5f3733fe3c",
+  "dates": {
+    "2012-01-04": {
+      "eligible": 2115,
+      "pb_local_missing_native_positive": 9
+    },
+    "2012-04-05": {
+      "eligible": 2141,
+      "pb_local_missing_native_positive": 9
+    },
+    "2012-07-02": {
+      "eligible": 2244,
+      "pb_local_missing_native_positive": 9
+    },
+    "2012-10-08": {
+      "eligible": 2320,
+      "pb_local_missing_native_positive": 15
+    },
+    "2013-01-04": {
+      "eligible": 2327,
+      "pb_local_missing_native_positive": 13
+    },
+    "2013-04-01": {
+      "eligible": 2324,
+      "pb_local_missing_native_positive": 11
+    },
+    "2013-07-01": {
+      "eligible": 2326,
+      "pb_local_missing_native_positive": 11
+    },
+    "2013-10-08": {
+      "eligible": 2315,
+      "pb_local_missing_native_positive": 11
+    },
+    "2014-01-02": {
+      "eligible": 2307,
+      "pb_local_missing_native_positive": 12
+    },
+    "2014-04-01": {
+      "eligible": 2304,
+      "pb_local_missing_native_positive": 31
+    },
+    "2014-07-01": {
+      "eligible": 2271,
+      "pb_local_missing_native_positive": 16
+    },
+    "2014-10-08": {
+      "eligible": 2282,
+      "pb_local_missing_native_positive": 18
+    },
+    "2015-01-05": {
+      "eligible": 2305,
+      "pb_local_missing_native_positive": 38
+    },
+    "2015-04-01": {
+      "eligible": 2305,
+      "pb_local_missing_native_positive": 28
+    },
+    "2015-07-01": {
+      "eligible": 2308,
+      "pb_local_missing_native_positive": 57
+    },
+    "2015-10-08": {
+      "eligible": 2307,
+      "pb_local_missing_native_positive": 16
+    },
+    "2016-01-04": {
+      "eligible": 2507,
+      "pb_local_missing_native_positive": 32
+    },
+    "2016-04-01": {
+      "eligible": 2487,
+      "pb_local_missing_native_positive": 33
+    },
+    "2016-07-01": {
+      "eligible": 2546,
+      "pb_local_missing_native_positive": 33
+    },
+    "2016-10-10": {
+      "eligible": 2651,
+      "pb_local_missing_native_positive": 30
+    },
+    "2017-01-03": {
+      "eligible": 2774,
+      "pb_local_missing_native_positive": 52
+    },
+    "2017-04-05": {
+      "eligible": 2897,
+      "pb_local_missing_native_positive": 60
+    },
+    "2017-07-03": {
+      "eligible": 2970,
+      "pb_local_missing_native_positive": 50
+    },
+    "2017-10-09": {
+      "eligible": 3121,
+      "pb_local_missing_native_positive": 35
+    },
+    "2018-01-02": {
+      "eligible": 3191,
+      "pb_local_missing_native_positive": 37
+    },
+    "2018-04-02": {
+      "eligible": 3191,
+      "pb_local_missing_native_positive": 49
+    },
+    "2018-07-02": {
+      "eligible": 3262,
+      "pb_local_missing_native_positive": 37
+    },
+    "2018-10-08": {
+      "eligible": 3387,
+      "pb_local_missing_native_positive": 33
+    },
+    "2019-01-02": {
+      "eligible": 3475,
+      "pb_local_missing_native_positive": 37
+    },
+    "2019-04-01": {
+      "eligible": 3487,
+      "pb_local_missing_native_positive": 45
+    },
+    "2019-07-01": {
+      "eligible": 3478,
+      "pb_local_missing_native_positive": 42
+    },
+    "2019-10-08": {
+      "eligible": 3536,
+      "pb_local_missing_native_positive": 32
+    },
+    "2020-01-02": {
+      "eligible": 3609,
+      "pb_local_missing_native_positive": 30
+    },
+    "2020-04-01": {
+      "eligible": 3658,
+      "pb_local_missing_native_positive": 33
+    },
+    "2020-07-01": {
+      "eligible": 3644,
+      "pb_local_missing_native_positive": 34
+    },
+    "2020-10-09": {
+      "eligible": 3813,
+      "pb_local_missing_native_positive": 30
+    },
+    "2021-01-04": {
+      "eligible": 3920,
+      "pb_local_missing_native_positive": 30
+    },
+    "2021-04-01": {
+      "eligible": 4024,
+      "pb_local_missing_native_positive": 31
+    },
+    "2021-07-01": {
+      "eligible": 4174,
+      "pb_local_missing_native_positive": 32
+    },
+    "2021-10-08": {
+      "eligible": 4300,
+      "pb_local_missing_native_positive": 34
+    },
+    "2022-01-04": {
+      "eligible": 4414,
+      "pb_local_missing_native_positive": 37
+    },
+    "2022-04-01": {
+      "eligible": 4496,
+      "pb_local_missing_native_positive": 57
+    },
+    "2022-07-01": {
+      "eligible": 4562,
+      "pb_local_missing_native_positive": 72
+    },
+    "2022-10-10": {
+      "eligible": 4687,
+      "pb_local_missing_native_positive": 72
+    },
+    "2023-01-03": {
+      "eligible": 4765,
+      "pb_local_missing_native_positive": 75
+    },
+    "2023-04-03": {
+      "eligible": 4817,
+      "pb_local_missing_native_positive": 75
+    },
+    "2023-07-03": {
+      "eligible": 4864,
+      "pb_local_missing_native_positive": 76
+    },
+    "2023-10-09": {
+      "eligible": 4941,
+      "pb_local_missing_native_positive": 75
+    },
+    "2024-01-02": {
+      "eligible": 4974,
+      "pb_local_missing_native_positive": 93
+    },
+    "2024-04-01": {
+      "eligible": 4995,
+      "pb_local_missing_native_positive": 88
+    },
+    "2024-07-01": {
+      "eligible": 4956,
+      "pb_local_missing_native_positive": 87
+    },
+    "2024-10-08": {
+      "eligible": 4967,
+      "pb_local_missing_native_positive": 77
+    },
+    "2025-01-02": {
+      "eligible": 4980,
+      "pb_local_missing_native_positive": 101
+    },
+    "2025-04-01": {
+      "eligible": 4993,
+      "pb_local_missing_native_positive": 95
+    },
+    "2025-07-01": {
+      "eligible": 4963,
+      "pb_local_missing_native_positive": 102
+    },
+    "2025-10-09": {
+      "eligible": 4968,
+      "pb_local_missing_native_positive": 75
+    },
+    "2026-01-05": {
+      "eligible": 4995,
+      "pb_local_missing_native_positive": 95
+    },
+    "2026-04-01": {
+      "eligible": 5005,
+      "pb_local_missing_native_positive": 96
+    },
+    "2026-07-01": {
+      "eligible": 4978,
+      "pb_local_missing_native_positive": 83
+    }
+  },
+  "totals": {
+    "eligible": 208923,
+    "pb_local_missing_native_positive": 2726
+  },
+  "rank_tests": {
+    "local_exact": 27,
+    "local_intersection": 577,
+    "native_pe_only_exact": 32,
+    "native_pe_only_intersection": 581,
+    "native_pb_only_exact": 44,
+    "native_pb_only_intersection": 584,
+    "both_native_exact": 59,
+    "both_native_intersection": 590
+  },
+  "signal_trace_sha256": "768b30a01b2af5e70eed3aabf9a73ae5eedffeee02c1d0b288377077e4c246a1",
+  "missing_causes": {
+    "缺在先披露": 893,
+    "归母净资产缺值": 82,
+    "其他权益工具未核实": 176382,
+    "普通股权益非正": 86026,
+    "市值为空或非正": 0,
+    "剩余": 0
+  },
+  "eligible_source": "修复后实际决策",
+  "previous": {
+    "pb_local_missing_native_positive": 188482,
+    "pb_local_missing_among_native_top_ten": 203,
+    "pe_local_missing_native_positive": 67,
+    "eligible_security_dates": 208923
+  },
+  "before_repair": {
+    "eligible": 208923,
+    "pb_local_missing_native_positive": 4768
+  }
+}

@@ -1,0 +1,62 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+/build/
+/dist/
+*.egg-info/
+node_modules/
+vendor/
+
+# macOS metadata & system files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Runtime & local databases / large market data bundles
+.runtime/
+data/
+datasets/
+out-check/
+out-run/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.db
+*.npz
+*.parquet
+*.tar.gz
+*.tar.xz
+*.zip
+*.dmg
+
+# Credentials & local tokens
+.env
+.env.*
+*token*.txt
+*token*.json
+*credential*.json
+*secret*.json
+*.pem
+*.key
+id_rsa*
+
+# Temporary verification scratch directories
+verification/数据规范升级/底座/
+verification/数据规范升级/实测/
+verification/数据规范升级/旧底座同引擎/
+verification/数据规范升级/PB修复/底座/
+verification/数据规范升级/PB修复/单源底座/
+verification/数据规范升级/PB修复/实测/
+verification/数据规范升级/PB修复/索引/普通股权益状态.json

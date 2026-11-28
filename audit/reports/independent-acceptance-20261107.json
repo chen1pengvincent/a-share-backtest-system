@@ -1,0 +1,49 @@
+{
+  "purpose": "independent_strategy_acceptance",
+  "pass": true,
+  "verdict": "PASS",
+  "issues": [],
+  "metrics": {
+    "total_return": {
+      "local": "-0.130939961",
+      "reference": "-0.1309910284576016",
+      "difference_percentage_points": "0.0051067457601600",
+      "pass": true
+    },
+    "max_drawdown": {
+      "local": "0.1613028684110266523412334718",
+      "reference": "0.1612869291285956894959319581",
+      "difference_percentage_points": "0.0015939282430962845301513700",
+      "pass": true
+    },
+    "win_rate": {
+      "local": "0.2734806629834254143646408840",
+      "reference": "0.2734806629834254143646408840",
+      "difference_percentage_points": "0E-28",
+      "pass": true
+    }
+  },
+  "tolerances_percentage_points": {
+    "total_return": "0.1",
+    "max_drawdown": "0.1",
+    "win_rate": "0.5"
+  },
+  "runs": {
+    "local": {
+      "directory": "<LEGACY_HANDOFF>/source/audit/evidence/independent-20261106/local-v3",
+      "run_id": "5be9e63d-9f1a-4b25-a3b6-8cd136416c36",
+      "manifest_sha256": "43f59717d9b647408c46a2165d3983c43f2b5c0104135f7350165800c408f4ac",
+      "origin": "tushare",
+      "data_sha256": "c9a5e13b7f8f7f02287a5aa29fe0ea86b53aed7633803f805745c3b944e1da7c",
+      "code_sha256": "20f4eab06b586e7e2293cc496b9b8b4f55350f35e9929df527250cb05e73b443"
+    },
+    "reference": {
+      "directory": "<LEGACY_HANDOFF>/source/audit/evidence/independent-20261106/joinquant-v1",
+      "run_id": "joinquant-4b5f8abec29a3eceeeb89c6e39e23048",
+      "manifest_sha256": "c9154e7037b0f35c8a64f9c8d4afeb5c020646f6e833c90d0b8015dbd63d687c",
+      "origin": "joinquant",
+      "data_sha256": "3211c9da8c0524576a783177ceb7fd35ebf9d28756a834b7c19c1e39bb45446f",
+      "code_sha256": "c8e20cfeaf8cbc967d19dc9833203640daa5e691aee47a27247dab8e7ad4bf40"
+    }
+  }
+}

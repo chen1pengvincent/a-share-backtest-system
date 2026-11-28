@@ -1,0 +1,72 @@
+A 股回测系统个人使用与非商业许可协议
+A-Share Backtest System Personal & Non-Commercial License (v1.0)
+
+版权所有 (c) 2026 Vincent Chen (@chen1pengvincent)。保留所有权利。
+Copyright (c) 2026 Vincent Chen (@chen1pengvincent). All Rights Reserved.
+
+重要声明：本软件及配套文档、数据规范、核验脚本与报告（统称“本项目”）并非采用 MIT 或其他允许无条件商业使用的开源协议。使用、复制、修改或分发本项目的任何部分，即表示您已阅读、理解并同意受本协议全部条款的约束。
+
+IMPORTANT NOTICE: This software and its associated documentation, data specifications, verification scripts, and reports (collectively, the "Project") are NOT licensed under the MIT License or any other unconditional commercial open-source license. By using, copying, modifying, or distributing any part of the Project, you acknowledge that you have read, understood, and agreed to be bound by all terms of this License.
+
+========================================================================
+一、 中文条款 (Chinese Terms - Governing Language)
+========================================================================
+
+1. 个人非商业使用授权 (Grant of Personal Non-Commercial License)
+   著作权人特此授予您一项免费的、非排他的、不可转让的、不可再许可（no sublicense）的、可撤销的许可，仅限将本项目用于以下非商业目的：
+   (a) 个人学习、高校及非营利科研机构的非商业教学与学术研究、以及个人技术交流；
+   (b) 个人非商业性质的量化策略回测、历史数据研究与自用验证；
+   (c) 在遵守本协议的前提下，为上述个人非商业研究目的对本项目代码进行本地修改。
+
+2. 严禁未经授权的商业使用 (Prohibition of Commercial Use)
+   除事先获得著作权人另行签署的书面商业授权外，严禁将本项目（或其任何衍生作品、修改版本、构建产物、核验底座）用于任何商业用途，包括但不限于：
+   (a) 在任何商业机构、企业法人、私募基金、公募基金、证券公司、资管机构、投资顾问公司、营业性团队或其他组织机构的内部投研、日常运营或生产环境中使用（第 1 条(a)款明确允许的非营利高校/科研机构教学与学术研究除外）；
+   (b) 基于本项目向任何第三方提供收费或商业性质的量化回测服务、数据服务、策略托管、SaaS 平台、API 接口、投研报告、咨询服务或付费培训课程；
+   (c) 将本项目或其修改版本作为商业软件、硬件或付费产品的组成部分进行打包、销售、出租、再许可或分发。
+
+3. 商业授权沟通方式 (Commercial Licensing Contact)
+   若您或您所在的机构希望将本项目用于上述商业用途或任何非个人自用场景，必须在开展任何商业使用前联系著作权人沟通并取得书面商业许可：
+   - 著作权人：Vincent Chen
+   - GitHub 主页：https://github.com/chen1pengvincent
+   - 沟通渠道：请通过本仓库 GitHub Issues (https://github.com/chen1pengvincent/a-share-backtest-system/issues) 或 GitHub 账号主页与作者取得联系。
+
+4. 署名、再分发与协议保留 (Attribution, Redistribution & License Retention)
+   (a) 本许可不授予再许可权。未经著作权人事先书面同意，您不得将本项目或其修改版本以独立发行版、镜像站点或商业/公开托管服务的形式对外重新分发；在个人非商业技术交流或学术复现范围内分享引用本项目的代码片段或副本时，必须在所有副本中完整保留本许可协议全文及原作者版权声明。
+   (b) 您不得移除、篡改本协议，亦不得将本项目或其衍生版本重新以 MIT、Apache、BSD、GPL 等其他协议发布。
+
+5. 第三方公开资料声明 (Third-Party Public Materials)
+   本仓库中随附的交易所公开监管规则文档、上市公司公开信息披露公告文本及第三方公开接口文档引用，其著作权及一切合法权益归原发布机构或原权利人所有，仅作历史规则校验与合规研究归档使用，不受本协议另行授权。
+
+6. 免责声明与投资风险提示 (Disclaimer of Warranty & Financial Risk Warning)
+   (a) 本项目按“原样 (AS IS)”提供，不附带任何明示或暗示的担保（包括但不限于适销性、特定用途适用性及不侵权担保）。
+   (b) 本项目提供的所有历史回测引擎、数据勾稽规则、示例策略及对账报告仅供量化工程与历史数据核验研究使用，不构成任何证券投资建议、交易要约或收益承诺。任何人据此进行的实盘交易或投资决策，其风险与盈亏完全由行为人自行承担，著作权人不承担任何直接、间接或连带的法律与经济责任。
+
+7. 适用法律与语言效力 (Governing Law & Language)
+   本协议的订立、解释与争议解决适用中华人民共和国法律。本协议同时提供中文与英文版本；如中英文条款存在任何不一致之处，以中文条款为准。
+
+========================================================================
+II. English Terms (For Reference)
+========================================================================
+
+1. Personal Non-Commercial Grant
+   The Copyright Holder hereby grants you a free, non-exclusive, non-transferable, non-sublicensable, revocable license to use, copy, and locally modify the Project solely for personal, non-commercial purposes, including individual learning, non-profit academic teaching and research at universities or research institutions, and personal non-commercial quantitative backtesting.
+
+2. Commercial Use Restriction
+   Without prior written commercial authorization from the Copyright Holder, you may NOT use the Project (or any derivative works thereof) for any commercial purpose, including but not limited to:
+   (a) Use within any commercial entity, corporation, hedge fund, asset management firm, brokerage, proprietary trading desk, business organization, or other institution (excluding non-profit academic teaching and research explicitly permitted under Section 1);
+   (b) Providing paid or commercial backtesting services, data services, SaaS platforms, APIs, investment advisory, or paid educational courses using the Project;
+   (c) Selling, leasing, sublicensing, or bundling the Project as part of any commercial product or service.
+
+3. Commercial Licensing Inquiries
+   For commercial use or enterprise licensing, please contact the author in advance via GitHub:
+   - Author: Vincent Chen (https://github.com/chen1pengvincent)
+   - Repository Issues: https://github.com/chen1pengvincent/a-share-backtest-system/issues
+
+4. Attribution, Redistribution & No Sublicense
+   No right to sublicense is granted. Public redistribution, mirroring, or repackaging of the Project or its modified versions requires prior written permission from the Copyright Holder. Any permitted personal or academic copy must retain this License file and all copyright notices intact. You may not re-license the Project under MIT, Apache, BSD, GPL, or any other license.
+
+5. Third-Party Public Materials
+   Public exchange rules, regulatory documents, and listed-company public disclosures archived in this repository remain the property of their respective original publishers and are included solely for historical rule verification.
+
+6. Disclaimer & Governing Law
+   THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. NOTHING IN THIS PROJECT CONSTITUTES FINANCIAL OR INVESTMENT ADVICE. THE COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR TRADING LOSSES ARISING FROM THE USE OF THE PROJECT. This License is governed by the laws of the People's Republic of China. In the event of any discrepancy between the Chinese and English versions, the Chinese version shall prevail.

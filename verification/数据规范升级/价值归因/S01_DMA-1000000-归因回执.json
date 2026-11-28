@@ -1,0 +1,21 @@
+{
+  "case": "S01_DMA-1000000",
+  "production_manifest": "4af851f396ccfdcd0f685fb5073257bbdbcec467cf48d4f4d0be339bcc94ec08",
+  "native": "5955c5a7d9ca178d9ecdb78b30eb0e92cde3eff7b15efddc0513553d9cfba38a",
+  "intervention": {
+    "production": false,
+    "parent": "7df07cd67d3957eb839820c0e55c06efec9776a2bf1ddd18ea5d742f10f72ad6",
+    "changed_fields": [
+      "adj_factor"
+    ],
+    "rows": 3871,
+    "observed_sha256": "624c9ea4a1065ee54a58556321de4ad781217c271eb0dd37728853abbe0ae08d",
+    "previous_control_sha256": "91ae24067021ca4565a8ff61cc49f02fdce06b4a98915a093ac2912fb20b4089"
+  },
+  "counterfactual_manifest": "7ff4ae075eab26f96efed582685e3cd5ff289a5baae2d5b6b88004e83fa2a318",
+  "counterfactual_grade": "A",
+  "daily": "0.00002137310634391835017932994719",
+  "terminal": "-0.0000137899999500",
+  "production_min_cash": "52473.90",
+  "counterfactual_min_cash": "51905.53"
+}

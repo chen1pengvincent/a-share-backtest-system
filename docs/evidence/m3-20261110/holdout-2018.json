@@ -1,0 +1,927 @@
+{
+  "schema": "m3-holdout-freeze-1",
+  "seed": "m3-holdout-v1",
+  "created_at": "2026-11-10T02:57:30.880949+00:00",
+  "frozen_before_supplement": true,
+  "statement": "本清单在任何补证、下载或解析之前冻结；选择只使用 r019 已验收数据与 90 案既有股票池，不使用任何未来补证结果，也不使用策略收益。",
+  "window": {
+    "start": "2018-05-02",
+    "end": "2018-09-28"
+  },
+  "rule": {
+    "candidate_pool": "r019 distributions 中 ex_date 落在窗口内的证券",
+    "excluded": [
+      "90 案 432 只池内证券",
+      "300262.SZ（M0—M2 认证案例）",
+      "300329.SZ（M2 补全案例）",
+      "有未决 issues 的证券"
+    ],
+    "ranking": "sha256('m3-holdout-v1|<security_id>|<ex_date>') 升序，每只证券取排名最前的一个事件",
+    "eligibility": [
+      "上市历史至少 40 个交易日",
+      "窗口内至少 40 个交易日",
+      "除权日不得停牌",
+      "窗口内不得退市"
+    ],
+    "stratification": "按 ['pure_cash', 'pure_bonus', 'mixed_cash_bonus'] 各取至多 2 只，先到先取"
+  },
+  "inputs": {
+    "data": "<LOCAL_WORK>/generalized-data-integrity-m3-20261110/m2/data2-r019-conservative-visibility",
+    "manifest_sha256": "8901a62378576cb768f088cc06e1d13823fff0b870697bad0a74f7ecb5b284c6",
+    "corporate_sha256": "2860fffd9a431450cb3fe02d8b0a3a1f9adc5cb55ebd4b04644dd4790b1d782c",
+    "meta_sha256": "832c2d702e7316b31f06087b6e6f6eb2bf4412dc067693d28a53c5cb2649f2e9",
+    "bars_sha256": "bbb35b80a7ded97f21b028af94421f277fe93866c2914ef9dceee37dfb68072c",
+    "manifest_files_sha256": {
+      "bars.npz": "bbb35b80a7ded97f21b028af94421f277fe93866c2914ef9dceee37dfb68072c",
+      "day_index.npz": "159d7b55c127749ce5ad6041938f3067bbaf8c6faf061254ce98a619f732f5a6",
+      "corporate.json": "2860fffd9a431450cb3fe02d8b0a3a1f9adc5cb55ebd4b04644dd4790b1d782c",
+      "meta.json": "832c2d702e7316b31f06087b6e6f6eb2bf4412dc067693d28a53c5cb2649f2e9",
+      "300329-verified-distribution.json": "ca99b7c5dd9f8686ec12310aabe97e7b7b75db775c38b2ffd40a26232ad41bd3",
+      "share-exchange-input.json": "d7c3d5153be184f789a3eb3905e91d02a44cdcd042f464d0d686cf2f0597da3c",
+      "provenance-report.json": "ec0218780d174526b668d2e99ea9a9bcd77b2d859d562a1a6960e8c617067563",
+      "data-integrity-repair.json": "d34c50ce93941d8a63308c4fbf59f542f75b3d4a80249507b6bc2f35ebbbde2a",
+      "evidence-index.json": "0fea161e50e6fb0e94c895cc8336a5594b95c9485fabae51089ab8796da23814"
+    },
+    "pool_files": {
+      "w2012-events.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600084_19970711",
+        "VENDOR_IDENTITY_SSE_600372_20010706",
+        "VENDOR_IDENTITY_SSE_600510_20020618",
+        "VENDOR_IDENTITY_SSE_600613_19920820",
+        "VENDOR_IDENTITY_SSE_600684_19931028",
+        "VENDOR_IDENTITY_SSE_600738_19960802",
+        "VENDOR_IDENTITY_SZSE_000035_19940408",
+        "VENDOR_IDENTITY_SZSE_000553_19931203",
+        "VENDOR_IDENTITY_SZSE_000677_19961226",
+        "VENDOR_IDENTITY_SZSE_000856_19980813",
+        "VENDOR_IDENTITY_SZSE_000971_20000427",
+        "VENDOR_IDENTITY_SZSE_002065_20060823",
+        "VENDOR_IDENTITY_SZSE_002161_20070821",
+        "VENDOR_IDENTITY_SZSE_002456_20100803",
+        "VENDOR_IDENTITY_SZSE_002503_20101117",
+        "VENDOR_IDENTITY_SZSE_002513_20101203",
+        "VENDOR_IDENTITY_SZSE_002519_20101207",
+        "VENDOR_IDENTITY_SZSE_002541_20110118",
+        "VENDOR_IDENTITY_SZSE_002571_20110412",
+        "VENDOR_IDENTITY_SZSE_300005_20091030",
+        "VENDOR_IDENTITY_SZSE_300025_20091030",
+        "VENDOR_IDENTITY_SZSE_300029_20091225",
+        "VENDOR_IDENTITY_SZSE_300221_20110525"
+      ],
+      "w2012-lifecycle.json": [
+        "CN_A_SH_600102_19970828",
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600263_20000725",
+        "VENDOR_IDENTITY_SSE_600385_20010723",
+        "VENDOR_IDENTITY_SSE_600634_19930304",
+        "VENDOR_IDENTITY_SSE_600652_19901219",
+        "VENDOR_IDENTITY_SSE_600991_20040614",
+        "VENDOR_IDENTITY_SSE_601339_20120612",
+        "VENDOR_IDENTITY_SSE_601800_20120309",
+        "VENDOR_IDENTITY_SSE_601989_20091216",
+        "VENDOR_IDENTITY_SSE_603000_20120427",
+        "VENDOR_IDENTITY_SZSE_000622_19961107",
+        "VENDOR_IDENTITY_SZSE_000961_20000301",
+        "VENDOR_IDENTITY_SZSE_000996_20000718",
+        "VENDOR_IDENTITY_SZSE_002113_20070208",
+        "VENDOR_IDENTITY_SZSE_002359_20100210",
+        "VENDOR_IDENTITY_SZSE_002651_20120106",
+        "VENDOR_IDENTITY_SZSE_002685_20120612",
+        "VENDOR_IDENTITY_SZSE_300019_20091030",
+        "VENDOR_IDENTITY_SZSE_300092_20100708",
+        "VENDOR_IDENTITY_SZSE_300284_20120110",
+        "VENDOR_IDENTITY_SZSE_300291_20120209",
+        "VENDOR_IDENTITY_SZSE_300308_20120410",
+        "VENDOR_IDENTITY_SZSE_300326_20120613"
+      ],
+      "w2012-ordinary.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600170_19980623",
+        "VENDOR_IDENTITY_SSE_600277_20000725",
+        "VENDOR_IDENTITY_SSE_600401_20030924",
+        "VENDOR_IDENTITY_SSE_600536_20020517",
+        "VENDOR_IDENTITY_SSE_600612_19920814",
+        "VENDOR_IDENTITY_SSE_600639_19930326",
+        "VENDOR_IDENTITY_SSE_600867_19940824",
+        "VENDOR_IDENTITY_SSE_601566_20110530",
+        "VENDOR_IDENTITY_SZSE_000068_19970611",
+        "VENDOR_IDENTITY_SZSE_000153_20000920",
+        "VENDOR_IDENTITY_SZSE_000411_19960716",
+        "VENDOR_IDENTITY_SZSE_000767_19970609",
+        "VENDOR_IDENTITY_SZSE_000971_20000427",
+        "VENDOR_IDENTITY_SZSE_002397_20100429",
+        "VENDOR_IDENTITY_SZSE_002543_20110128",
+        "VENDOR_IDENTITY_SZSE_300065_20100326",
+        "VENDOR_IDENTITY_SZSE_300112_20100827",
+        "VENDOR_IDENTITY_SZSE_300131_20101019",
+        "VENDOR_IDENTITY_SZSE_300133_20101026",
+        "VENDOR_IDENTITY_SZSE_300160_20110113",
+        "VENDOR_IDENTITY_SZSE_300254_20110819",
+        "VENDOR_IDENTITY_SZSE_300262_20110916",
+        "VENDOR_IDENTITY_SZSE_300274_20111102"
+      ],
+      "w2015-events.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600095_19970708",
+        "VENDOR_IDENTITY_SSE_600172_19981126",
+        "VENDOR_IDENTITY_SSE_600278_20000712",
+        "VENDOR_IDENTITY_SSE_600340_20031230",
+        "VENDOR_IDENTITY_SSE_600401_20030924",
+        "VENDOR_IDENTITY_SSE_600656_19901219",
+        "VENDOR_IDENTITY_SSE_600793_19970220",
+        "VENDOR_IDENTITY_SSE_601888_20091015",
+        "VENDOR_IDENTITY_SSE_603558_20150127",
+        "VENDOR_IDENTITY_SZSE_000532_19940103",
+        "VENDOR_IDENTITY_SZSE_000737_19970428",
+        "VENDOR_IDENTITY_SZSE_000888_19971021",
+        "VENDOR_IDENTITY_SZSE_000976_20000601",
+        "VENDOR_IDENTITY_SZSE_000995_20000807",
+        "VENDOR_IDENTITY_SZSE_002305_20091106",
+        "VENDOR_IDENTITY_SZSE_002368_20100312",
+        "VENDOR_IDENTITY_SZSE_002725_20140129",
+        "VENDOR_IDENTITY_SZSE_300123_20100928",
+        "VENDOR_IDENTITY_SZSE_300144_20101209",
+        "VENDOR_IDENTITY_SZSE_300189_20110316",
+        "VENDOR_IDENTITY_SZSE_300285_20120113",
+        "VENDOR_IDENTITY_SZSE_300329_20120619",
+        "VENDOR_IDENTITY_SZSE_300433_20150318"
+      ],
+      "w2015-lifecycle.json": [
+        "CN_A_SH_601211_20150626",
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600240_20000628",
+        "VENDOR_IDENTITY_SSE_600317_20020131",
+        "VENDOR_IDENTITY_SSE_600832_19940224",
+        "VENDOR_IDENTITY_SSE_601268_20100202",
+        "VENDOR_IDENTITY_SSE_601299_20091229",
+        "VENDOR_IDENTITY_SSE_603022_20150518",
+        "VENDOR_IDENTITY_SSE_603223_20150630",
+        "VENDOR_IDENTITY_SSE_603589_20150629",
+        "VENDOR_IDENTITY_SSE_603989_20150515",
+        "VENDOR_IDENTITY_SZSE_000046_19940912",
+        "VENDOR_IDENTITY_SZSE_000594_19960320",
+        "VENDOR_IDENTITY_SZSE_000662_19961216",
+        "VENDOR_IDENTITY_SZSE_002433_20100618",
+        "VENDOR_IDENTITY_SZSE_002464_20100831",
+        "VENDOR_IDENTITY_SZSE_002771_20150629",
+        "VENDOR_IDENTITY_SZSE_300178_20110215",
+        "VENDOR_IDENTITY_SZSE_300325_20120601",
+        "VENDOR_IDENTITY_SZSE_300379_20140128",
+        "VENDOR_IDENTITY_SZSE_300415_20150123",
+        "VENDOR_IDENTITY_SZSE_300456_20150514",
+        "VENDOR_IDENTITY_SZSE_300465_20150528",
+        "VENDOR_IDENTITY_SZSE_300478_20150610"
+      ],
+      "w2015-ordinary.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600061_19970519",
+        "VENDOR_IDENTITY_SSE_600090_19970616",
+        "VENDOR_IDENTITY_SSE_600152_19980609",
+        "VENDOR_IDENTITY_SSE_600178_19981014",
+        "VENDOR_IDENTITY_SSE_600423_20030717",
+        "VENDOR_IDENTITY_SSE_600533_20020328",
+        "VENDOR_IDENTITY_SSE_600862_19940520",
+        "VENDOR_IDENTITY_SSE_601718_20100816",
+        "VENDOR_IDENTITY_SZSE_000008_19920507",
+        "VENDOR_IDENTITY_SZSE_000708_19970326",
+        "VENDOR_IDENTITY_SZSE_000795_19970808",
+        "VENDOR_IDENTITY_SZSE_002137_20070613",
+        "VENDOR_IDENTITY_SZSE_002196_20071212",
+        "VENDOR_IDENTITY_SZSE_002439_20100623",
+        "VENDOR_IDENTITY_SZSE_002628_20111103",
+        "VENDOR_IDENTITY_SZSE_300056_20100226",
+        "VENDOR_IDENTITY_SZSE_300058_20100226",
+        "VENDOR_IDENTITY_SZSE_300065_20100326",
+        "VENDOR_IDENTITY_SZSE_300068_20100421",
+        "VENDOR_IDENTITY_SZSE_300137_20101105",
+        "VENDOR_IDENTITY_SZSE_300163_20110113",
+        "VENDOR_IDENTITY_SZSE_300262_20110916",
+        "VENDOR_IDENTITY_SZSE_300354_20120920"
+      ],
+      "w2019-events.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600084_19970711",
+        "VENDOR_IDENTITY_SSE_600120_19971201",
+        "VENDOR_IDENTITY_SSE_600228_19990119",
+        "VENDOR_IDENTITY_SSE_600260_20000706",
+        "VENDOR_IDENTITY_SSE_600547_20030828",
+        "VENDOR_IDENTITY_SSE_600610_19920805",
+        "VENDOR_IDENTITY_SSE_600699_19931206",
+        "VENDOR_IDENTITY_SSE_600705_19960516",
+        "VENDOR_IDENTITY_SSE_601968_20150611",
+        "VENDOR_IDENTITY_SSE_603123_20120503",
+        "VENDOR_IDENTITY_SSE_603686_20150126",
+        "VENDOR_IDENTITY_SSE_603828_20150226",
+        "VENDOR_IDENTITY_SZSE_000410_19960718",
+        "VENDOR_IDENTITY_SZSE_000611_19961008",
+        "VENDOR_IDENTITY_SZSE_000625_19970610",
+        "VENDOR_IDENTITY_SZSE_000906_19990707",
+        "VENDOR_IDENTITY_SZSE_000939_19990923",
+        "VENDOR_IDENTITY_SZSE_002031_20040816",
+        "VENDOR_IDENTITY_SZSE_002074_20061018",
+        "VENDOR_IDENTITY_SZSE_002499_20101109",
+        "VENDOR_IDENTITY_SZSE_002742_20150217",
+        "VENDOR_IDENTITY_SZSE_002872_20170519",
+        "VENDOR_IDENTITY_SZSE_300449_20150422"
+      ],
+      "w2019-lifecycle.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600636_19930316",
+        "VENDOR_IDENTITY_SSE_600695_19931122",
+        "VENDOR_IDENTITY_SSE_600747_19960916",
+        "VENDOR_IDENTITY_SSE_600767_19961115",
+        "VENDOR_IDENTITY_SSE_601028_20111107",
+        "VENDOR_IDENTITY_SSE_688006_20190722",
+        "VENDOR_IDENTITY_SSE_688009_20190722",
+        "VENDOR_IDENTITY_SSE_688012_20190722",
+        "VENDOR_IDENTITY_SSE_688029_20190722",
+        "VENDOR_IDENTITY_SSE_688300_20191115",
+        "VENDOR_IDENTITY_SZSE_000016_19920327",
+        "VENDOR_IDENTITY_SZSE_002018_20040713",
+        "VENDOR_IDENTITY_SZSE_002143_20070720",
+        "VENDOR_IDENTITY_SZSE_002411_20100525",
+        "VENDOR_IDENTITY_SZSE_002450_20100716",
+        "VENDOR_IDENTITY_SZSE_002477_20100915",
+        "VENDOR_IDENTITY_SZSE_002621_20110929",
+        "VENDOR_IDENTITY_SZSE_002665_20120327",
+        "VENDOR_IDENTITY_SZSE_002680_20120605",
+        "VENDOR_IDENTITY_SZSE_002960_20190809",
+        "VENDOR_IDENTITY_SZSE_300786_20190723",
+        "VENDOR_IDENTITY_SZSE_300787_20190815",
+        "VENDOR_IDENTITY_SZSE_300808_20191129"
+      ],
+      "w2019-ordinary.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600744_19960905",
+        "VENDOR_IDENTITY_SSE_600884_19960130",
+        "VENDOR_IDENTITY_SSE_600895_19960422",
+        "VENDOR_IDENTITY_SSE_601011_20110309",
+        "VENDOR_IDENTITY_SSE_601698_20190628",
+        "VENDOR_IDENTITY_SSE_603288_20140211",
+        "VENDOR_IDENTITY_SSE_688002_20190722",
+        "VENDOR_IDENTITY_SSE_688007_20190722",
+        "VENDOR_IDENTITY_SSE_688019_20190722",
+        "VENDOR_IDENTITY_SSE_688066_20190722",
+        "VENDOR_IDENTITY_SSE_688122_20190722",
+        "VENDOR_IDENTITY_SSE_688388_20190722",
+        "VENDOR_IDENTITY_SZSE_000050_19950315",
+        "VENDOR_IDENTITY_SZSE_000852_19981126",
+        "VENDOR_IDENTITY_SZSE_002039_20050303",
+        "VENDOR_IDENTITY_SZSE_002700_20120921",
+        "VENDOR_IDENTITY_SZSE_002724_20141104",
+        "VENDOR_IDENTITY_SZSE_300360_20140121",
+        "VENDOR_IDENTITY_SZSE_300422_20150217",
+        "VENDOR_IDENTITY_SZSE_300620_20170310",
+        "VENDOR_IDENTITY_SZSE_300638_20170413",
+        "VENDOR_IDENTITY_SZSE_300711_20171101",
+        "VENDOR_IDENTITY_SZSE_300736_20180109"
+      ],
+      "w2020-events.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600091_19970704",
+        "VENDOR_IDENTITY_SSE_600215_19990909",
+        "VENDOR_IDENTITY_SSE_600734_19960808",
+        "VENDOR_IDENTITY_SSE_600978_20040824",
+        "VENDOR_IDENTITY_SSE_601969_20141209",
+        "VENDOR_IDENTITY_SSE_603101_20160506",
+        "VENDOR_IDENTITY_SSE_603568_20150528",
+        "VENDOR_IDENTITY_SSE_603657_20180730",
+        "VENDOR_IDENTITY_SSE_603662_20190806",
+        "VENDOR_IDENTITY_SSE_688365_20200429",
+        "VENDOR_IDENTITY_SZSE_000666_19961210",
+        "VENDOR_IDENTITY_SZSE_000719_19970331",
+        "VENDOR_IDENTITY_SZSE_000728_19970616",
+        "VENDOR_IDENTITY_SZSE_000889_19971218",
+        "VENDOR_IDENTITY_SZSE_002034_20040826",
+        "VENDOR_IDENTITY_SZSE_002122_20070328",
+        "VENDOR_IDENTITY_SZSE_002226_20080506",
+        "VENDOR_IDENTITY_SZSE_002621_20110929",
+        "VENDOR_IDENTITY_SZSE_002715_20140219",
+        "VENDOR_IDENTITY_SZSE_300313_20120425",
+        "VENDOR_IDENTITY_SZSE_300525_20160726",
+        "VENDOR_IDENTITY_SZSE_300569_20161125",
+        "VENDOR_IDENTITY_SZSE_300773_20190425"
+      ],
+      "w2020-lifecycle.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600069_19970430",
+        "VENDOR_IDENTITY_SSE_600074_19970623",
+        "VENDOR_IDENTITY_SSE_600077_19970520",
+        "VENDOR_IDENTITY_SSE_600083_19970606",
+        "VENDOR_IDENTITY_SSE_600175_19990408",
+        "VENDOR_IDENTITY_SSE_600200_19990401",
+        "VENDOR_IDENTITY_SSE_601558_20110113",
+        "VENDOR_IDENTITY_SSE_605068_20201123",
+        "VENDOR_IDENTITY_SSE_688017_20200828",
+        "VENDOR_IDENTITY_SSE_688060_20200710",
+        "VENDOR_IDENTITY_SSE_688135_20201111",
+        "VENDOR_IDENTITY_SSE_688360_20200602",
+        "VENDOR_IDENTITY_SSE_688379_20200819",
+        "VENDOR_IDENTITY_SSE_688981_20200716",
+        "VENDOR_IDENTITY_SZSE_000004_19901201",
+        "VENDOR_IDENTITY_SZSE_002280_20090821",
+        "VENDOR_IDENTITY_SZSE_002604_20110728",
+        "VENDOR_IDENTITY_SZSE_003019_20201117",
+        "VENDOR_IDENTITY_SZSE_300090_20100625",
+        "VENDOR_IDENTITY_SZSE_300104_20100812",
+        "VENDOR_IDENTITY_SZSE_300156_20110107",
+        "VENDOR_IDENTITY_SZSE_300216_20110511",
+        "VENDOR_IDENTITY_SZSE_300862_20200824"
+      ],
+      "w2020-ordinary.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600201_19990115",
+        "VENDOR_IDENTITY_SSE_600523_20011227",
+        "VENDOR_IDENTITY_SSE_603139_20170421",
+        "VENDOR_IDENTITY_SSE_603729_20150324",
+        "VENDOR_IDENTITY_SSE_603758_20170517",
+        "VENDOR_IDENTITY_SSE_603869_20150326",
+        "VENDOR_IDENTITY_SSE_688002_20190722",
+        "VENDOR_IDENTITY_SSE_688068_20190930",
+        "VENDOR_IDENTITY_SSE_688168_20190906",
+        "VENDOR_IDENTITY_SSE_688288_20191106",
+        "VENDOR_IDENTITY_SSE_688358_20191203",
+        "VENDOR_IDENTITY_SSE_688598_20200518",
+        "VENDOR_IDENTITY_SZSE_000037_19940701",
+        "VENDOR_IDENTITY_SZSE_000525_19931028",
+        "VENDOR_IDENTITY_SZSE_000759_19970519",
+        "VENDOR_IDENTITY_SZSE_002102_20061229",
+        "VENDOR_IDENTITY_SZSE_002585_20110602",
+        "VENDOR_IDENTITY_SZSE_300207_20110421",
+        "VENDOR_IDENTITY_SZSE_300214_20110511",
+        "VENDOR_IDENTITY_SZSE_300299_20120319",
+        "VENDOR_IDENTITY_SZSE_300609_20170215",
+        "VENDOR_IDENTITY_SZSE_300619_20170301",
+        "VENDOR_IDENTITY_SZSE_300718_20171106"
+      ],
+      "w2023-events.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600172_19981126",
+        "VENDOR_IDENTITY_SSE_600269_20000518",
+        "VENDOR_IDENTITY_SSE_600290_20001106",
+        "VENDOR_IDENTITY_SSE_600530_20010702",
+        "VENDOR_IDENTITY_SSE_600601_19901219",
+        "VENDOR_IDENTITY_SSE_600998_20101102",
+        "VENDOR_IDENTITY_SSE_603032_20170105",
+        "VENDOR_IDENTITY_SSE_603527_20170907",
+        "VENDOR_IDENTITY_SSE_603871_20180206",
+        "VENDOR_IDENTITY_SSE_688536_20200921",
+        "VENDOR_IDENTITY_SSE_688613_20210521",
+        "VENDOR_IDENTITY_SZSE_000976_20000601",
+        "VENDOR_IDENTITY_SZSE_001210_20210729",
+        "VENDOR_IDENTITY_SZSE_002321_20091216",
+        "VENDOR_IDENTITY_SZSE_002656_20120228",
+        "VENDOR_IDENTITY_SZSE_002721_20140127",
+        "VENDOR_IDENTITY_SZSE_300163_20110113",
+        "VENDOR_IDENTITY_SZSE_300260_20110906",
+        "VENDOR_IDENTITY_SZSE_300392_20140910",
+        "VENDOR_IDENTITY_SZSE_300658_20170602",
+        "VENDOR_IDENTITY_SZSE_300691_20170811",
+        "VENDOR_IDENTITY_SZSE_300927_20210107",
+        "VENDOR_IDENTITY_SZSE_301333_20220802"
+      ],
+      "w2023-lifecycle.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600767_19961115",
+        "VENDOR_IDENTITY_SSE_600781_19961218",
+        "VENDOR_IDENTITY_SSE_603133_20170320",
+        "VENDOR_IDENTITY_SSE_605081_20210209",
+        "VENDOR_IDENTITY_SSE_688086_20200226",
+        "VENDOR_IDENTITY_SSE_688576_20230606",
+        "VENDOR_IDENTITY_SSE_688671_20230809",
+        "VENDOR_IDENTITY_SSE_688693_20230818",
+        "VENDOR_IDENTITY_SZSE_000005_19901210",
+        "VENDOR_IDENTITY_SZSE_000616_19961108",
+        "VENDOR_IDENTITY_SZSE_000836_19970929",
+        "VENDOR_IDENTITY_SZSE_000918_19990720",
+        "VENDOR_IDENTITY_SZSE_002118_20070302",
+        "VENDOR_IDENTITY_SZSE_002411_20100525",
+        "VENDOR_IDENTITY_SZSE_002433_20100618",
+        "VENDOR_IDENTITY_SZSE_300392_20140910",
+        "VENDOR_IDENTITY_SZSE_300526_20160802",
+        "VENDOR_IDENTITY_SZSE_301202_20230705",
+        "VENDOR_IDENTITY_SZSE_301291_20230630",
+        "VENDOR_IDENTITY_SZSE_301310_20230602",
+        "VENDOR_IDENTITY_SZSE_301315_20230621",
+        "VENDOR_IDENTITY_SZSE_301370_20230712",
+        "VENDOR_IDENTITY_SZSE_301395_20230703"
+      ],
+      "w2023-ordinary.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600170_19980623",
+        "VENDOR_IDENTITY_SSE_600190_19990609",
+        "VENDOR_IDENTITY_SSE_600380_20010608",
+        "VENDOR_IDENTITY_SSE_601598_20190118",
+        "VENDOR_IDENTITY_SSE_601669_20111018",
+        "VENDOR_IDENTITY_SSE_603211_20220725",
+        "VENDOR_IDENTITY_SSE_688110_20211210",
+        "VENDOR_IDENTITY_SSE_688295_20220406",
+        "VENDOR_IDENTITY_SSE_688307_20230216",
+        "VENDOR_IDENTITY_SSE_688580_20200721",
+        "VENDOR_IDENTITY_SSE_688658_20201224",
+        "VENDOR_IDENTITY_SSE_688788_20201022",
+        "VENDOR_IDENTITY_SZSE_000016_19920327",
+        "VENDOR_IDENTITY_SZSE_000409_19960627",
+        "VENDOR_IDENTITY_SZSE_000554_19931215",
+        "VENDOR_IDENTITY_SZSE_002594_20110630",
+        "VENDOR_IDENTITY_SZSE_002890_20170802",
+        "VENDOR_IDENTITY_SZSE_300035_20091225",
+        "VENDOR_IDENTITY_SZSE_300200_20110407",
+        "VENDOR_IDENTITY_SZSE_300248_20110729",
+        "VENDOR_IDENTITY_SZSE_300546_20160928",
+        "VENDOR_IDENTITY_SZSE_301050_20210824",
+        "VENDOR_IDENTITY_SZSE_301166_20211228"
+      ],
+      "w2026-events.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600262_20000630",
+        "VENDOR_IDENTITY_SSE_600355_20020613",
+        "VENDOR_IDENTITY_SSE_600696_19931206",
+        "VENDOR_IDENTITY_SSE_600782_19961225",
+        "VENDOR_IDENTITY_SSE_600825_19940204",
+        "VENDOR_IDENTITY_SSE_600850_19940324",
+        "VENDOR_IDENTITY_SSE_603048_20211116",
+        "VENDOR_IDENTITY_SSE_603088_20141111",
+        "VENDOR_IDENTITY_SSE_603789_20150427",
+        "VENDOR_IDENTITY_SSE_688237_20220701",
+        "VENDOR_IDENTITY_SSE_688625_20210607",
+        "VENDOR_IDENTITY_SSE_688818_20260210",
+        "VENDOR_IDENTITY_SZSE_001311_20230227",
+        "VENDOR_IDENTITY_SZSE_002084_20061124",
+        "VENDOR_IDENTITY_SZSE_002199_20071221",
+        "VENDOR_IDENTITY_SZSE_002713_20140219",
+        "VENDOR_IDENTITY_SZSE_002842_20170119",
+        "VENDOR_IDENTITY_SZSE_002848_20170213",
+        "VENDOR_IDENTITY_SZSE_002872_20170519",
+        "VENDOR_IDENTITY_SZSE_300660_20170602",
+        "VENDOR_IDENTITY_SZSE_300857_20200727",
+        "VENDOR_IDENTITY_SZSE_301070_20210923",
+        "VENDOR_IDENTITY_SZSE_301232_20230615"
+      ],
+      "w2026-lifecycle.json": [
+        "CN_A_SZ_SDB_1991",
+        "CN_EQUITY_GUANDIAN_832317",
+        "VENDOR_IDENTITY_SSE_600193_19990527",
+        "VENDOR_IDENTITY_SSE_600421_20040607",
+        "VENDOR_IDENTITY_SSE_600599_20010828",
+        "VENDOR_IDENTITY_SSE_600608_19920327",
+        "VENDOR_IDENTITY_SSE_600636_19930316",
+        "VENDOR_IDENTITY_SSE_600696_19931206",
+        "VENDOR_IDENTITY_SSE_603435_20260522",
+        "VENDOR_IDENTITY_SSE_603448_20260907",
+        "VENDOR_IDENTITY_SSE_605081_20210209",
+        "VENDOR_IDENTITY_SSE_688158_20200120",
+        "VENDOR_IDENTITY_SSE_688811_20260410",
+        "VENDOR_IDENTITY_SSE_688820_20260421",
+        "VENDOR_IDENTITY_SSE_688825_20260727",
+        "VENDOR_IDENTITY_SZSE_000016_19920327",
+        "VENDOR_IDENTITY_SZSE_000638_19961126",
+        "VENDOR_IDENTITY_SZSE_300699_20170901",
+        "VENDOR_IDENTITY_SZSE_300938_20210127",
+        "VENDOR_IDENTITY_SZSE_301221_20211222",
+        "VENDOR_IDENTITY_SZSE_301513_20260417",
+        "VENDOR_IDENTITY_SZSE_301599_20260430",
+        "VENDOR_IDENTITY_SZSE_301666_20260416",
+        "VENDOR_IDENTITY_SZSE_301697_20260901"
+      ],
+      "w2026-ordinary.json": [
+        "CN_A_SZ_SDB_1991",
+        "VENDOR_IDENTITY_SSE_600259_20000525",
+        "VENDOR_IDENTITY_SSE_600830_19940224",
+        "VENDOR_IDENTITY_SSE_601158_20100329",
+        "VENDOR_IDENTITY_SSE_603093_20190830",
+        "VENDOR_IDENTITY_SSE_603506_20180201",
+        "VENDOR_IDENTITY_SSE_603767_20170613",
+        "VENDOR_IDENTITY_SSE_688232_20211117",
+        "VENDOR_IDENTITY_SSE_688326_20220419",
+        "VENDOR_IDENTITY_SSE_688368_20191014",
+        "VENDOR_IDENTITY_SSE_688432_20221110",
+        "VENDOR_IDENTITY_SSE_688639_20210422",
+        "VENDOR_IDENTITY_SSE_688813_20260331",
+        "VENDOR_IDENTITY_SZSE_000672_19961218",
+        "VENDOR_IDENTITY_SZSE_002033_20040825",
+        "VENDOR_IDENTITY_SZSE_002151_20070813",
+        "VENDOR_IDENTITY_SZSE_002249_20080619",
+        "VENDOR_IDENTITY_SZSE_002725_20140129",
+        "VENDOR_IDENTITY_SZSE_300682_20170801",
+        "VENDOR_IDENTITY_SZSE_300929_20210120",
+        "VENDOR_IDENTITY_SZSE_301011_20210617",
+        "VENDOR_IDENTITY_SZSE_301136_20220111",
+        "VENDOR_IDENTITY_SZSE_301391_20221201",
+        "VENDOR_IDENTITY_SZSE_301456_20230714"
+      ]
+    },
+    "pool_file_sha256": {
+      "w2012-events.json": "73d2e6a9fc79340fcaabb89aafc03dbae9317e7dcfdc0cb077777a1df0447465",
+      "w2012-lifecycle.json": "b38fbafa629926d052b138a8b2eba21b64175309a3793a6bab9bca301ea05cbf",
+      "w2012-ordinary.json": "41429da75e8ae03c5fae07f7713609833364c6ff9129bb1f3f177f39566d7809",
+      "w2015-events.json": "33271047467f5fbef1c9d993527229ec4a6a86895fd9027912a855797d9ec061",
+      "w2015-lifecycle.json": "7052f7c195305c44ff1c3ec6c552b29ca267aa5a77373e5e7570586e8e4c2469",
+      "w2015-ordinary.json": "6197d743a1437f20f53b51afcb9e5f7e6b3caa6f2ef4e15cb8c6adb31b37f241",
+      "w2019-events.json": "34fea526b0b6c3b44b9ba16333c5904e91170e89f04f3aaf4d15f14a3c4484ad",
+      "w2019-lifecycle.json": "ace51ab028c5ad88963fad15bd44bf8393f79710e0bcba75c18c6f0d0e65f26f",
+      "w2019-ordinary.json": "adbfd3bb5f4dea516c0c89d106012be46f7b1cfaf1693ea2a27ab31f174334ae",
+      "w2020-events.json": "87df3fec00d9155c6e7df3bb53ae6c2cd61a146b7d6fb1d57c7de170647e77b2",
+      "w2020-lifecycle.json": "ddabbf37d3477341cb91ed99a9151dcb519e85913f7eed13f8ef137966de228a",
+      "w2020-ordinary.json": "05e5a39f6378dc6ee8ced29eccc9dfdffb7aa98da052d388e88b70e25b9fee63",
+      "w2023-events.json": "77dfb0ff5cd84ab078ca292a66260c003a8091d97a838f037acb47c071779cad",
+      "w2023-lifecycle.json": "22ac82067b65b4fa77eac3961732d7df2b48c1898bfae8df83b08dfbeb1c3315",
+      "w2023-ordinary.json": "453d03f870102bff3a53cea244de1c53a1540a509afd9f5ee15ec5d2b9221c5c",
+      "w2026-events.json": "c519e1576590f8bebb93b0f45b692086dcb2742487970c879ac0ecb1211d303e",
+      "w2026-lifecycle.json": "ce2f56195d701ae42df77f4d17f744aa0160fbf2564940c15faa30136870308e",
+      "w2026-ordinary.json": "80c4c525fe06233419802f6984f39672b5149ac0de5648264a992d6f8d232475"
+    }
+  },
+  "search_space": {
+    "events_in_window": 1565,
+    "distinct_securities_in_window": 1545,
+    "eligible_securities": 1501,
+    "rejected": 44,
+    "per_bucket_chosen": {
+      "pure_cash": 2,
+      "pure_bonus": 0,
+      "mixed_cash_bonus": 2
+    }
+  },
+  "selected": [
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002895_20170825",
+      "code": "002895.SZ",
+      "market": "SZSE",
+      "board": "SZ_MAIN",
+      "bucket": "pure_cash",
+      "rank_hash": "00141fe6e11bbce57d48b09e98a5f821bb418ea3903fc7ee8794f0a234e2da05",
+      "event_id": "v04-ca-d3af1c406175d5ca84bfb4c40e2061a19141f7e521bc5b10fe4ee124b8795b40",
+      "ex_date": "2018-05-25",
+      "record_date": "2018-05-24",
+      "pay_date": "2018-05-25",
+      "cash_gross_per_share": "0.15",
+      "bonus_ratio": "0.0",
+      "implementation_announcement_date": "2018-05-19",
+      "history_sessions": 181,
+      "window_sessions": 106
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603218_20161228",
+      "code": "603218.SH",
+      "market": "SSE",
+      "board": "SH_MAIN",
+      "bucket": "pure_cash",
+      "rank_hash": "007c04eb3d9106b989d2285dc50e8e13e26bf166b3c933e67e457f46d7156a61",
+      "event_id": "v04-ca-a6034e0e2240faaa70ba740bf622126beff0ecb36cf19034a18232e7079b5dbe",
+      "ex_date": "2018-05-31",
+      "record_date": "2018-05-30",
+      "pay_date": "2018-05-31",
+      "cash_gross_per_share": "0.2",
+      "bonus_ratio": "0.0",
+      "implementation_announcement_date": "2018-05-24",
+      "history_sessions": 346,
+      "window_sessions": 106
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_601229_20161116",
+      "code": "601229.SH",
+      "market": "SSE",
+      "board": "SH_MAIN",
+      "bucket": "mixed_cash_bonus",
+      "rank_hash": "00ed0cbd15a2f7852c69a9bc25a59e83c71a678ee7f41176f33eab8fb7d27cd0",
+      "event_id": "v04-ca-f418253bb40aee0f6b0cdcf92d0519ebe61aefcd3a98ed55ae56407ae0c24c9e",
+      "ex_date": "2018-07-17",
+      "record_date": "2018-07-16",
+      "pay_date": "2018-07-17",
+      "cash_gross_per_share": "0.5",
+      "bonus_ratio": "0.4",
+      "implementation_announcement_date": "2018-07-09",
+      "history_sessions": 408,
+      "window_sessions": 106
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603717_20170327",
+      "code": "603717.SH",
+      "market": "SSE",
+      "board": "SH_MAIN",
+      "bucket": "mixed_cash_bonus",
+      "rank_hash": "017479a6c0271eafffcfe8363e74e6c71ef2cee98f9509c798731fe9da49fcf4",
+      "event_id": "v04-ca-20ad1fd631d2c13a5bcfa59f1058f4aba3c54f9196460c0cc16a9814b1d34d42",
+      "ex_date": "2018-06-08",
+      "record_date": "2018-06-07",
+      "pay_date": "2018-06-08",
+      "cash_gross_per_share": "0.2",
+      "bonus_ratio": "0.4",
+      "implementation_announcement_date": "2018-06-01",
+      "history_sessions": 295,
+      "window_sessions": 106
+    }
+  ],
+  "rejected_sample": [
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603315_20150424",
+      "code": "603315.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_600133_19980212",
+      "code": "600133.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_300683_20170808",
+      "code": "300683.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_300238_20110706",
+      "code": "300238.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002369_20100316",
+      "code": "002369.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002520_20101210",
+      "code": "002520.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002637_20111125",
+      "code": "002637.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002828_20161208",
+      "code": "002828.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002601_20110715",
+      "code": "002601.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002301_20091021",
+      "code": "002301.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002719_20140128",
+      "code": "002719.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603318_20150424",
+      "code": "603318.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002778_20160106",
+      "code": "002778.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603825_20170802",
+      "code": "603825.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002098_20061222",
+      "code": "002098.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002532_20101231",
+      "code": "002532.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603939_20150217",
+      "code": "603939.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_300603_20170126",
+      "code": "300603.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603108_20150527",
+      "code": "603108.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002856_20170320",
+      "code": "002856.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002270_20080905",
+      "code": "002270.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603508_20151224",
+      "code": "603508.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603501_20170504",
+      "code": "603501.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_600439_20030710",
+      "code": "600439.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002617_20110920",
+      "code": "002617.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002239_20080522",
+      "code": "002239.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_601390_20071203",
+      "code": "601390.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_300118_20100902",
+      "code": "300118.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002770_20150630",
+      "code": "002770.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_600985_20040428",
+      "code": "600985.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002611_20110830",
+      "code": "002611.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002738_20141230",
+      "code": "002738.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002819_20161111",
+      "code": "002819.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603016_20160701",
+      "code": "603016.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002548_20110218",
+      "code": "002548.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002470_20100908",
+      "code": "002470.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_001872_19930505",
+      "code": "001872.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603880_20170807",
+      "code": "603880.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_300229_20110615",
+      "code": "300229.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002051_20060619",
+      "code": "002051.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603936_20151209",
+      "code": "603936.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_300561_20161117",
+      "code": "300561.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SZSE_002668_20120416",
+      "code": "002668.SZ",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    },
+    {
+      "security_id": "VENDOR_IDENTITY_SSE_603602_20170810",
+      "code": "603602.SH",
+      "reasons": [
+        "suspended_on_ex_date"
+      ]
+    }
+  ]
+}

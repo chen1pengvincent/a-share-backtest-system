@@ -1,0 +1,18 @@
+{
+  "run_token": "af9d7c86-95e5-4b34-baed-1a4c016ae587",
+  "source_build_sha256": "6b0435e41db23a126920a662f523989b658ad911abdba67f7ffde17597433316",
+  "source_sha256": "c8e20cfeaf8cbc967d19dc9833203640daa5e691aee47a27247dab8e7ad4bf40",
+  "oldtoken": "7f4a581b-b8e3-459f-8a2e-e7f6af8021f4",
+  "oldbuild": "c4080f29d51a2c5452da79a857740c17b759ef7424e3bd582353bff03b2114a9",
+  "insert": "def write_file_chunks(path, content, chunk_chars=4 * 1024 * 1024):\n    \"\"\"Preserve one UTF-8 file while staying below JQ's per-call size limit.\"\"\"\n    if not content:\n        write_file(path, '', append=False)\n        return\n    for index, offset in enumerate(range(0, len(content), chunk_chars)):\n        write_file(path, content[offset:offset + chunk_chars], append=index > 0)\n\n\n",
+  "append_probe": {
+    "backtest_id": "526238cf22361e2ded5e59544317b67d",
+    "bytes": 32505866,
+    "expected_bytes": 32505866,
+    "sha256": "5db29aa1ba1bf9a6b295de1484e9fb207d0d9c09d8bcfd64a220d82dfc9e1a23",
+    "expected_sha256": "5db29aa1ba1bf9a6b295de1484e9fb207d0d9c09d8bcfd64a220d82dfc9e1a23",
+    "exact": true,
+    "method": "Native JoinQuant after_close 2026-09-30; write 16 MiB overwrite + remaining append; read_file exact raw bytes"
+  },
+  "full_backtest_id": "4b5f8abec29a3eceeeb89c6e39e23048"
+}

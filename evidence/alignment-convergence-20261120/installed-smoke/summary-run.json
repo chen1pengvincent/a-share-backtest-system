@@ -1,0 +1,24 @@
+{
+ "tag": "run",
+ "start": "2012-01-04",
+ "end": "2012-01-11",
+ "sessions": 6,
+ "requested_sessions": 6,
+ "run_complete": true,
+ "failure": null,
+ "fills": 3,
+ "unknown_execution_days": 0,
+ "elapsed_seconds": 3.3,
+ "kdj_mode": "window_restart_50",
+ "corporate_events": [],
+ "account_id": "rebuild-08e68dc9b467c6ee",
+ "exit_reasons": {
+  "none": 12
+ },
+ "exit_unknown": {},
+ "corporate_deferred_sessions": 0,
+ "rule_deferred_sessions": 0,
+ "exit_policy": "frozen_close",
+ "exit_deferred_resume": 0,
+ "rule_changes": []
+}

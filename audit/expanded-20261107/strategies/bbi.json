@@ -1,0 +1,62 @@
+{
+  "buy_conditions": {
+    "gap_guard": "0.98",
+    "open_gain_fraction": "0.35"
+  },
+  "entry": {
+    "j_threshold": "-13",
+    "window": 80
+  },
+  "execution": {
+    "cash_policy": "shrink_before_publish",
+    "commission_rate": "0.0001",
+    "minimum_commission": "5",
+    "model": "strict_b",
+    "quantity_reference": "signal_close",
+    "reserve": "known_upper_price_plus_fees",
+    "slippage_bps": "7.5",
+    "price_rounding": "nearest"
+  },
+  "exit": {
+    "conflict": "exit_priority",
+    "known_true_exit": "proceed",
+    "max_hold_days": 63,
+    "paused_policy": "count_days_wait",
+    "pending": "until_fill",
+    "risk_exit": true,
+    "stop_loss_anchor": "signal_low",
+    "stop_loss_multiple": "0.98",
+    "take_profit_multiple": "1.10",
+    "trend_exit": true
+  },
+  "factor_layers": [],
+  "family_id": "expanded-audit-bbi",
+  "kind": "bbi_pullback",
+  "missing_policy": "block_affected",
+  "name": "BBI原验收规则扩展抽样",
+  "portfolio": {
+    "add_to_existing": false,
+    "cross_lot_policy": "explicit_lots_only",
+    "max_buy_securities": 5,
+    "max_positions": 10,
+    "max_single_weight": "0.1",
+    "target_weight": "0.1"
+  },
+  "price_basis": "adjusted",
+  "purpose": "冻结版本准确性测试；不用于投资绩效推断",
+  "schema_version": "v04-strategy-1",
+  "state_policy": "explicit_json",
+  "tie_break": "security_id",
+  "universe": {
+    "exclude_delisting": true,
+    "exclude_st": true,
+    "markets": [
+      "SSE",
+      "SZSE"
+    ],
+    "min_circ_mv_yuan": "5000000000"
+  },
+  "unused_exit_types": [
+    "trailing_stop"
+  ]
+}

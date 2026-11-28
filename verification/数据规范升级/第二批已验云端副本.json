@@ -1,0 +1,42 @@
+{
+  "audit20261127_scope30_daily_market.json": {
+    "sha256": "90f5d0733d20ae9800e9fee9830fc619f0b72d302fa6c5b25fd53834b51f694f",
+    "bytes": 9634794
+  },
+  "audit20261127_corporate_300_done.json": {
+    "sha256": "e6a29bd20fc38d1fd69e038cb1dac3bb7923088999944087c4aab05f0283e57c",
+    "bytes": 18233
+  },
+  "audit20261127_opening_merger_minutes.json": {
+    "sha256": "5e5e55a1824b3dfe6d70dd39a7c5d9bf1670ada0df5879e4bbe537bfd511efa9",
+    "bytes": 200711
+  },
+  "audit20261127_rev300_held_order_prices.json": {
+    "sha256": "700d11f2924f513d8bbcc0c05ae46d81bf938fed2a8c9a9834c05f8d9dc08d67",
+    "bytes": 4811856
+  },
+  "audit20261127_corporate_300_daily.jsonl": {
+    "sha256": "b4264183e839eb05ef9d1b558d2ea751b6e913beed7d72b4f549260aaf89bba8",
+    "bytes": 370520
+  },
+  "audit20261127_channel_other_minutes.json": {
+    "sha256": "917a4628e691464f6da36be52d55c4942b96a2786025d4a6ab7b3d044f043350",
+    "bytes": 66490
+  },
+  "audit20261127_pxvol_top_score_quotes.json": {
+    "sha256": "96d8020b62b42880d113cceef6bcbfded72e7a16f79af7e6cb52e97dddad0dce",
+    "bytes": 855
+  },
+  "audit20261127_sample300_value_observed.json": {
+    "sha256": "646b90cdaef7b4f6ef5d7772a52c0fcffab749076711f3b01ad9cf9a87be1f93",
+    "bytes": 738151
+  },
+  "audit20261127_sample300_post_factors.json": {
+    "sha256": "1d7b94937e731f68d1a391f02e92f3495e1c40868c5f9fd21572d09f47310927",
+    "bytes": 137608
+  },
+  "audit20261127_corporate_opening_crosscheck.json": {
+    "sha256": "9649519c94d20b324459bb154cf1cc3803c7cbcd68d81e16675d4a214f6c40dc",
+    "bytes": 382183
+  }
+}

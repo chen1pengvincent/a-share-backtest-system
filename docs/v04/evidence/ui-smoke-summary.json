@@ -1,0 +1,465 @@
+{
+  "checked_at": "2026-10-22T18:12:13.430527+00:00",
+  "purpose": "实际浏览器界面联调，所有行情与宏观值均为明确标注的合成试验，非市场效果证据",
+  "workspace": "/tmp/lqw-v04-ui-smoke-20261023",
+  "browser": "Chrome (final); earlier IAB",
+  "runtime": {
+    "python": "3.14.8",
+    "machine": "arm64"
+  },
+  "counts": {
+    "v04_run": 9,
+    "v04_strategy": 4,
+    "v04_strategy_draft": 1,
+    "v04_dataset": 2,
+    "v04_daily": 2,
+    "v04_opening": 1,
+    "v04_account_binding": 2,
+    "v04_macro_rule": 1,
+    "v04_macro_source": 1,
+    "v04_conclusion": 1,
+    "v04_correction": 1
+  },
+  "runs": [
+    {
+      "id": "v04-run-task-88e5dbda93d74961bcb675c10f208894",
+      "type": "factor",
+      "status": "completed",
+      "dataset_id": "v04-dataset-180bcb715f2adc9c76bf1b40dbc0ab43865c37c00fa24b269e8e102ba62710a8",
+      "strategy_id": "v04-strategy-06e287b8d0baf3523bac4b0ea9c0454d163ab72c354f1eacc20ea2cbe1be411d",
+      "replay_of": null,
+      "replay_comparison": null,
+      "payload_sha256": "aa452737bd90613e2c21679c25f4d0ed96610911962b744d68129d0f6a2e12b5",
+      "created_at": "2026-10-22T17:20:20.974537+00:00",
+      "factor_rows": 544,
+      "python_dispatches": 0,
+      "compare_results": 0,
+      "attribution": null,
+      "benchmark_versions": []
+    },
+    {
+      "id": "v04-run-task-b785beb9c3f54f57b147bdef54c60275",
+      "type": "backtest",
+      "status": "completed",
+      "dataset_id": "v04-dataset-180bcb715f2adc9c76bf1b40dbc0ab43865c37c00fa24b269e8e102ba62710a8",
+      "strategy_id": "v04-strategy-06e287b8d0baf3523bac4b0ea9c0454d163ab72c354f1eacc20ea2cbe1be411d",
+      "replay_of": null,
+      "replay_comparison": null,
+      "payload_sha256": "1974e87878474ce46c0fd25cb3463ae268f72cd972602816604bce158e89dfea",
+      "created_at": "2026-10-22T17:21:29.441119+00:00",
+      "factor_rows": 0,
+      "python_dispatches": 0,
+      "compare_results": 0,
+      "attribution": null,
+      "benchmark_versions": []
+    },
+    {
+      "id": "v04-run-task-f396a1e7a6464eea8330d2420e15dac6",
+      "type": "backtest",
+      "status": "completed",
+      "dataset_id": "v04-dataset-180bcb715f2adc9c76bf1b40dbc0ab43865c37c00fa24b269e8e102ba62710a8",
+      "strategy_id": "v04-strategy-48d4142d0f788bff2ceaffb272ca48e683a5e7232a08f1a5839f70a9d3f160ab",
+      "replay_of": null,
+      "replay_comparison": null,
+      "payload_sha256": "4dd32d1616ae1fd38986ee635c83c0c03ba802145280109f8aebe66b692ce2ed",
+      "created_at": "2026-10-22T17:23:32.766640+00:00",
+      "factor_rows": 0,
+      "python_dispatches": 0,
+      "compare_results": 0,
+      "attribution": null,
+      "benchmark_versions": []
+    },
+    {
+      "id": "v04-run-task-4271e47fb56345ebabc2e997b959f2fc",
+      "type": "macro",
+      "status": "completed",
+      "dataset_id": null,
+      "strategy_id": null,
+      "replay_of": null,
+      "replay_comparison": null,
+      "payload_sha256": "8a6b59fdde93efdc8e6e19cd78425f623695900dae4635fc6b3b106b033db804",
+      "created_at": "2026-10-22T17:52:39.377455+00:00",
+      "factor_rows": 0,
+      "python_dispatches": 0,
+      "compare_results": 0,
+      "attribution": null,
+      "benchmark_versions": []
+    },
+    {
+      "id": "v04-run-task-f288b7c5625e495093019cfc67fe78b9",
+      "type": "factor",
+      "status": "completed",
+      "dataset_id": "v04-dataset-180bcb715f2adc9c76bf1b40dbc0ab43865c37c00fa24b269e8e102ba62710a8",
+      "strategy_id": "v04-strategy-48d4142d0f788bff2ceaffb272ca48e683a5e7232a08f1a5839f70a9d3f160ab",
+      "replay_of": null,
+      "replay_comparison": null,
+      "payload_sha256": "845048459164202e5fc3de95906b2e7e616d5b447214f2b52dae1607ae6b9de2",
+      "created_at": "2026-10-22T17:56:35.793711+00:00",
+      "factor_rows": 32,
+      "python_dispatches": 4,
+      "compare_results": 0,
+      "attribution": null,
+      "benchmark_versions": []
+    },
+    {
+      "id": "v04-run-task-810734a4bfa74efbb6fe1b48fa166dda",
+      "type": "compare",
+      "status": "completed",
+      "dataset_id": "v04-dataset-180bcb715f2adc9c76bf1b40dbc0ab43865c37c00fa24b269e8e102ba62710a8",
+      "strategy_id": "v04-strategy-06e287b8d0baf3523bac4b0ea9c0454d163ab72c354f1eacc20ea2cbe1be411d",
+      "replay_of": null,
+      "replay_comparison": null,
+      "payload_sha256": "a0a2526842c49e97154026190ba196b743f7175751fc5fe81392ed040f0ebd24",
+      "created_at": "2026-10-22T17:57:49.833296+00:00",
+      "factor_rows": 0,
+      "python_dispatches": 0,
+      "compare_results": 2,
+      "attribution": [
+        {
+          "changed_dimensions": [
+            "factor_layers"
+          ],
+          "exit_reason_counts": {},
+          "factor_only_comparison": true,
+          "interpretation": "路径差异同时受所有列明变化影响；不自动归因给因子。",
+          "metric_differences": {
+            "average_holding_sessions": null,
+            "max_drawdown": 0.0,
+            "realized_win_rate": null,
+            "total_fees": 0.0,
+            "turnover": 0.0
+          },
+          "net_return_difference": "0E-8",
+          "strategy_version": "610a9da268ae3da20ad424b8aff6a80fadf36ffaa1c4b7076ff123260a4040db",
+          "trade_changes": {
+            "baseline_fill_count": 5,
+            "variant_fill_count": 5
+          }
+        }
+      ],
+      "benchmark_versions": []
+    },
+    {
+      "id": "v04-run-task-2072b78a7dee43c1a9b4681ab931228c",
+      "type": "compare",
+      "status": "completed",
+      "dataset_id": "v04-dataset-180bcb715f2adc9c76bf1b40dbc0ab43865c37c00fa24b269e8e102ba62710a8",
+      "strategy_id": "v04-strategy-06e287b8d0baf3523bac4b0ea9c0454d163ab72c354f1eacc20ea2cbe1be411d",
+      "replay_of": "v04-run-task-810734a4bfa74efbb6fe1b48fa166dda",
+      "replay_comparison": {
+        "interpretation": "原输入完整保留，本次用当前代码与环境复算；差异不覆盖原结果。",
+        "network_used": false,
+        "original_run_id": "v04-run-task-810734a4bfa74efbb6fe1b48fa166dda",
+        "same_environment": true,
+        "same_source_code": false,
+        "sections_equal": {}
+      },
+      "payload_sha256": "a47211c562073970531f6d34960a4ae7ba093b906d6197b9a863180b13a70c36",
+      "created_at": "2026-10-22T18:02:04.009701+00:00",
+      "factor_rows": 0,
+      "python_dispatches": 0,
+      "compare_results": 2,
+      "attribution": [
+        {
+          "changed_dimensions": [
+            "factor_layers"
+          ],
+          "exit_reason_counts": {},
+          "factor_only_comparison": true,
+          "interpretation": "路径差异同时受所有列明变化影响；不自动归因给因子。",
+          "metric_differences": {
+            "average_holding_sessions": null,
+            "max_drawdown": 0.0,
+            "realized_win_rate": null,
+            "total_fees": 0.0,
+            "turnover": 0.0
+          },
+          "net_return_difference": "0E-8",
+          "strategy_version": "610a9da268ae3da20ad424b8aff6a80fadf36ffaa1c4b7076ff123260a4040db",
+          "trade_changes": {
+            "baseline_fill_count": 5,
+            "variant_fill_count": 5
+          }
+        }
+      ],
+      "benchmark_versions": []
+    },
+    {
+      "id": "v04-run-task-b1b12c05a1c64509ba14bba2da7593bf",
+      "type": "compare",
+      "status": "completed",
+      "dataset_id": "v04-dataset-180bcb715f2adc9c76bf1b40dbc0ab43865c37c00fa24b269e8e102ba62710a8",
+      "strategy_id": "v04-strategy-06e287b8d0baf3523bac4b0ea9c0454d163ab72c354f1eacc20ea2cbe1be411d",
+      "replay_of": "v04-run-task-810734a4bfa74efbb6fe1b48fa166dda",
+      "replay_comparison": {
+        "interpretation": "原输入完整保留，本次用当前代码与环境复算；差异不覆盖原结果。",
+        "network_used": false,
+        "original_run_id": "v04-run-task-810734a4bfa74efbb6fe1b48fa166dda",
+        "same_environment": true,
+        "same_source_code": false,
+        "sections_equal": {
+          "attribution": true,
+          "variant_0.equity_curve": true,
+          "variant_0.fills": true,
+          "variant_0.metrics": false,
+          "variant_0.strategy_version": true,
+          "variant_1.equity_curve": true,
+          "variant_1.fills": true,
+          "variant_1.metrics": false,
+          "variant_1.strategy_version": true,
+          "variant_count": true
+        }
+      },
+      "payload_sha256": "b62c1806aeeea289db88cab637e5a5f370f13309d8ffa3fe79a03c3df4a34b9e",
+      "created_at": "2026-10-22T18:08:21.807213+00:00",
+      "factor_rows": 0,
+      "python_dispatches": 0,
+      "compare_results": 2,
+      "attribution": [
+        {
+          "changed_dimensions": [
+            "factor_layers"
+          ],
+          "exit_reason_counts": {},
+          "factor_only_comparison": true,
+          "interpretation": "路径差异同时受所有列明变化影响；不自动归因给因子。",
+          "metric_differences": {
+            "average_holding_sessions": null,
+            "max_drawdown": 0.0,
+            "realized_win_rate": null,
+            "total_fees": 0.0,
+            "turnover": 0.0
+          },
+          "net_return_difference": "0E-8",
+          "strategy_version": "610a9da268ae3da20ad424b8aff6a80fadf36ffaa1c4b7076ff123260a4040db",
+          "trade_changes": {
+            "baseline_fill_count": 5,
+            "variant_fill_count": 5
+          }
+        }
+      ],
+      "benchmark_versions": []
+    },
+    {
+      "id": "v04-run-task-2f5dc1aa9b1d408882565a92bd874ea5",
+      "type": "backtest",
+      "status": "completed",
+      "dataset_id": "v04-dataset-e53645f4228264bbddf62f4c4ce692d2716a4e39efdd77ade13403b5cfed132c",
+      "strategy_id": "v04-strategy-06e287b8d0baf3523bac4b0ea9c0454d163ab72c354f1eacc20ea2cbe1be411d",
+      "replay_of": null,
+      "replay_comparison": null,
+      "payload_sha256": "f056019c0319ca848f4b854a34c1872923564f4c7fc332412276e1564f379122",
+      "created_at": "2026-10-22T18:11:00.781677+00:00",
+      "factor_rows": 0,
+      "python_dispatches": 0,
+      "compare_results": 0,
+      "attribution": null,
+      "benchmark_versions": [
+        {
+          "series_id": "CSI300",
+          "kind": "price_index",
+          "version": "ui-synthetic-CSI300-price_index",
+          "status": "known",
+          "baseline_date": "2026-02-02",
+          "net_return": "0.003921568627450980392156863",
+          "excess_return": "0.011070091372549019607843137"
+        },
+        {
+          "series_id": "CSI300",
+          "kind": "total_return",
+          "version": "ui-synthetic-CSI300-total_return",
+          "status": "known",
+          "baseline_date": "2026-02-02",
+          "net_return": "0.004305283757338551859099804",
+          "excess_return": "0.010686376242661448140900196"
+        },
+        {
+          "series_id": "CSI_ALL",
+          "kind": "price_index",
+          "version": "ui-synthetic-CSI_ALL-price_index",
+          "status": "known",
+          "baseline_date": "2026-02-02",
+          "net_return": "0.003921568627450980392156863",
+          "excess_return": "0.011070091372549019607843137"
+        },
+        {
+          "series_id": "CSI_ALL",
+          "kind": "total_return",
+          "version": "ui-synthetic-CSI_ALL-total_return",
+          "status": "known",
+          "baseline_date": "2026-02-02",
+          "net_return": "0.004305283757338551859099804",
+          "excess_return": "0.010686376242661448140900196"
+        }
+      ]
+    }
+  ],
+  "daily": [
+    {
+      "id": "v04-daily-5a19aa81a13e9bfb580b33e30493393e6e4bca8cca61ed0525e6b6d29a520157",
+      "account_id": "ui-smoke-python",
+      "date": "2026-02-03",
+      "execution_date": "2026-02-04",
+      "status": "effective",
+      "payload_sha256": "135f80c9eac86ddbe77b2a33d4b4cb5ed5dc147bb15aa172faf9fc9c4f08f5aa",
+      "scan_started": true,
+      "evaluation_status": "completed_hits",
+      "macro_status": null
+    },
+    {
+      "id": "v04-daily-86b2bd7a96e3fb581f24c903d82ecdf4e504f021f82c2090bcf9cff238d0d70b",
+      "account_id": "ui-smoke-macro-linked",
+      "date": "2026-02-03",
+      "execution_date": "2026-02-04",
+      "status": "effective",
+      "payload_sha256": "d66c1cb53c9da05470aebe597b641c6ae7adc71ee7c453272d12da8ce6005e75",
+      "scan_started": false,
+      "evaluation_status": "waiting_macro",
+      "macro_status": "unknown"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "v04-correction-f623e8aca8916f14e46e7f9f2ea3c2d60274cffcf447d248cdfd4e057ab2dbeb",
+      "affected_ids": [
+        "v04-run-task-4271e47fb56345ebabc2e997b959f2fc"
+      ],
+      "differences": [
+        {
+          "after": "2（本次人为设置的修订试验值）",
+          "before": "1（原合成试验值）",
+          "field": "observations[0].value（UI_TEST_INDEX 合成试验字段）"
+        }
+      ],
+      "cancellation_targets": [],
+      "new_publication_authorized": false,
+      "payload_sha256": "a35ea857c68f5c6bf9cdad737d09710dcb7f6e5a960ce63341967227914572bc"
+    }
+  ],
+  "macro_original_value_after_correction": "1",
+  "schedule_template": {
+    "status": "template_only",
+    "path": "/private/tmp/lqw-v04-ui-smoke-20261023/diagnostics/v04-launchd-template.plist",
+    "installed": false,
+    "label": "local.quant.workbench.v04.63e65449-3c79-46aa-b639-aa5a3d585637",
+    "interval_seconds": 30,
+    "business_timezone": "Asia/Shanghai",
+    "enabled": false
+  },
+  "factor_export": {
+    "source": "actual Chrome UI download",
+    "download_name": "v04-v04-run-task-88e5dbda93d74961bcb675c10f208894-rows.csv",
+    "rows": 544,
+    "report_rows": 544,
+    "row_identity_and_factor_match": true,
+    "columns": [
+      "dataset_id",
+      "date",
+      "evidence_kind",
+      "factor_reason",
+      "factor_status",
+      "factor_value",
+      "label_end",
+      "label_reason",
+      "label_start",
+      "label_status",
+      "label_value",
+      "membership_status",
+      "mode",
+      "observed_factor_status",
+      "observed_factor_value",
+      "observed_label_status",
+      "observed_label_value",
+      "run_id",
+      "scope",
+      "security_id",
+      "strategy_version"
+    ],
+    "sha256": "7b3628256e202a13b15826362a8c5c42b9fd6b5cf33a7b2935122a28aca7f5e0"
+  },
+  "screenshots": [
+    {
+      "file": "ui-benchmark-versions.png",
+      "bytes": 65804,
+      "sha256": "c13544deb4af08adfb88693247adeb731758d58bd9c01d4f8af8406bd175ee3e"
+    },
+    {
+      "file": "ui-compare.png",
+      "bytes": 74120,
+      "sha256": "7d21bd222e16775f875c7adbeead3ea1e703e115f5b15a7f4f30e24efddc8ccc"
+    },
+    {
+      "file": "ui-correction-review.png",
+      "bytes": 62215,
+      "sha256": "c8394d5c381e44e323bd7a5e2a9928dbc0b5e92d367e0fea5db657dae43dd9bd"
+    },
+    {
+      "file": "ui-daily-pause.png",
+      "bytes": 43743,
+      "sha256": "049b3882d3b82e3fe25a0ee79ed1afde820a37870ed0e2372677ccaabb2e3ede"
+    },
+    {
+      "file": "ui-macro-waiting.png",
+      "bytes": 74420,
+      "sha256": "aab398eea26184d52e08ab6b3c8fb2d39f860b3b4f8aceda8b8477db6013fe82"
+    },
+    {
+      "file": "ui-month-formula.png",
+      "bytes": 88386,
+      "sha256": "e2ffe64d24dfa87fe32ce84d68427586274b496cce21050a21f6d867a8277fe8"
+    },
+    {
+      "file": "ui-monthly-concentration.png",
+      "bytes": 63269,
+      "sha256": "51b332032221bfc097cba313ae0712ba4e097d8c7a75be037fccd0c5806a1abf"
+    },
+    {
+      "file": "ui-offline-replay.png",
+      "bytes": 65862,
+      "sha256": "cb1d47e8f3b537228bb72f1ef8314aef349d0323aad1b0a3eece9215ae5049a0"
+    },
+    {
+      "file": "ui-report-chart.png",
+      "bytes": 66901,
+      "sha256": "96d34cc0475a0f0a680f8dd8f8e52831adc98525f042f9287b20d41fe04aae29"
+    },
+    {
+      "file": "ui-schedule-uninstalled.png",
+      "bytes": 62948,
+      "sha256": "7377e6f9aad61e3bda4616a62e7c8437b2cf34cd80cba2c9af53d06489de023f"
+    }
+  ],
+  "browser_console_last_check": {
+    "warn": 0,
+    "error": 0,
+    "scope": "final Chrome navigation and report interactions; not an all-browser global log"
+  },
+  "explicit_limits": [
+    "未安装或测试用户本机长期后台任务",
+    "本记录不是全沪深、长历史或真实投资效果验收",
+    "局部scope纠错取消语义由后台专项测试验证，本次UI完整纠错样例未涉及实际待成交指令",
+    "离线复算未使用操作系统断网方式测试；服务记录network_used=false且该调用链使用保存输入",
+    "首轮compare复算sections_equal为空；修复后第二轮核验10个章节，绩效差异仅来自新说明字段，原记录保留"
+  ],
+  "reconciliation_rejection_ui": {
+    "checked_at": "2026-10-22T18:17:01.812311+00:00",
+    "account_id": "ui-smoke-macro-linked",
+    "fixture": "Synthetic UI rejection test; no real ledger correction or independent review claimed",
+    "loaded_baseline_before": {
+      "last_event_id": "v04-event-f89ecba2a20567d4b43649cb-000000000002-26e0d532ef247c01",
+      "revision": 2,
+      "cash": "1000000.00",
+      "receivables": {},
+      "lots": []
+    },
+    "baseline_after_ui_reload_equal": true,
+    "visible_rejection": "须先明确暂停账户，并完成或取消有效挂单，才能更正已发生的错账。",
+    "persisted_event_count": 3,
+    "latest_sequence": 2,
+    "last_event_id": "v04-event-f89ecba2a20567d4b43649cb-000000000002-26e0d532ef247c01",
+    "ledger_reconciled_event_count": 0,
+    "screenshot": "ui-reconciliation-rejected.png",
+    "screenshot_sha256": "65de8201af909d77f78c597d8f2a6551832f912ccd94e1f1d34b338ddedefcc5",
+    "console_warnings_errors": []
+  }
+}

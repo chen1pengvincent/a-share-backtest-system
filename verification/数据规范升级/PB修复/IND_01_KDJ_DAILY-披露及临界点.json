@@ -1,0 +1,81 @@
+{
+  "case": "IND_01_KDJ_DAILY",
+  "production": "73279d90503b6e3e3d81bcf55ece36aeff4327065493f2cf6ec7c01b6bce6635",
+  "counterfactual": "05cd5f90a98f34a5318465fd2d87fda5c9a26a5cecca21320c8a1f272be8dcd0",
+  "native_index_sha256": "344c87eaaa50c879d32bba2ec81af7e984b2c071cdc465297dcbdf4a7e84e4af",
+  "exact_days": 15,
+  "exact_quantities_equal": [
+    15,
+    15
+  ],
+  "all_disclosed_dates": 168,
+  "source_switched_quantity_equal": 168,
+  "observed_signals": 15,
+  "source_switched_signals_equal": 15,
+  "changed_membership_dates": 11,
+  "changed_holding_dates": 972,
+  "first_changed_rebalance": {
+    "day": "2012-06-21",
+    "outgoing": [
+      "VENDOR_IDENTITY_SSE_601398_20061027"
+    ],
+    "incoming": [
+      "VENDOR_IDENTITY_SSE_600395_20010531"
+    ],
+    "production_top6": [
+      [
+        "6.5458593930564675",
+        "VENDOR_IDENTITY_SSE_600256_20000526"
+      ],
+      [
+        "1.408101588961685",
+        "VENDOR_IDENTITY_SZSE_000423_19960729"
+      ],
+      [
+        "-3.0047947788831166",
+        "VENDOR_IDENTITY_SSE_600999_20091117"
+      ],
+      [
+        "-3.723541922859667",
+        "VENDOR_IDENTITY_SSE_600549_20021107"
+      ],
+      [
+        "-6.709418557444067",
+        "VENDOR_IDENTITY_SSE_601398_20061027"
+      ],
+      [
+        "-7.515630345001192",
+        "VENDOR_IDENTITY_SSE_600395_20010531"
+      ]
+    ],
+    "control_top6": [
+      [
+        "6.545918091980333",
+        "VENDOR_IDENTITY_SSE_600256_20000526"
+      ],
+      [
+        "1.4081015889616992",
+        "VENDOR_IDENTITY_SZSE_000423_19960729"
+      ],
+      [
+        "-3.0047947788831024",
+        "VENDOR_IDENTITY_SSE_600999_20091117"
+      ],
+      [
+        "-3.72354192285961",
+        "VENDOR_IDENTITY_SSE_600549_20021107"
+      ],
+      [
+        "-7.5156303450012345",
+        "VENDOR_IDENTITY_SSE_600395_20010531"
+      ],
+      [
+        "-7.681676853855208",
+        "VENDOR_IDENTITY_SSE_600879_19951115"
+      ]
+    ]
+  },
+  "first_changed_holding": "2012-06-25",
+  "min_cash": "1.70",
+  "proof_on_disclosed_scope": true
+}

@@ -1,0 +1,76 @@
+{
+  "signed_bases": {
+    "share-transfer-v35-scope30": {
+      "manifest_sha256": "24280227e7a044d9fe9a68133dcc2dc8fe482cd8a0ea704798439bbe0edfdb56",
+      "valuation_file_sha256": "5addd0d993b9bff13042fad87ef86c95cae4569f2f4cbfdca5965ac393fbb271",
+      "historical_sidecar_tag": "unavailable",
+      "meta_tag": "unavailable",
+      "flagged_assumed_zero_rows": 0,
+      "positive_pb_without_known_other_equity": 0
+    },
+    "share-transfer-v36-scope30": {
+      "manifest_sha256": "6094c0d87abf6ff12bfd93bf3807ca125e6c72256dd60ba0be7ce3ef53c0c1d5",
+      "valuation_file_sha256": "3614e1ec1b55f86ae6341b9d992725dede1795999a7114b9af8781e092405d57",
+      "historical_sidecar_tag": "unavailable",
+      "meta_tag": "unavailable",
+      "flagged_assumed_zero_rows": 0,
+      "positive_pb_without_known_other_equity": 0
+    },
+    "share-transfer-v36-seasonal10": {
+      "manifest_sha256": "543ecc07e03cdde00e2cfbf81ef3677caf4ae8d1e2634865c9164426aa16ad5f",
+      "valuation_file_sha256": "c34215812b9bbc2b78ff8d8fa2ab0a846f81c590638062a56ccd7691a46bcd7f",
+      "historical_sidecar_tag": "unavailable",
+      "meta_tag": "unavailable",
+      "flagged_assumed_zero_rows": 0,
+      "positive_pb_without_known_other_equity": 0
+    },
+    "发布窗5562": {
+      "manifest_sha256": "e0db30ef64683ebf6c13f918400437d2f977a2859b38802748a05e5f3733fe3c",
+      "valuation_file_sha256": "dc8a08debf0fbcff725de602341641a14be1c318f091a39ae2c1f58a10fc0062",
+      "historical_sidecar_tag": "unavailable",
+      "meta_tag": "unavailable",
+      "flagged_assumed_zero_rows": 0,
+      "positive_pb_without_known_other_equity": 0
+    },
+    "指标39": {
+      "manifest_sha256": "9e714c0b4f249df9ff3edb9e7fc00f848acd204efbcfde995ed07b2dba542ced",
+      "valuation_file_sha256": "dc8a08debf0fbcff725de602341641a14be1c318f091a39ae2c1f58a10fc0062",
+      "historical_sidecar_tag": "unavailable",
+      "meta_tag": "unavailable",
+      "flagged_assumed_zero_rows": 0,
+      "positive_pb_without_known_other_equity": 0
+    },
+    "日常至1126": {
+      "manifest_sha256": "0e344f21cb08f01d6a6dfb6db87f27cdbbe10e6c4580c5020f8385d030b3825a",
+      "valuation_file_sha256": "7d26f49c5c8d4c2033480d444b9c2a564c637ff1828c4a86c4251d4b7cc97adb",
+      "historical_sidecar_tag": "unavailable",
+      "meta_tag": "unavailable",
+      "flagged_assumed_zero_rows": 0,
+      "positive_pb_without_known_other_equity": 0
+    },
+    "样本300": {
+      "manifest_sha256": "0372e7ecfa2bc37f12e0d342787a573e27a1177f2a82bebaea01bc41a184b8f9",
+      "valuation_file_sha256": "dc8a08debf0fbcff725de602341641a14be1c318f091a39ae2c1f58a10fc0062",
+      "historical_sidecar_tag": "unavailable",
+      "meta_tag": "unavailable",
+      "flagged_assumed_zero_rows": 0,
+      "positive_pb_without_known_other_equity": 0
+    }
+  },
+  "independent_rebuild": {
+    "scope": "share-transfer-v36-scope30",
+    "columns": 64,
+    "rows": 114239,
+    "all_runtime_arrays_equal": true,
+    "old_bars_sha256": "b3d18c451c29888a0eae2cc9bb69c65144c19ebb591e766e1e39821eb65afc99",
+    "new_bars_sha256": "b3d18c451c29888a0eae2cc9bb69c65144c19ebb591e766e1e39821eb65afc99",
+    "new_precision_report_sha256": "d1e4ca2c58e23a2f94324818e38a75afc9b68e9a37e6d23b7fe4bbf3927f8cf6",
+    "builder_sha256": "bec1578a6317ef3882c083a3e670e59d0ddccb83fe3a0839504d2a20e881cac9",
+    "new_policy": {
+      "blank_other_equity": "unavailable",
+      "blank_other_equity_zero_evidence": "issuer_review_or_mask_tested_components_and_share_history",
+      "financial_date_policy": "max(ann_date,f_ann_date); next session; prefer updated same-date version; later revisions forward only"
+    }
+  },
+  "interpretation": "已签发输入留存原字节。对于签发文件中的旧空值说明，以本次逐行复核和现行数据规范解释。"
+}

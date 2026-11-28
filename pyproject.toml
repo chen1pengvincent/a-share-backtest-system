@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a-share-backtest-system"
+version = "0.1.0"
+description = "A 股回测系统：以 Tushare 为日常主数据源的 macOS 本地独立 A 股日/周线量化回测与双口径对账系统"
+readme = "README.md"
+license = "LicenseRef-Personal-NonCommercial"
+license-files = ["LICENSE"]
+requires-python = ">=3.14,<3.15"
+
+[tool.setuptools]
+packages = ["lqw"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

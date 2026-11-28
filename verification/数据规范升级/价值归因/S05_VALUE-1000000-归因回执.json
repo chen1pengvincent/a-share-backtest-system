@@ -1,0 +1,19 @@
+{
+  "case": "S05_VALUE-1000000",
+  "production_manifest": "f4c3e01f3cf118fb7b8e99eac1bbb2a4bfb1f76da2753a5aca2b0c9857963f33",
+  "native": "b21892e407f16b72bb85b91f2288857aba2f14ad91115da4f386fa44e0eee3a6",
+  "counterfactual_manifest": "244c56efbd3e5fb9378e9a7527e397a898cb99ca70078583e47e51bb44102a42",
+  "counterfactual_grade": "B",
+  "daily": "0.02118189146619777579180202877",
+  "terminal": "0.05578386400",
+  "production_min_cash": "22.45",
+  "counterfactual_min_cash": "21.59",
+  "intervention": {
+    "parent": "24280227e7a044d9fe9a68133dcc2dc8fe482cd8a0ea704798439bbe0edfdb56",
+    "changed_fields": [
+      "pe_ttm"
+    ],
+    "observed_sha256": "78997599f2d3749c00f58acb7d521bb28dba91116396dab69857b3ce3d381074",
+    "old_control": "c4ecdae6d6ed11a7fa7a612d0a43938432c31371f066d641c635df4a1ed57936"
+  }
+}

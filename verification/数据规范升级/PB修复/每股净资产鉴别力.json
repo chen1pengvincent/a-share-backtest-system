@@ -1,0 +1,174 @@
+{
+  "counts": {
+    "unconfirmed_share_change/报表列/0.00005/未知候选": 2554,
+    "unconfirmed_share_change/报表列/0.0005/未知候选": 2556,
+    "unconfirmed_share_change/报表列/0.005/未知候选": 2561,
+    "period_share_capital_conflict/报表列/0.00005/未知候选": 2743,
+    "period_share_capital_conflict/报表列/0.0005/未知候选": 2743,
+    "period_share_capital_conflict/报表列/0.005/未知候选": 2745,
+    "period_share_capital_conflict/公告日/0.00005/未知候选": 2743,
+    "period_share_capital_conflict/公告日/0.0005/未知候选": 2743,
+    "period_share_capital_conflict/公告日/0.005/未知候选": 2745,
+    "period_share_capital_conflict/市场期末/0.005/未知候选": 261,
+    "unconfirmed_share_change/市场期末/0.00005/未知候选": 2213,
+    "unconfirmed_share_change/市场期末/0.0005/未知候选": 2269,
+    "unconfirmed_share_change/市场期末/0.005/未知候选": 2341,
+    "unconfirmed_share_change/公告日/0.00005/未知候选": 1230,
+    "unconfirmed_share_change/公告日/0.0005/未知候选": 1321,
+    "unconfirmed_share_change/公告日/0.005/未知候选": 1647,
+    "unconfirmed_share_change/市场期末/0.005/负控命中": 3,
+    "unconfirmed_share_change/报表列/0.005/负控命中": 3,
+    "unconfirmed_share_change/公告日/0.005/负控命中": 4,
+    "period_share_capital_conflict/市场期末/0.00005/未知候选": 126,
+    "period_share_capital_conflict/市场期末/0.0005/未知候选": 127
+  },
+  "examples": {
+    "unconfirmed_share_change/报表列/0.00005/未知候选": {
+      "code": "600648.SH",
+      "end": "20090331",
+      "other": "None",
+      "bps": "3.6961",
+      "implied": "3.696140896099185756017958483"
+    },
+    "unconfirmed_share_change/报表列/0.0005/未知候选": {
+      "code": "600648.SH",
+      "end": "20090331",
+      "other": "None",
+      "bps": "3.6961",
+      "implied": "3.696140896099185756017958483"
+    },
+    "unconfirmed_share_change/报表列/0.005/未知候选": {
+      "code": "600648.SH",
+      "end": "20090331",
+      "other": "None",
+      "bps": "3.6961",
+      "implied": "3.696140896099185756017958483"
+    },
+    "period_share_capital_conflict/报表列/0.00005/未知候选": {
+      "code": "002093.SZ",
+      "end": "20101231",
+      "other": "None",
+      "bps": "2.2268",
+      "implied": "2.226821713225433526011560694"
+    },
+    "period_share_capital_conflict/报表列/0.0005/未知候选": {
+      "code": "002093.SZ",
+      "end": "20101231",
+      "other": "None",
+      "bps": "2.2268",
+      "implied": "2.226821713225433526011560694"
+    },
+    "period_share_capital_conflict/报表列/0.005/未知候选": {
+      "code": "002093.SZ",
+      "end": "20101231",
+      "other": "None",
+      "bps": "2.2268",
+      "implied": "2.226821713225433526011560694"
+    },
+    "period_share_capital_conflict/公告日/0.00005/未知候选": {
+      "code": "002093.SZ",
+      "end": "20101231",
+      "other": "None",
+      "bps": "2.2268",
+      "implied": "2.226821713225433526011560694"
+    },
+    "period_share_capital_conflict/公告日/0.0005/未知候选": {
+      "code": "002093.SZ",
+      "end": "20101231",
+      "other": "None",
+      "bps": "2.2268",
+      "implied": "2.226821713225433526011560694"
+    },
+    "period_share_capital_conflict/公告日/0.005/未知候选": {
+      "code": "002093.SZ",
+      "end": "20101231",
+      "other": "None",
+      "bps": "2.2268",
+      "implied": "2.226821713225433526011560694"
+    },
+    "period_share_capital_conflict/市场期末/0.005/未知候选": {
+      "code": "600078.SH",
+      "end": "20110331",
+      "other": "None",
+      "bps": "2.4501",
+      "implied": "2.452959560381541301406256927"
+    },
+    "unconfirmed_share_change/市场期末/0.00005/未知候选": {
+      "code": "002536.SZ",
+      "end": "20111231",
+      "other": "None",
+      "bps": "11.9002",
+      "implied": "11.90024484604166666666666667"
+    },
+    "unconfirmed_share_change/市场期末/0.0005/未知候选": {
+      "code": "002536.SZ",
+      "end": "20111231",
+      "other": "None",
+      "bps": "11.9002",
+      "implied": "11.90024484604166666666666667"
+    },
+    "unconfirmed_share_change/市场期末/0.005/未知候选": {
+      "code": "002536.SZ",
+      "end": "20111231",
+      "other": "None",
+      "bps": "11.9002",
+      "implied": "11.90024484604166666666666667"
+    },
+    "unconfirmed_share_change/公告日/0.00005/未知候选": {
+      "code": "002536.SZ",
+      "end": "20111231",
+      "other": "None",
+      "bps": "11.9002",
+      "implied": "11.90024484604166666666666667"
+    },
+    "unconfirmed_share_change/公告日/0.0005/未知候选": {
+      "code": "002536.SZ",
+      "end": "20111231",
+      "other": "None",
+      "bps": "11.9002",
+      "implied": "11.90024484604166666666666667"
+    },
+    "unconfirmed_share_change/公告日/0.005/未知候选": {
+      "code": "002536.SZ",
+      "end": "20111231",
+      "other": "None",
+      "bps": "11.9002",
+      "implied": "11.90024484604166666666666667"
+    },
+    "unconfirmed_share_change/市场期末/0.005/负控命中": {
+      "code": "601225.SH",
+      "end": "20170331",
+      "other": "49900000.0",
+      "bps": "3.74",
+      "implied": "3.744959671888"
+    },
+    "unconfirmed_share_change/报表列/0.005/负控命中": {
+      "code": "601225.SH",
+      "end": "20170331",
+      "other": "49900000.0",
+      "bps": "3.74",
+      "implied": "3.744959671888"
+    },
+    "unconfirmed_share_change/公告日/0.005/负控命中": {
+      "code": "601225.SH",
+      "end": "20170331",
+      "other": "49900000.0",
+      "bps": "3.74",
+      "implied": "3.744959671888"
+    },
+    "period_share_capital_conflict/市场期末/0.00005/未知候选": {
+      "code": "002709.SZ",
+      "end": "20220331",
+      "other": "None",
+      "bps": "9.0264",
+      "implied": "9.026384809524035904297194290"
+    },
+    "period_share_capital_conflict/市场期末/0.0005/未知候选": {
+      "code": "002709.SZ",
+      "end": "20220331",
+      "other": "None",
+      "bps": "9.0264",
+      "implied": "9.026384809524035904297194290"
+    }
+  }
+}

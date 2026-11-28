@@ -1,0 +1,77 @@
+{
+  "measured_at": "2026-10-23",
+  "scope": "synthetic dispatch after adding protected source validation, not a full-market backtest",
+  "calls": 250,
+  "securities_per_call": 10,
+  "rows_per_security": 80,
+  "context_json_bytes": 33695,
+  "all_calls_succeeded": true,
+  "state_count": 250,
+  "elapsed_seconds": 50.754480250005145,
+  "per_call_median_seconds": 0.1955773958179634,
+  "per_call_p95_seconds": 0.21541329164756462,
+  "per_call_max_seconds": 0.40851379168452695,
+  "peak_child_rss_sampled_bytes": 28114944,
+  "python": "3.14.8",
+  "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "limits": {
+    "timeout_seconds": 5,
+    "memory_mb": 256,
+    "output_bytes": 1000000
+  },
+  "last_provenance": {
+    "protocol": "lqw-python-json-v1",
+    "operation": "evaluate",
+    "source_sha256": "59554c1b4e1a3f5382aca577b81495bb857e32f03383b45c374b1145bc8b64db",
+    "input_sha256": "cb4b9834a41e2efb1367e7283aefc257953a774d8b656fc879ed8ea28860e20a",
+    "output_sha256": "b63a7e902362211cf8368521075a85415427a13907a1ceaadc9aa5314aea8b65",
+    "helper_sha256": "9de9f1d8eeb190d5d646bac481f5616cc7bc7ecb6fb74dbca45f289d4f86380a",
+    "python": "3.14.8",
+    "executable": "<REPO_ROOT>/.runtime/Python.framework/Versions/3.14/bin/python3.14",
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "dependencies": {
+      "stdlib": "3.14.8"
+    },
+    "allowed_imports": [
+      "bisect",
+      "collections",
+      "decimal",
+      "functools",
+      "heapq",
+      "itertools",
+      "math",
+      "operator",
+      "random",
+      "statistics"
+    ],
+    "profile_version": "macos-seatbelt-stdlib-v1",
+    "profile_sha256": "d48bd29d215898eac76269bd84ff9b6a85b9d31ecc38233c891ec449183b6655",
+    "sandbox": "macOS Seatbelt; deprecated API; per-run selfcheck",
+    "started_at": "2026-10-22T17:27:04.907670+00:00",
+    "finished_at": "2026-10-22T17:27:05.102206+00:00",
+    "elapsed_seconds": 0.19455891667166725,
+    "peak_rss_sampled_bytes": 27574272,
+    "memory_limit_mb": 256,
+    "memory_enforcement": "parent RSS sampling; not an instantaneous kernel limit",
+    "rss_poll_seconds": 0.02,
+    "timeout_seconds": 5,
+    "elapsed_clock": {
+      "basis": "mach_continuous_time",
+      "includes_suspend": true
+    },
+    "output_bytes_limit": 1000000,
+    "log_bytes_limit": 65536,
+    "cwd": "per-invocation empty temporary directory; no file writes allowed",
+    "working_directory": "/var/folders/pq/4krl1v6n34d96_mc768g25dw0000gn/T/lqw-v04-python-giqd5shi",
+    "environment_keys": [
+      "LANG",
+      "PATH",
+      "TZ"
+    ],
+    "extra_fds_inherited": false,
+    "default_random_seed": 0,
+    "wall_clock_hidden": false,
+    "malicious_python_safety_guaranteed": false
+  }
+}

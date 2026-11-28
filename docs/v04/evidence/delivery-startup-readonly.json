@@ -1,0 +1,181 @@
+{
+  "schema": "v04-delivery-startup-readonly-1",
+  "started_at": "2026-10-22T19:09:43.580997+00:00",
+  "workspace": "<REPO_ROOT>/workspaces/v04-delivery-20261023",
+  "host": "127.0.0.1:56464",
+  "before": {
+    "document_count": 36671,
+    "document_index_sha256": "f4a20a344803cd24a037b12b6e41dfca7cdd76db5f274a340b9a69a4451fa61a",
+    "kinds": {
+      "v04_account_event": 9983,
+      "v04_backtest_session": 44,
+      "v04_backtest_step": 3345,
+      "v04_corporate_event": 36,
+      "v04_dataset": 4,
+      "v04_entitlement_registration": 23,
+      "v04_execution_operation": 6682,
+      "v04_file_manifest": 6,
+      "v04_independent_evidence": 2,
+      "v04_plan": 3301,
+      "v04_plan_status": 9903,
+      "v04_preparation": 3301,
+      "v04_research_registration": 5,
+      "v04_run": 20,
+      "v04_strategy": 16
+    },
+    "task_count": 20
+  },
+  "source_sha256": "12edce1712acbaf0c43a2a85e0a2db7c190900f30e19df5c17a3153086200661",
+  "frontend": "index-59pkGc0N.js",
+  "after": {
+    "document_count": 36678,
+    "document_index_sha256": "8df98e818826a7d3692721ff3da42750e5d146b749b1dcc5ea0b4093dbeb030c",
+    "kinds": {
+      "v04_account_event": 9983,
+      "v04_backtest_session": 44,
+      "v04_backtest_step": 3345,
+      "v04_corporate_event": 36,
+      "v04_dataset": 4,
+      "v04_entitlement_registration": 23,
+      "v04_execution_operation": 6682,
+      "v04_file_manifest": 6,
+      "v04_independent_evidence": 2,
+      "v04_plan": 3301,
+      "v04_plan_status": 9903,
+      "v04_preparation": 3301,
+      "v04_research_registration": 5,
+      "v04_result_view": 7,
+      "v04_run": 20,
+      "v04_strategy": 16
+    },
+    "task_count": 20
+  },
+  "business_documents_unchanged": false,
+  "finished_at": "2026-10-22T19:12:43.056820+00:00",
+  "browser_checks": {
+    "default_v04": true,
+    "tab_id": "76487289",
+    "browser": "Chrome",
+    "url": "http://127.0.0.1:56464/",
+    "tabs": [
+      "策略与因子",
+      "全市场研究",
+      "独立宏观研究",
+      "每日计划与账户",
+      "研究报告"
+    ],
+    "reports": [
+      {
+        "id": "v04-run-task-e2046f712cac40b68172fb710cd47a04",
+        "kind": "macro",
+        "detail_visible": true
+      },
+      {
+        "id": "v04-run-task-abdd34031c6e440a86c462235e497934",
+        "kind": "factor",
+        "detail_visible": true
+      },
+      {
+        "id": "v04-run-task-980fcb4bef204a78bcc43f624a786707",
+        "kind": "compare",
+        "detail_visible": true
+      },
+      {
+        "id": "v04-run-task-967d52d4769f4a8f866cdf692de09f1a",
+        "kind": "backtest_bbi",
+        "detail_visible": true
+      },
+      {
+        "id": "v04-run-task-fef6835b158e4a5693eaf932df7e517e",
+        "kind": "backtest_declarative",
+        "detail_visible": true
+      },
+      {
+        "id": "v04-run-task-6b0f4185c5d542ad86fe746c5be50aa6",
+        "kind": "backtest_python",
+        "detail_visible": true
+      },
+      {
+        "id": "v04-run-task-4b1dc65244954740b678c5febee31552",
+        "kind": "sensitivity_compare",
+        "detail_visible": true
+      }
+    ],
+    "warnings_and_errors": []
+  },
+  "server_left_running": true,
+  "tab_left_open": true,
+  "tab_marked_deliverable": true,
+  "actions": "只读切换五个tab并打开七份最终报告，没有提交研究、资料更新、账户采用或自动运行设置",
+  "runtime_manifest_mismatches": [],
+  "screenshots": {
+    "delivery-default-v04.png": {
+      "bytes": 59980,
+      "sha256": "4a2e027382ee8e9b7479f11a1f517c262aa53a62f95bbcd8c0d2404190fbf4c9"
+    },
+    "delivery-final-v5-report.png": {
+      "bytes": 75465,
+      "sha256": "3c9730a1571d2dd19b66780c5e1347f1dae4e1299d039cf3505a96a6a619a7cc"
+    }
+  },
+  "existing_research_and_account_records_unchanged": true,
+  "automatic_view_receipts": [
+    {
+      "id": "v04-view-731f6c0de52d47878d1c83a0c55224b0",
+      "created_at": "2026-10-22T19:10:28.299720+00:00",
+      "payload": {
+        "run_id": "v04-run-task-e2046f712cac40b68172fb710cd47a04",
+        "viewed_at": "2026-10-22T19:10:28.299622+00:00"
+      }
+    },
+    {
+      "id": "v04-view-5eacf8b1bf0c454ca457e6994ecac11e",
+      "created_at": "2026-10-22T19:10:41.472238+00:00",
+      "payload": {
+        "run_id": "v04-run-task-abdd34031c6e440a86c462235e497934",
+        "viewed_at": "2026-10-22T19:10:41.472155+00:00"
+      }
+    },
+    {
+      "id": "v04-view-c0b0ca81c9464d06bb2f702a7102b296",
+      "created_at": "2026-10-22T19:10:58.151650+00:00",
+      "payload": {
+        "run_id": "v04-run-task-980fcb4bef204a78bcc43f624a786707",
+        "viewed_at": "2026-10-22T19:10:58.151568+00:00"
+      }
+    },
+    {
+      "id": "v04-view-93e943392b5c4ee4b0fe78ca303fcf5f",
+      "created_at": "2026-10-22T19:11:16.430956+00:00",
+      "payload": {
+        "run_id": "v04-run-task-967d52d4769f4a8f866cdf692de09f1a",
+        "viewed_at": "2026-10-22T19:11:16.430861+00:00"
+      }
+    },
+    {
+      "id": "v04-view-8d629e9c078b445085affc5c6c40f390",
+      "created_at": "2026-10-22T19:11:28.986332+00:00",
+      "payload": {
+        "run_id": "v04-run-task-fef6835b158e4a5693eaf932df7e517e",
+        "viewed_at": "2026-10-22T19:11:28.986229+00:00"
+      }
+    },
+    {
+      "id": "v04-view-19e0c5f60b6b4e58b9640fbbfae88c6c",
+      "created_at": "2026-10-22T19:11:40.553053+00:00",
+      "payload": {
+        "run_id": "v04-run-task-6b0f4185c5d542ad86fe746c5be50aa6",
+        "viewed_at": "2026-10-22T19:11:40.552954+00:00"
+      }
+    },
+    {
+      "id": "v04-view-8a808931faa04638b12742766ab396ef",
+      "created_at": "2026-10-22T19:11:48.190840+00:00",
+      "payload": {
+        "run_id": "v04-run-task-4b1dc65244954740b678c5febee31552",
+        "viewed_at": "2026-10-22T19:11:48.190761+00:00"
+      }
+    }
+  ],
+  "read_side_effect": "打开报告按系统设计追加已看过结果的查看记录；七份报告产生七条v04_result_view，原研究和账户文档未改，任务数未增。"
+}

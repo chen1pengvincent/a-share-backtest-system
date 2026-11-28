@@ -1,0 +1,92 @@
+{
+  "name": "聚宽万圣节效应",
+  "family_id": "external-ten-S03_HALLOWEEN",
+  "kind": "python",
+  "purpose": "外部来源策略精度核验；规则及适配见冻结protocol.json",
+  "price_basis": "adjusted",
+  "universe": {
+    "markets": [
+      "SSE",
+      "SZSE"
+    ],
+    "exclude_st": false,
+    "exclude_delisting": false,
+    "min_circ_mv_yuan": null,
+    "include_codes": [
+      "000001.SZ",
+      "600000.SH",
+      "600019.SH",
+      "600028.SH",
+      "600030.SH",
+      "600036.SH",
+      "600519.SH",
+      "601398.SH",
+      "601857.SH",
+      "601988.SH"
+    ]
+  },
+  "entry": {
+    "window": 80,
+    "threshold": "0"
+  },
+  "portfolio": {
+    "target_weight": "0.09",
+    "max_single_weight": "1",
+    "max_positions": 10,
+    "max_buy_securities": 30,
+    "add_to_existing": false,
+    "cross_lot_policy": "explicit_lots_only"
+  },
+  "exit": {
+    "stop_loss_multiple": null,
+    "stop_loss_anchor": "signal_low",
+    "take_profit_multiple": null,
+    "max_hold_days": null,
+    "trend_exit": false,
+    "risk_exit": false,
+    "paused_policy": "count_days_wait",
+    "conflict": "exit_priority",
+    "pending": "until_fill",
+    "known_true_exit": "proceed"
+  },
+  "execution": {
+    "model": "strict_b",
+    "cash_policy": "shrink_before_publish",
+    "commission_rate": "0.0001",
+    "minimum_commission": "5",
+    "slippage_bps": "7.5",
+    "quantity_reference": "signal_close",
+    "reserve": "known_upper_price_plus_fees",
+    "price_rounding": "nearest"
+  },
+  "buy_conditions": null,
+  "factor_layers": [],
+  "missing_policy": "block_affected",
+  "tie_break": "security_id",
+  "unused_exit_types": [
+    "trailing_stop"
+  ],
+  "state_policy": "explicit_json",
+  "parameters": {
+    "case_id": "S03_HALLOWEEN",
+    "signal_start": "2012-01-04",
+    "last_signal": "2026-09-30",
+    "weight": "0.09",
+    "direction": -1,
+    "security_ids": [
+      "CN_A_SZ_SDB_1991",
+      "CN_A_SH_600000_19991110",
+      "VENDOR_IDENTITY_SSE_600019_20001212",
+      "VENDOR_IDENTITY_SSE_600028_20010808",
+      "CN_A_SH_600030_20030106",
+      "VENDOR_IDENTITY_SSE_600036_20020409",
+      "VENDOR_IDENTITY_SSE_600519_20010827",
+      "VENDOR_IDENTITY_SSE_601398_20061027",
+      "VENDOR_IDENTITY_SSE_601857_20071105",
+      "VENDOR_IDENTITY_SSE_601988_20060705"
+    ]
+  },
+  "source": "import math\n\ndef evaluate(context, parameters, state):\n    day=context[\"date\"]\n    phase=context[\"phase\"]\n    if day > parameters[\"last_signal\"]:\n        return {\"candidates\":[],\"exits\":[],\"state\":{}}\n    state={\"date\":day,\"values\":{},\"ranked\":[]}\n    candidates=[]\n    actions={}\n    for sid in context[\"securities\"]:\n        row=context[\"current\"].get(sid)\n        rows=context[\"history\"].get(sid) or []\n        if not row or row.get(\"suspended\") or not rows or rows[-1][\"date\"]!=day:\n            continue\n        if context[\"membership\"][sid][\"status\"]!=\"included\":\n            continue\n        if any(rows[0][\"date\"] <= gap <= day for gap in context[\"history_gaps\"].get(sid,[])):\n            continue\n        if any(x.get(\"close\") is None or x.get(\"adj_factor\") is None for x in rows):\n            continue\n        anchor=float(rows[-1][\"adj_factor\"])\n        prices=[float(x[\"close\"])*float(x[\"adj_factor\"])/anchor for x in rows]\n        value=None\n        action=0\n        month=int(day[5:7]); dom=int(day[8:10])\n        value=float(month*100+dom)\n        action=1 if month==10 and dom>15 else -1 if month==5 and dom>15 else 0\n        state[\"values\"][sid]=value\n        actions[sid]=action\n        if action==1:\n            candidates.append({\"security_id\":sid,\"score\":\"0\",\"target_weight\":parameters[\"weight\"],\"anchors\":{\"signal_date\":day,\"signal_close\":row[\"close\"],\"signal_low\":row[\"low\"]},\"reason\":parameters[\"case_id\"]})\n    if phase==\"position_management\":\n        exits=[{\"lot_id\":lot[\"lot_id\"],\"quantity\":lot[\"quantity\"],\"reason\":parameters[\"case_id\"]} for lot in context[\"lots\"] if actions.get(lot[\"security_id\"])==-1]\n        return {\"exits\":exits,\"state\":state}\n    return {\"candidates\":candidates,\"state\":state}\n",
+  "schema_version": "v04-strategy-1",
+  "version": "66e38ac20fc9e3fe4067a6b1dbda5ffdde620f33be70fcb088e2293c4e326d2c"
+}

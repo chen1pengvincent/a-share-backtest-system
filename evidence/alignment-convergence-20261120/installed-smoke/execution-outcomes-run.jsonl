@@ -1,0 +1,5 @@
+{"date": "2012-01-05", "outcomes": [{"order_id": "v04-plan-26af43a74bc0410bcf66fea9e12b953e189a4544c196809c41fd7e35bd610139:0", "security_id": "VENDOR_IDENTITY_SSE_601898_20080201", "side": "buy", "status": "filled", "reason": null}, {"order_id": "v04-plan-26af43a74bc0410bcf66fea9e12b953e189a4544c196809c41fd7e35bd610139:1", "security_id": "VENDOR_IDENTITY_SSE_601111_20060818", "side": "buy", "status": "filled", "reason": null}, {"order_id": "v04-plan-26af43a74bc0410bcf66fea9e12b953e189a4544c196809c41fd7e35bd610139:2", "security_id": "VENDOR_IDENTITY_SSE_600642_19930416", "side": "buy", "status": "filled", "reason": null}]}
+{"date": "2012-01-06", "outcomes": []}
+{"date": "2012-01-09", "outcomes": []}
+{"date": "2012-01-10", "outcomes": []}
+{"date": "2012-01-11", "outcomes": []}

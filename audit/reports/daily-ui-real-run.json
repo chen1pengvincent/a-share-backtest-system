@@ -1,0 +1,49 @@
+{
+  "ui_submission": true,
+  "ui_completed": true,
+  "ui_zip_download_verified": true,
+  "job_id": "4d83bb49d7194e679df31b90450fc6a4",
+  "result_directory": "<LEGACY_HANDOFF>/source/workspaces/daily-research-20261106/daily-backtests/4d83bb49d7194e679df31b90450fc6a4/result",
+  "download": "<LOCAL_DOWNLOADS>/daily-backtest-4d83bb49.zip",
+  "strategy_kind": "price_above_ma",
+  "sessions": 50,
+  "metrics": {
+    "total_return": "0.0828463",
+    "max_drawdown": "0.01052663993765158886928444343",
+    "win_rate": "1",
+    "closed_positions": "6",
+    "winning_positions": "6"
+  },
+  "manifest_sha256": "69f8bd41bcf6bfed1d02c32654eb0a777bdfbac3867c60a50a5941503b769757",
+  "zip_files_verified": 16,
+  "data_directory": "<AUDIT_ROOT>/rebuild/data2-ready-v2-20261106",
+  "run_id": "f0dbd7a6-b148-4cda-9cdc-e82bf7925909",
+  "execution_config": {
+    "schema_version": "daily-execution-v1",
+    "execution": {
+      "model": "strict_b",
+      "cash_policy": "shrink_before_publish",
+      "commission_rate": "0.0001",
+      "minimum_commission": "5",
+      "slippage_bps": "7.5",
+      "quantity_reference": "signal_close",
+      "reserve": "known_upper_price_plus_fees",
+      "price_rounding": "nearest"
+    },
+    "kdj_mode": null,
+    "fill_model": "full",
+    "participation": null,
+    "exit_policy": "frozen_close",
+    "dividend_tax": "jq",
+    "corporate_profile": "joinquant_fixed20",
+    "quantity_mode": "jq_100",
+    "cost_profile": "joinquant_fixed",
+    "stamp_tax_sell": "0.0005",
+    "transfer_fee": "0",
+    "position_grouping": "acquisition_lot_with_bonus_descendants_v1",
+    "signal_time": "session_close",
+    "execution_time": "next_session_open",
+    "terminal_signal": "not_evaluated",
+    "initial_holdings": "empty"
+  }
+}

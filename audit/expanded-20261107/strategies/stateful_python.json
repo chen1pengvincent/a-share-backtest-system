@@ -1,0 +1,61 @@
+{
+  "name": "状态驱动五日轮换与五日持仓",
+  "family_id": "expanded-audit-stateful_python",
+  "kind": "python",
+  "purpose": "冻结版本准确性测试；不用于投资绩效推断",
+  "price_basis": "raw",
+  "universe": {
+    "markets": [
+      "SSE",
+      "SZSE"
+    ],
+    "exclude_st": true,
+    "exclude_delisting": true,
+    "min_circ_mv_yuan": null
+  },
+  "entry": {
+    "window": 2,
+    "threshold": "0"
+  },
+  "portfolio": {
+    "target_weight": "0.2",
+    "max_single_weight": "0.3",
+    "max_positions": 5,
+    "max_buy_securities": 3,
+    "add_to_existing": false,
+    "cross_lot_policy": "explicit_lots_only"
+  },
+  "exit": {
+    "stop_loss_multiple": null,
+    "stop_loss_anchor": "signal_low",
+    "take_profit_multiple": null,
+    "max_hold_days": 5,
+    "trend_exit": false,
+    "risk_exit": true,
+    "paused_policy": "count_days_wait",
+    "conflict": "exit_priority",
+    "pending": "until_fill",
+    "known_true_exit": "proceed"
+  },
+  "execution": {
+    "model": "strict_b",
+    "cash_policy": "shrink_before_publish",
+    "commission_rate": "0.0001",
+    "minimum_commission": "5",
+    "slippage_bps": "15",
+    "quantity_reference": "signal_close",
+    "reserve": "known_upper_price_plus_fees"
+  },
+  "buy_conditions": null,
+  "factor_layers": [],
+  "missing_policy": "block_affected",
+  "tie_break": "security_id",
+  "unused_exit_types": [
+    "trailing_stop"
+  ],
+  "state_policy": "explicit_json",
+  "parameters": {
+    "entry_every": 5
+  },
+  "source": "def evaluate(context, parameters, state):\n    from decimal import Decimal\n    state = dict(state)\n    if context[\"phase\"] == \"position_management\":\n        return {\"exits\": [], \"state\": state}\n    calls = state.get(\"calls\", 0) + 1\n    state[\"calls\"] = calls\n    state[\"last_date\"] = context[\"date\"]\n    if (calls - 1) % parameters[\"entry_every\"] != 0:\n        return {\"candidates\": [], \"state\": state}\n    identifiers = sorted(context[\"securities\"])\n    if not identifiers:\n        return {\"candidates\": [], \"state\": state}\n    offset = ((calls - 1) // parameters[\"entry_every\"]) % len(identifiers)\n    ordered = identifiers[offset:] + identifiers[:offset]\n    candidates = []\n    for rank, sid in enumerate(ordered):\n        row = context[\"current\"].get(sid)\n        if not row or row.get(\"suspended\") is not False:\n            continue\n        if context[\"membership\"][sid][\"status\"] != \"included\":\n            continue\n        if row.get(\"close\") is None or Decimal(row[\"close\"]) <= 0:\n            continue\n        candidates.append({\"security_id\": sid, \"target_weight\": \"0.2\",\n                           \"score\": str(len(ordered) - rank),\n                           \"anchors\": {\"signal_date\": context[\"date\"],\n                                       \"signal_low\": row[\"low\"], \"signal_close\": row[\"close\"]},\n                           \"reason\": \"按持久状态每五次收盘轮换候选，持有五交易日后退出\"})\n    return {\"candidates\": candidates, \"state\": state}\n"
+}

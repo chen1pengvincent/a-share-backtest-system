@@ -1,0 +1,28 @@
+{
+  "schema_version": "daily-execution-v1",
+  "execution": {
+    "cash_policy": "shrink_before_publish",
+    "commission_rate": "0.0001",
+    "minimum_commission": "5",
+    "model": "strict_b",
+    "quantity_reference": "signal_close",
+    "reserve": "known_upper_price_plus_fees",
+    "slippage_bps": "7.5",
+    "price_rounding": "nearest"
+  },
+  "kdj_mode": "full",
+  "fill_model": "full",
+  "participation": null,
+  "exit_policy": "frozen_close",
+  "dividend_tax": "jq",
+  "corporate_profile": "joinquant_fixed20",
+  "quantity_mode": "jq_100",
+  "cost_profile": "joinquant_fixed",
+  "stamp_tax_sell": "0.0005",
+  "transfer_fee": "0",
+  "position_grouping": "acquisition_lot_with_bonus_descendants_v1",
+  "signal_time": "session_close",
+  "execution_time": "next_session_open",
+  "terminal_signal": "not_evaluated",
+  "initial_holdings": "empty"
+}

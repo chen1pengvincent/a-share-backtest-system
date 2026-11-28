@@ -1,0 +1,8 @@
+[
+  "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY KDJ (security_list, check_date, N=9, M1=3, M2=3, unit='1d', include_now=True, fq_ref_date=None) ({'000001.XSHE': 67.4185645420737}, {'000001.XSHE': 56.6444317334719}, {'000001.XSHE': 88.96683015927731})",
+  "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY KD (security_list, check_date, N=9, M1=3, M2=3, unit='1d', include_now=True, fq_ref_date=None) ({'000001.XSHE': 67.41856463005526}, {'000001.XSHE': 56.64443325491671})",
+  "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY MACD (security_list, check_date, SHORT=12, LONG=26, MID=9, unit='1d', include_now=True, fq_ref_date=None) ({'000001.XSHE': -0.17105588951747208}, {'000001.XSHE': -0.20233769986728828}, {'000001.XSHE': 0.0625636206996324})",
+  "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY RSI (security_list, check_date, N1=6, unit='1d', include_now=True, fq_ref_date=None) {'000001.XSHE': 61.80907670757503}",
+  "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY MA (security_list, check_date, timeperiod=5, unit='1d', include_now=True, fq_ref_date=None) {'000001.XSHE': 15.419999999999998}",
+  "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY EMA (security_list, check_date, timeperiod=30, unit='1d', include_now=True, fq_ref_date=None) {'000001.XSHE': 15.679832423211174}"
+]

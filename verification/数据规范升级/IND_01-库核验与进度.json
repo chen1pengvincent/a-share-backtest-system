@@ -1,0 +1,12 @@
+[
+  " \n 04分35秒 取 消\n模拟交易\n \n归因分析\n \n分享到社区\n \n导出\n收益概述\n交易详情\n每日持仓&收益\n日志输出\n性能分",
+  [
+    "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY KDJ 设置avoid_future_data=True之后, get_bars的end_dt(2012-01-04 17:00:00)不能大于当前时间current_dt(2012-01-04 15:30:00)",
+    "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY KD 设置avoid_future_data=True之后, get_bars的end_dt(2012-01-04 17:00:00)不能大于当前时间current_dt(2012-01-04 15:30:00)",
+    "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY MACD 设置avoid_future_data=True之后, get_bars的end_dt(2012-01-04 17:00:00)不能大于当前时间current_dt(2012-01-04 15:30:00)",
+    "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY RSI 设置avoid_future_data=True之后, get_bars的end_dt(2012-01-04 17:00:00)不能大于当前时间current_dt(2012-01-04 15:30:00)",
+    "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY MA 设置avoid_future_data=True之后, get_bars的end_dt(2012-01-04 17:00:00)不能大于当前时间current_dt(2012-01-04 15:30:00)",
+    "2012-01-04 15:30:00 - INFO  - INDICATOR_LIBRARY EMA 设置avoid_future_data=True之后, get_bars的end_dt(2012-01-04 17:00:00)不能大于当前时间current_dt(2012-01-04 15:30:00)"
+  ],
+  []
+]

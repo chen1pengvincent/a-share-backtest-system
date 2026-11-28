@@ -1,0 +1,50 @@
+{
+  "extten_F01_BP_662925137dde_inputs.json": {
+    "sha256": "6ac205c449366fd170f87eda1ece6f95dbecbd96333fab560b092fe714e3a893",
+    "bytes": 45352301
+  },
+  "extten_F01_BP_662925137dde_observerv2_inputs.json": {
+    "sha256": "0727865696ef11ce33c664ba43ff53ceaf24093febb67cf836eab3beefc8cf78",
+    "bytes": 45225053
+  },
+  "extten_F01_BP_662925137dde_observerv2_result.json": {
+    "sha256": "7193bcfa9905bf54aa8fe2e5d9ca501037f7340436658ef06235b3bc63b0d68f",
+    "bytes": 14694788
+  },
+  "extten_F01_BP_662925137dde_result.json": {
+    "sha256": "afea85b43a081a9f5f14ac2427737f88411a98176426f3907e26deccc39d050c",
+    "bytes": 15116578
+  },
+  "extten_S01_DMA_2bdde370adca_inputs.json": {
+    "sha256": "624c9ea4a1065ee54a58556321de4ad781217c271eb0dd37728853abbe0ae08d",
+    "bytes": 6674084
+  },
+  "extten_S01_DMA_2bdde370adca_result.json": {
+    "sha256": "5955c5a7d9ca178d9ecdb78b30eb0e92cde3eff7b15efddc0513553d9cfba38a",
+    "bytes": 7326935
+  },
+  "extten_S04_MOM_ROT_d388c1cd20ce_result.json": {
+    "sha256": "dde9248ab066202c27967bbbbb96458f5b61fa29ebd49301b36267b6d38a2b4b",
+    "bytes": 2510830
+  },
+  "round4_v2_R4_02_RSI2_100000_c3028c8d18da_inputs.json": {
+    "sha256": "7e74dce4f7b1a863712a11ba2b69dcea37ba44a0bf9dc1279aa9e9400cf9666e",
+    "bytes": 39429345
+  },
+  "round4_v2_R4_02_RSI2_100000_c3028c8d18da_result.json": {
+    "sha256": "86b4605dd9af8669f5906c7c85cfec2d824e3a89b1de5f0dc9315f393100f238",
+    "bytes": 21697979
+  },
+  "round4_v2_R4_04_VALUE_BLEND_100000_472cdb44f0da_inputs.json": {
+    "sha256": "78997599f2d3749c00f58acb7d521bb28dba91116396dab69857b3ce3d381074",
+    "bytes": 22824784
+  },
+  "round4_v2_R4_04_VALUE_BLEND_100000_472cdb44f0da_result.json": {
+    "sha256": "6743e03610fd6e7fcba9cd40f6b0c39fc55bc127d5c999af15fa0d7aeee627a9",
+    "bytes": 4086049
+  },
+  "round4_v2_R4_08_RANGE20_100000_18cfef6d6955_result.json": {
+    "sha256": "988fdfd09ccb74b34a1047bcfc2ce162901bb55d67dbf78602824d5517b21f3b",
+    "bytes": 23812556
+  }
+}

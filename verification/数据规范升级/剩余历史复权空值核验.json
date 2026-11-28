@@ -1,0 +1,372 @@
+{
+  "base_manifest_sha256": "0e344f21cb08f01d6a6dfb6db87f27cdbbe10e6c4580c5020f8385d030b3825a",
+  "total": 14048,
+  "codes": 39,
+  "calendar_span": [
+    "2010-11-01",
+    "2026-11-26"
+  ],
+  "with_positive_close": 0,
+  "with_positive_volume": 0,
+  "marked_paused": 12405,
+  "not_marked_paused": 1643,
+  "position": {
+    "全窗无锚": 1431,
+    "首个锚前": 12152,
+    "末个锚后": 3,
+    "两个有效锚间": 462
+  },
+  "by_code": {
+    "000787.SZ": {
+      "count": 557,
+      "first": "2010-11-01",
+      "last": "2013-02-07",
+      "categories": {
+        "全窗无锚": 557
+      },
+      "marked_paused": 557
+    },
+    "600057.SH": {
+      "count": 205,
+      "first": "2010-11-01",
+      "last": "2011-08-26",
+      "categories": {
+        "首个锚前": 205
+      },
+      "marked_paused": 0
+    },
+    "600094.SH": {
+      "count": 230,
+      "first": "2010-11-01",
+      "last": "2011-10-10",
+      "categories": {
+        "首个锚前": 230
+      },
+      "marked_paused": 230
+    },
+    "600313.SH": {
+      "count": 236,
+      "first": "2010-11-01",
+      "last": "2011-10-18",
+      "categories": {
+        "首个锚前": 236
+      },
+      "marked_paused": 236
+    },
+    "600401.SH": {
+      "count": 316,
+      "first": "2010-11-01",
+      "last": "2012-02-16",
+      "categories": {
+        "首个锚前": 316
+      },
+      "marked_paused": 316
+    },
+    "600553.SH": {
+      "count": 1,
+      "first": "2011-02-18",
+      "last": "2011-02-18",
+      "categories": {
+        "末个锚后": 1
+      },
+      "marked_paused": 0
+    },
+    "600556.SH": {
+      "count": 557,
+      "first": "2010-11-01",
+      "last": "2013-02-07",
+      "categories": {
+        "首个锚前": 557
+      },
+      "marked_paused": 557
+    },
+    "600631.SH": {
+      "count": 1,
+      "first": "2011-08-23",
+      "last": "2011-08-23",
+      "categories": {
+        "末个锚后": 1
+      },
+      "marked_paused": 0
+    },
+    "600633.SH": {
+      "count": 227,
+      "first": "2010-11-01",
+      "last": "2011-09-28",
+      "categories": {
+        "首个锚前": 227
+      },
+      "marked_paused": 227
+    },
+    "600681.SH": {
+      "count": 213,
+      "first": "2010-11-01",
+      "last": "2011-09-07",
+      "categories": {
+        "首个锚前": 213
+      },
+      "marked_paused": 213
+    },
+    "600705.SH": {
+      "count": 449,
+      "first": "2010-11-01",
+      "last": "2012-08-29",
+      "categories": {
+        "首个锚前": 449
+      },
+      "marked_paused": 449
+    },
+    "600710.SH": {
+      "count": 36,
+      "first": "2017-06-09",
+      "last": "2017-07-28",
+      "categories": {
+        "两个有效锚间": 36
+      },
+      "marked_paused": 36
+    },
+    "600727.SH": {
+      "count": 198,
+      "first": "2010-11-01",
+      "last": "2011-08-17",
+      "categories": {
+        "首个锚前": 198
+      },
+      "marked_paused": 0
+    },
+    "600817.SH": {
+      "count": 557,
+      "first": "2010-11-01",
+      "last": "2013-02-07",
+      "categories": {
+        "首个锚前": 557
+      },
+      "marked_paused": 557
+    },
+    "600898.SH": {
+      "count": 180,
+      "first": "2010-11-01",
+      "last": "2011-07-22",
+      "categories": {
+        "首个锚前": 180
+      },
+      "marked_paused": 0
+    },
+    "T600018.SH": {
+      "count": 289,
+      "first": "2010-11-01",
+      "last": "2011-12-30",
+      "categories": {
+        "全窗无锚": 289
+      },
+      "marked_paused": 0
+    },
+    "000033.SZ": {
+      "count": 269,
+      "first": "2016-04-15",
+      "last": "2017-05-23",
+      "categories": {
+        "两个有效锚间": 269
+      },
+      "marked_paused": 269
+    },
+    "000038.SZ": {
+      "count": 557,
+      "first": "2010-11-01",
+      "last": "2013-02-07",
+      "categories": {
+        "首个锚前": 557
+      },
+      "marked_paused": 557
+    },
+    "000156.SZ": {
+      "count": 480,
+      "first": "2010-11-01",
+      "last": "2012-10-18",
+      "categories": {
+        "首个锚前": 480
+      },
+      "marked_paused": 480
+    },
+    "000403.SZ": {
+      "count": 557,
+      "first": "2010-11-01",
+      "last": "2013-02-07",
+      "categories": {
+        "首个锚前": 557
+      },
+      "marked_paused": 557
+    },
+    "000498.SZ": {
+      "count": 557,
+      "first": "2010-11-01",
+      "last": "2013-02-07",
+      "categories": {
+        "首个锚前": 557
+      },
+      "marked_paused": 557
+    },
+    "000578.SZ": {
+      "count": 1,
+      "first": "2011-03-22",
+      "last": "2011-03-22",
+      "categories": {
+        "末个锚后": 1
+      },
+      "marked_paused": 0
+    },
+    "000620.SZ": {
+      "count": 169,
+      "first": "2010-11-01",
+      "last": "2011-07-07",
+      "categories": {
+        "首个锚前": 169
+      },
+      "marked_paused": 0
+    },
+    "000622.SZ": {
+      "count": 557,
+      "first": "2010-11-01",
+      "last": "2013-02-07",
+      "categories": {
+        "首个锚前": 557
+      },
+      "marked_paused": 557
+    },
+    "000657.SZ": {
+      "count": 557,
+      "first": "2010-11-01",
+      "last": "2013-02-07",
+      "categories": {
+        "首个锚前": 557
+      },
+      "marked_paused": 557
+    },
+    "000670.SZ": {
+      "count": 557,
+      "first": "2010-11-01",
+      "last": "2013-02-07",
+      "categories": {
+        "首个锚前": 557
+      },
+      "marked_paused": 557
+    },
+    "000672.SZ": {
+      "count": 605,
+      "first": "2010-11-01",
+      "last": "2013-04-25",
+      "categories": {
+        "首个锚前": 605
+      },
+      "marked_paused": 605
+    },
+    "000681.SZ": {
+      "count": 557,
+      "first": "2010-11-01",
+      "last": "2013-02-07",
+      "categories": {
+        "首个锚前": 557
+      },
+      "marked_paused": 557
+    },
+    "000688.SZ": {
+      "count": 605,
+      "first": "2010-11-01",
+      "last": "2013-04-25",
+      "categories": {
+        "首个锚前": 605
+      },
+      "marked_paused": 605
+    },
+    "000693.SZ": {
+      "count": 776,
+      "first": "2010-11-01",
+      "last": "2014-01-09",
+      "categories": {
+        "首个锚前": 776
+      },
+      "marked_paused": 776
+    },
+    "000719.SZ": {
+      "count": 268,
+      "first": "2010-11-01",
+      "last": "2011-12-01",
+      "categories": {
+        "首个锚前": 268
+      },
+      "marked_paused": 268
+    },
+    "000722.SZ": {
+      "count": 396,
+      "first": "2010-11-01",
+      "last": "2012-06-14",
+      "categories": {
+        "首个锚前": 396
+      },
+      "marked_paused": 396
+    },
+    "000757.SZ": {
+      "count": 557,
+      "first": "2010-11-01",
+      "last": "2013-02-07",
+      "categories": {
+        "首个锚前": 557
+      },
+      "marked_paused": 557
+    },
+    "000805.SZ": {
+      "count": 585,
+      "first": "2010-11-01",
+      "last": "2013-03-26",
+      "categories": {
+        "全窗无锚": 585
+      },
+      "marked_paused": 585
+    },
+    "000863.SZ": {
+      "count": 430,
+      "first": "2010-11-01",
+      "last": "2012-08-02",
+      "categories": {
+        "首个锚前": 430
+      },
+      "marked_paused": 430
+    },
+    "000981.SZ": {
+      "count": 204,
+      "first": "2010-11-01",
+      "last": "2011-08-25",
+      "categories": {
+        "首个锚前": 204
+      },
+      "marked_paused": 0
+    },
+    "001381.SZ": {
+      "count": 289,
+      "first": "2010-11-01",
+      "last": "2011-12-30",
+      "categories": {
+        "首个锚前": 289
+      },
+      "marked_paused": 0
+    },
+    "002075.SZ": {
+      "count": 106,
+      "first": "2010-11-01",
+      "last": "2011-04-07",
+      "categories": {
+        "首个锚前": 106
+      },
+      "marked_paused": 0
+    },
+    "002506.SZ": {
+      "count": 157,
+      "first": "2014-12-22",
+      "last": "2015-08-11",
+      "categories": {
+        "两个有效锚间": 157
+      },
+      "marked_paused": 157
+    }
+  }
+}

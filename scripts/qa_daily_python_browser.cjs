@@ -1,0 +1,40 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const root = path.resolve(__dirname, '..');
+const output = path.join(root, 'evidence/v3/browser-python');
+fs.mkdirSync(output, {recursive:true});
+(async () => {
+  const browser = await chromium.launch({headless:true});
+  try {
+    const page = await browser.newPage({viewport:{width:1440,height:1000}});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    const service=JSON.parse(fs.readFileSync(path.join(root,'workspaces/daily-research-v3/.daily-service.json')));
+    await page.goto(service.url);
+    await page.getByLabel('策略',{exact:true}).selectOption('python');
+    await page.getByLabel('结束交易日',{exact:true}).fill('2018-05-10');
+    const source=JSON.parse(fs.readFileSync(path.join(root,'audit/examples/python_momentum.json'))).source;
+    const sourcePath=path.join(output,'strategy.py');fs.writeFileSync(sourcePath,source);
+    await page.getByLabel('导入 Python 策略',{exact:true}).setInputFiles(sourcePath);
+    await page.getByRole('button',{name:'开始回测',exact:true}).click();
+    await page.getByText(/独立核账：通过/).waitFor({state:'hidden'});
+    await page.getByText(/独立核账：通过/).waitFor({timeout:120000});
+    await page.screenshot({path:path.join(output,'python-strategy.png'),fullPage:true});
+    await page.getByRole('button',{name:'独立因子研究',exact:true}).click();
+    await page.getByRole('combobox',{name:/^因子/}).selectOption('python');
+    await page.getByLabel('研究结束',{exact:true}).fill('2018-05-04');
+    await page.getByRole('combobox',{name:/^股票范围/}).selectOption('declared_subset');
+    await page.getByLabel('股票代码',{exact:true}).fill('601229.SH,603218.SH,603717.SH,002895.SZ');
+    await page.getByLabel('分组数',{exact:true}).fill('2');
+    const factorPath=path.join(output,'factor.py');
+    fs.writeFileSync(factorPath,await page.locator('textarea.daily-json').inputValue());
+    await page.getByLabel('导入 .py 文件',{exact:true}).setInputFiles(factorPath);
+    await page.getByRole('button',{name:'开始因子研究',exact:true}).click();
+    await page.getByText('声明范围已计算完整',{exact:true}).waitFor({timeout:120000});
+    await page.screenshot({path:path.join(output,'python-factor.png'),fullPage:true});
+    assert.deepEqual(errors,[]);
+    fs.writeFileSync(path.join(output,'verification.json'),JSON.stringify({passed:true,checks:['python_strategy_file_import_and_verified_run','python_factor_file_import_and_complete_study','no_browser_exceptions']},null,2));
+    console.log('PASS: 3 Python browser checks');
+  } finally { await browser.close(); }
+})().catch(error=>{console.error(error);process.exitCode=1;});

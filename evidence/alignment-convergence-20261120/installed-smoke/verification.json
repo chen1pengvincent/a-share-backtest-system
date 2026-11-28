@@ -1,0 +1,104 @@
+{
+  "schema": "daily-independent-verification-v1",
+  "passed": true,
+  "account_basis": "simulation_not_broker_certification",
+  "checks": [
+    {
+      "check": "artifact_hashes",
+      "ok": true,
+      "count": 18,
+      "errors": []
+    },
+    {
+      "check": "complete_calendar",
+      "ok": true,
+      "count": 2,
+      "errors": []
+    },
+    {
+      "check": "corporate_event_identity",
+      "ok": true,
+      "count": 1,
+      "errors": []
+    },
+    {
+      "check": "daily_cash",
+      "ok": true,
+      "count": 6,
+      "errors": []
+    },
+    {
+      "check": "daily_equity",
+      "ok": true,
+      "count": 6,
+      "errors": []
+    },
+    {
+      "check": "daily_holdings",
+      "ok": true,
+      "count": 6,
+      "errors": []
+    },
+    {
+      "check": "daily_receivables",
+      "ok": true,
+      "count": 6,
+      "errors": []
+    },
+    {
+      "check": "final_account",
+      "ok": true,
+      "count": 1,
+      "errors": []
+    },
+    {
+      "check": "formal_preflight",
+      "ok": true,
+      "count": 1,
+      "errors": []
+    },
+    {
+      "check": "input_hashes",
+      "ok": true,
+      "count": 4,
+      "errors": []
+    },
+    {
+      "check": "per_fill_fees",
+      "ok": true,
+      "count": 3,
+      "errors": []
+    },
+    {
+      "check": "share_conservation",
+      "ok": true,
+      "count": 3,
+      "errors": []
+    },
+    {
+      "check": "source_fill_prices",
+      "ok": true,
+      "count": 3,
+      "errors": []
+    },
+    {
+      "check": "source_valuation_prices",
+      "ok": true,
+      "count": 21,
+      "errors": []
+    },
+    {
+      "check": "trade_notional",
+      "ok": true,
+      "count": 3,
+      "errors": []
+    }
+  ],
+  "days": 6,
+  "fills": 3,
+  "limits": [
+    "按保存的估值价格核对算术；不证明开盘必然成交或券商实收。",
+    "当前分红按所选税前或固定税率模型；未实现个人持有期差别红利税。"
+  ],
+  "manifest_sha256": "40895fb00048b00a1ebe022876bd57de0664256aec78ba41d33804cc68e1a0ba"
+}

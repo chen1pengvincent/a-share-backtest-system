@@ -1,0 +1,129 @@
+{
+  "case": "R4_01_CHANNEL55-1000000",
+  "old_manifest": "7f7e8bbae3623adf20666552e4f487190b4fb54e6ff28786f330214e2fec280c",
+  "new_manifest": "ef496ee17beabc3d39fed86e59394f7938e7030ef77e0c33160588e2775c5a1e",
+  "order_groups": 4976,
+  "different_allocations": 7,
+  "different_totals": {
+    "quantity": 0,
+    "notional": 0,
+    "cost_basis_released": 3,
+    "realized_price_pnl": 3,
+    "commission": 0,
+    "transfer_fee": 0,
+    "stamp_tax": 0
+  },
+  "same_daily": true,
+  "same_execution_outcomes": true,
+  "first_example": {
+    "key": [
+      "2013-05-03",
+      "VENDOR_IDENTITY_SZSE_002405_20100518",
+      "sell",
+      "0"
+    ],
+    "before": [
+      [
+        "2013-04-02",
+        2180,
+        "0.00",
+        {
+          "commission": "2.06",
+          "transfer_fee": "0.00",
+          "stamp_tax": "10.31"
+        }
+      ],
+      [
+        "2013-04-02",
+        12400,
+        "175849.58",
+        {
+          "commission": "11.73",
+          "transfer_fee": "0.00",
+          "stamp_tax": "58.66"
+        }
+      ],
+      [
+        "2013-04-16",
+        300,
+        "3968.00",
+        {
+          "commission": "0.28",
+          "transfer_fee": "0.00",
+          "stamp_tax": "1.42"
+        }
+      ],
+      [
+        "2013-04-16",
+        60,
+        "0.00",
+        {
+          "commission": "0.06",
+          "transfer_fee": "0.00",
+          "stamp_tax": "0.28"
+        }
+      ]
+    ],
+    "after": [
+      [
+        "2013-04-02",
+        2180,
+        "0.00",
+        {
+          "commission": "2.06",
+          "transfer_fee": "0.00",
+          "stamp_tax": "10.31"
+        }
+      ],
+      [
+        "2013-04-02",
+        12400,
+        "175849.58",
+        {
+          "commission": "11.73",
+          "transfer_fee": "0.00",
+          "stamp_tax": "58.66"
+        }
+      ],
+      [
+        "2013-04-16",
+        60,
+        "0.00",
+        {
+          "commission": "0.06",
+          "transfer_fee": "0.00",
+          "stamp_tax": "0.28"
+        }
+      ],
+      [
+        "2013-04-16",
+        300,
+        "3968.00",
+        {
+          "commission": "0.28",
+          "transfer_fee": "0.00",
+          "stamp_tax": "1.42"
+        }
+      ]
+    ],
+    "totals_before": {
+      "quantity": "14940",
+      "notional": "141332.40",
+      "cost_basis_released": "179817.58",
+      "realized_price_pnl": "-38569.98",
+      "commission": "14.13",
+      "transfer_fee": "0.00",
+      "stamp_tax": "70.67"
+    },
+    "totals_after": {
+      "quantity": "14940",
+      "notional": "141332.40",
+      "cost_basis_released": "179817.58",
+      "realized_price_pnl": "-38569.98",
+      "commission": "14.13",
+      "transfer_fee": "0.00",
+      "stamp_tax": "70.67"
+    }
+  },
+  "implementation": "opening_targets.py 按 buy_date、lot_id 顺序分配卖出量；同日同股同向同分单的量价、成交金额和三项费用分别汇总核验。"
+}

@@ -1,0 +1,184 @@
+{
+  "old_manifest": "54cfcc457e4967bb0e97a0dc815fcd48cfa266dd7acc437af7b9ba999dc49015",
+  "new_manifest": "0e344f21cb08f01d6a6dfb6db87f27cdbbe10e6c4580c5020f8385d030b3825a",
+  "first_added": "2026-10-12",
+  "old_anchor_conflicts": 28,
+  "unresolved_prior_codes": 0,
+  "actual_same_day_conflicts": 0,
+  "prior_missing": 863,
+  "prior_still_missing": 0,
+  "all_added_missing": 0,
+  "historical_all_missing": 14048,
+  "historical_old_missing": 2034,
+  "all_traded_missing": 0,
+  "details": {
+    "600293.SH": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "601059.SH": {
+      "rows": 5,
+      "before_missing": 5,
+      "after_missing": 0,
+      "matched_direct": 5
+    },
+    "601198.SH": {
+      "rows": 5,
+      "before_missing": 5,
+      "after_missing": 0,
+      "matched_direct": 5
+    },
+    "601390.SH": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "603006.SH": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "603183.SH": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "603303.SH": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "603307.SH": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "603337.SH": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "605337.SH": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "688496.SH": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 33
+    },
+    "688676.SH": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "000016.SZ": {
+      "rows": 9,
+      "before_missing": 9,
+      "after_missing": 0,
+      "matched_direct": 9
+    },
+    "000422.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "000668.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "000680.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "000739.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "001207.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "002023.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "002388.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "002667.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "002731.SZ": {
+      "rows": 24,
+      "before_missing": 24,
+      "after_missing": 0,
+      "matched_direct": 24
+    },
+    "002813.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "002860.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "003027.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "300082.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "300773.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    },
+    "300919.SZ": {
+      "rows": 34,
+      "before_missing": 34,
+      "after_missing": 0,
+      "matched_direct": 34
+    }
+  }
+}

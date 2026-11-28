@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+<head>
+    <meta charset="utf-8">
+<title>1995年深圳证券交易所大事记</title>
+<script>
+  if(location.protocol == 'https:'){
+    document.write('<link href="https://res.szse.cn/common/images/favicon.ico" rel="shortcut icon" type="image/x-icon" />');
+  }else{
+    document.write('<link href="http://res.static.szse.cn/common/images/favicon.ico" rel="shortcut icon" type="image/x-icon" />');
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=0" />
+<meta http-equiv="cache-control" content="max-age=0">
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="expires" content="0">
+<meta http-equiv="expires" content="Web, 26 Feb 1997 08:21:57 GMT">
+<meta http-equiv="pragma" content="no-cache">
+<meta name="author" content="www.szse.cn">
+<meta name="description" content="深交所官网">
+<meta name="keywords" content="深交所,深交所官网,深圳证券交易所,交易所,交易所官网,深圳证券交易所官网">
+<meta name="renderer" content=webkit>
+<meta name="X-UA-Compatible" content="IE=edge">
+<meta name="google" value="notranslate"> 
+<meta name="format-detection" content="telephone=no">
+<meta name="format-detection" content="email=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="screen-orientation" content="portrait">
+<meta name="full-screen" content="yes">
+<meta name="browermode" content="application">
+<meta name="x5-orientation" content="portrait">
+<meta name="HandheldFriendly" content="true">
+<script type="text/javascript">
+	var u = navigator.userAgent;
+	var isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1;//android终端
+
+	function addElementMeta(name,  content) {
+		var head = document.getElementsByTagName('head')[0];
+		var meta = document.createElement('meta');
+
+		meta.setAttribute('name', name);
+		meta.setAttribute('content', content);
+		head.appendChild(meta);
+	}
+	if(isAndroid) {
+		addElementMeta('x5-fullscreen', 'true');
+		addElementMeta('x5-page-mode', 'app');
+	}
+</script> 
+    <script>
+  (function () {
+    var _versionDate = new Date().getTime();
+    if (location.protocol == 'https:') {
+      var _path = 'https://res.szse.cn';
+    } else {
+      var _path = 'http://res.static.szse.cn';
+    }
+    // _path = _path.replace(".static.", ".");
+    //var _path = 'http://res.szse.cn';
+    //document.write( " <script src='" + _path + "/common/js/first.js?random=" + _versionDate + "'> <\/script> ");
+    var _host = 'http://www.szse.cn';
+    if (location.protocol == 'https:') {
+      _host = 'https://www.szse.cn';
+    }
+
+
+    var backDomain = 'http://www.sse.org.cn'
+    var reg = /([a-zA-Z0-9][-a-zA-Z0-9]{0,62})((\.[a-zA-Z0-9][-a-zA-Z0-9]{0,62})+)\.?(:\d+)?/;
+    if (backDomain && window.location.host.match(reg)[2] === backDomain.match(reg)[2]) {
+      _host = 'http://www.sse.org.cn';
+      _path = 'http://res.static.sse.org.cn';
+      if (location.protocol == 'https:') {
+        _host = 'https://www.sse.org.cn';
+        _path = 'https://res.static.sse.org.cn';
+      }
+
+    }
+
+    _path = _path.replace(".static.", ".");
+
+    document.write(" <script src='" + _host + "/szsePath.js?random=" + _versionDate + "'> <\/script> "
+      + " <script src='" + _path + "/common/js/concatversion.js?random=" + _versionDate + "'> <\/script> ");
+  }());
+</script>
+
+<script>
+
+  function backDomainLinkSwitch(value, type) {
+    var _port = location.port ? (":" + location.port) : "";
+    var reg = /([a-zA-Z0-9][-a-zA-Z0-9]{0,62})((\.[a-zA-Z0-9][-a-zA-Z0-9]{0,62})+)\.?(:\d+)?/;
+    var urlRegx = /(.*)(http:|https:)(\/\/)(([a-zA-Z0-9][-a-zA-Z0-9]{0,62})((\.[a-zA-Z0-9][-a-zA-Z0-9]{0,62})+))\.?(:\d+)?(.*)/;
+
+    // html字符串替换
+    if (type == 'str') {
+      var strArr = value.split("=");
+      strArr = strArr.map(function (v) {
+        var host = reg.test(v) ? v.match(reg)[0] : null;
+        if (pathObj.szseHosts.indexOf(host) > -1) {
+          if (window.location.protocol == 'https:' && urlRegx.test(v)) {
+            v = v.replace(urlRegx, '$1https:$3$4' + _port + '$9');
+          };
+          if (pathObj.current_host === pathObj.back_host) {
+            v = v.replace(pathObj.main_host, pathObj.back_host);
+          }
+        }
+        return v
+      });
+      value = strArr.join("=");
+      return value;
+    }
+
+    // a标签地址替换
+    if (type === 'A') {
+      var eleA = document.querySelectorAll(value);
+      for (var i = 0; i < eleA.length; i++) {
+        var href = eleA[i].getAttribute("href");
+        var host = reg.test(href) ? href.match(reg)[0] : null;
+        if (href && pathObj.szseHosts.indexOf(host) > -1) {
+          if (window.location.protocol == 'https:') {
+            href = href.replace(urlRegx, '$1https:$3$4' + _port + '$9');
+          };
+          if (pathObj.current_host === pathObj.back_host) {
+            href = href.replace(pathObj.main_host, pathObj.back_host);
+          }
+          eleA[i].setAttribute('href', href);
+        }
+      }
+    }
+
+    // 单链接替换
+    if (type === "link") {
+      if (window.location.protocol == 'https:' && !!value) {
+        value = value.replace(urlRegx, '$1https:$3$4' + _port + '$9');
+      };
+      if (pathObj.current_host === pathObj.back_host) {
+        var host = reg.test(value) ? value.match(reg)[0] : null;
+        if (value && pathObj.szseHosts.indexOf(host) > -1) {
+          value = value.replace(pathObj.main_host, pathObj.back_host);
+        }
+      }
+      return value;
+    }
+
+    // 背景图地址更换
+    if (type === "background") {
+      var eleBg = document.querySelectorAll(value);
+      for (var i = 0; i < eleBg.length; i++) {
+        var href = eleBg[i].style.backgroundImage;
+        if (window.location.protocol == 'https:' && !!href) {
+          href = href.replace(urlRegx, '$1https:$3$4' + _port + '$9');
+        };
+        var host = reg.test(href) ? href.match(reg)[0] : null;
+        if (href && pathObj.szseHosts.indexOf(host) > -1) {
+          if (pathObj.current_host === pathObj.back_host) {
+            href = href.replace(pathObj.main_host, pathObj.back_host);
+          }
+          eleBg[i].style.backgroundImage = href;
+        }
+      }
+    }
+
+  }
+
+</script>
+
+<script>
+   if(document.cookie.indexOf('ft_language=1')>-1){
+    var style = document.createElement('style');
+    style.textContent='body{visibility:hidden;}';
+    document.head.appendChild(style);
+  }
+</script>
+<script>
+    addComCssFile()
+</script>
+<script>
+        changeVertion('/modules/report/css/report.css', 'css');
+        changeVertion('/modules/aboutus_column/introduction/css/journal.css', 'css');
+    </script>
+    <script>
+  changeVertion('/lib/validator/validator.min.css', 'css');
+  changeVertion('/common/plugins/css/index.min.css', 'css');
+  changeVertion('/common/css/form.css', 'css');
+  changeVertion('/common/css/articleDetailUtil.css','css');
+</script>
+</head>
+  <body class="article-body">
+    <script>
+  navMenuAJAX('/application/publicindex/header/index.html', '/application/publicindex/header/index.html', 'header', 'www');
+</script>
+<div class="g-locationnav">
+    <div class="banner-wrap">
+      <img src="http://res.static.szse.cn/common/images/legalrules-banner.jpg" />
+    </div>
+    <div class="g-container">
+      <div class="g-banner-txt">
+            <h2 class="hidden-xs">大事记</h2>
+            <p>
+              <img src="http://res.static.szse.cn/common/icon/er-banneradr.png" />位置：<a href="../../" class="CurrChnlCls">关于本所</a>/<a href="../" class="CurrChnlCls">本所介绍</a>/<a href="./" class="CurrChnlCls">大事记</a>
+            </p>
+          </div>
+    </div>
+</div>
+  
+      <div class="g-container-wrap">
+            <div class="g-container">
+<!--startprint-->
+                <div class="news-detail-con g-conbox"> 
+                	<div class="des-header">
+                  <h2 class="title">1995年深圳证券交易所大事记</h2>
+                  		<script>
+                  			var curSubTitle ='';
+                  			if(curSubTitle != ''){
+                  				document.write('<h4 style="text-align: center;" class="sub-title"><i class=""></i><span class="">'+curSubTitle+'</span></h4>')
+                  			}                  		
+                  		</script>
+              <div class="time">时间：<span>1995-12-31</span></div>
+              <div class="des-switchsize">
+                字体：
+                <span class="bigger">大</span>
+                <span class="medium">中</span>
+                <span class="smaller">小</span>
+              </div>
+    					
+        	</div>
+    				 <div class="des-content" id="desContent">
+                       <div class="TRS_Editor">
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">一月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">1</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span>A</span>股交易手续费调整为按成交金额向买卖双方收取<span lang="EN-US">3.5</span>‰，同时调整了交易手续费中各方收取的比例。根据国务院证券委第四次会议精神，<span lang="EN-US">A</span>股及基金交易由<span lang="EN-US">T+0</span>交收改为<span lang="EN-US">T+1</span>交收。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">18</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳市决定今年<span lang="EN-US">B</span>股发行面向新行业，在原先<span lang="EN-US">B</span>股、<span lang="EN-US">H</span>股未涉及的基础行业和大型企业挑选优质企业。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">19</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>为加强国有资产管理，深圳市投资管理公司向上市公司委派财务总监，深深宝成为全国首家由国资部门委派财务总监的上市公司。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">20</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深交所财政系统国债代保管库网建立，<span lang="EN-US">13</span>家单位成为会员，深交所国债代保管库总数达<span lang="EN-US">56</span>家。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">23</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>试行实时发布成份股指数及<span lang="EN-US">9</span>项分类指数，使深交所的指数体系更加完善，选样及计算方法更接近国际惯例。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">25</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深交所实行深股实时行情信息传播许可证制，向首批<span lang="EN-US">8</span>家单位颁发了证书。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">二月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">13</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span>6316</span>期货品种推出并迅速发展为深交所国债期货的龙头品种，深圳得以在短时间内发展为全国国债期货第二大市场。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">15</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>《深圳证券交易所监察委员会规则》颁布执行，进一步保证了市场规范有序运作。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">21</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳股票市场<span lang="EN-US">(</span>股票、基金、权证<span lang="EN-US">)</span>成交<span lang="EN-US">4871</span>万元，为全年最低。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">27</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>根据证监会和财政部颁布的《国债期货交易管理暂行办法》，深交所就调高保证金、设定最高持仓额、设立涨跌停板等做出新规定，以加强国债期货交易的风险管理。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">三月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">1</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span>95</span>年<span lang="EN-US">3</span>年期国库券发行，并首次通过深交所网络分销。<span lang="EN-US">15.8</span>亿国债托管在深圳，深圳国债现货市场开始启动。国内首家实时报警及事后分析监控系统正式启用，标志着深交所监察工作进入实时监控的新阶段。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">3</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>青海百货股份有限公司<span lang="EN-US">A</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">15</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳天马微电子股份有限公司<span lang="EN-US">A</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">20</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳市万山实业股份有限公司<span lang="EN-US">A</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">31</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>本所通过通讯网络推出功能更为完备的<span lang="EN-US">V2.0</span>版标准行情揭示系统。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">四月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">3</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>根据证监会紧急通知，调整国债期货涨跌停板幅度，同时增设国债期货交易风险基金。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">4</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>根据证监会紧急通知，提高国债期货交易初始保证金<span lang="EN-US">(</span>每口<span lang="EN-US">1000</span>元提高到<span lang="EN-US">1550</span>元<span lang="EN-US">)</span>及券商清算保证金<span lang="EN-US">(</span>每口<span lang="EN-US">500</span>元提高到<span lang="EN-US">1550</span>元<span lang="EN-US">)</span>。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">5</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>乌克兰副总理兼国防部长什马罗夫访问深交所。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">10</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>“半岛”、“南山”基金在指定券商处进行柜台交易。 <span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">五月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">1</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>《调整证券编码的实施方案》正式颁布实施。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">11</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳市政府正式任命曾柯林同志为深交所理事长。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">15</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>根据证监会紧急通知，停止粤华电国有股、法人股转配部分上市流通。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">16</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>南方交易中心与本所电脑的通讯系统实现双向联网，“银通受益”和“广证受益”可在本所交易买卖。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">18</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>根据中国证监会紧急通知，国债期货交易暂停试点，各交易所组织会员协议平仓。此后一段时间深圳股市发生剧烈震荡，<span lang="EN-US">22</span>日股市成交<span lang="EN-US">47.4</span>亿元，创本年最高纪录；综指收报<span lang="EN-US">169.65</span>，成指收报<span lang="EN-US">1415</span>点，为本年最高点，三日累计升幅<span lang="EN-US">44.78%</span>，其后一周跌幅<span lang="EN-US">19.32%</span>。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">30</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>国债期货平仓顺利结束，<span lang="EN-US">22</span>日<span lang="EN-US">-30</span>日共平仓<span lang="EN-US">68</span>万口。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">六月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">5</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>第八届全国十佳合资企业评选揭晓，深康佳名列金榜。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">16</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳券商<span lang="EN-US">DDN</span>升级工程开始进行，提高了券商数据传送的效率和可靠性。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">22</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳赤湾港航股份有限公司发起人股转为<span lang="EN-US">B</span>股并上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">28</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>广东电力发展股份有限公司<span lang="EN-US">B</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">29</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>海南珠江实业股份有限公司<span lang="EN-US">B</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">30</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳平南铁路有限公司公司债券上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">七月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">5</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳登记公司与新加坡中央存管公司签订股份托管协议，双方结算系统实现联网。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">6</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深南玻在瑞士成功发行<span lang="EN-US">4500</span>万美元<span lang="EN-US">B</span>股可转换债券，这是中国企业首次在境外发行<span lang="EN-US">B</span>股可转债。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">12</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>蛇口招港<span lang="EN-US">B</span>股在新加坡交易所第二上市，开创了国内股票在境外第二上市的先河。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">18</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深交所规范上市公司中期报告编制内容与格式，同时事先审查改为事后审查，逾期未完成的将被停牌。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">24</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>债券回购交易报价方法改为更合理的年收益率报价法。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">25</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳北方建设摩托车股份有限公司<span lang="EN-US">B</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">27</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>广东电力发展股份有限公司行使超额配售权发行<span lang="EN-US">B</span>股并上市流通，这是中国证券市场首例在发行过程中行使超额配售权。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">28</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳赤湾石油基地股份有限公司<span lang="EN-US">B</span>股上市交易。国债场内回购品种期限调整为<span lang="EN-US">7</span>的整数倍，便利了券商资金清算。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">八月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">8</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>佛山电器照明股份有限公司<span lang="EN-US">B</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">16</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span>95</span>年<span lang="EN-US">1</span>年期记帐式国库券通过深交所分销。 <span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">21</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>美国福特汽车公司协议购买赣江铃发行的<span lang="EN-US">B</span>股的<span lang="EN-US">80%</span>，占总股本的<span lang="EN-US">20%</span>，以第二大股东身份参与江铃管理。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">九月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">11</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>无锡威孚股份有限公司<span lang="EN-US">B</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">11</span><span style="font-family: 宋体; font-size: 9pt;">日 <span style="mso-spacerun: yes;">&nbsp;</span>基于逐笔撮合规则的内存撮合系统正式上线，委托处理效率提高<span lang="EN-US">6</span>倍，成交量及行情振幅提高<span lang="EN-US">10%</span>，系统容量进一步扩大。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">16</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳市证券委第三次会议研究决定，深圳证券登记公司更名为深圳证券结算公司，并入深圳证券交易所，成为深交所的全资附属公司。合并后市场运作的中间环节大大减少，证券市场体制得以理顺。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">29</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>江铃汽车股份有限公司<span lang="EN-US">B</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">十月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">4</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深市的各项收费标准进一步调低，调整后的项目收费平均下降近<span lang="EN-US">60%</span>，交易手续费中券商收取比例提高。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">9</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>全国统一证券帐户卡开始启用，为统一管理股份明细打下良好的基础。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">22</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深交所调整领导班子。中国证监会<span lang="EN-US">160</span>号文任命庄心一为深交所总经理，黄铁军等为副总经理；免去夏斌常务理事、总经理职务，免去禹国刚、柯伟祥常务理事、副总经理职务。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">26</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span>B</span>股中央结算系统正式运作，<span lang="EN-US">B</span>股清算体制得以改进，结算效率大大提高，结算费用及交收风险进一步降低。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">27</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳华新股份有限公司<span lang="EN-US">A</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">30</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳市国际企业股份有限公司<span lang="EN-US">B</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">十一月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">1</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>长征机床股份有公司<span lang="EN-US">A</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">2</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>北海新力实业股份有公司<span lang="EN-US">A</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">2</span><span style="font-family: 宋体; font-size: 9pt;">日 <span style="mso-spacerun: yes;">&nbsp;</span>高速单向卫星行情、资讯广播网扩容工程完成，深市行情、买卖盘的广播刷新速度提高，传输速率为原来的<span lang="EN-US">4</span>倍。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">13</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>中国证监会第三次稽查工作联席会议在深召开。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">18</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳证管办、交易所联合组成深圳证券市场服务小组，分赴华东、西南、东北，广泛听取意见，切实改进工作。全方位的市场服务工程开始启动。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">20</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>全国范围内实现转托管<span lang="EN-US">T+1</span>到帐的技术准备工作完成。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">27</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>交易单位由“手”调整为“股<span lang="EN-US">(</span>张<span lang="EN-US">)</span>”，并实现实时零股交易，方便了投资者。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">28</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>蜀都大厦股份有公司<span lang="EN-US">A</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">29</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>东北输变电机械制造股份有限公司通过本所交易系统上网定价发行，中签率<span lang="EN-US">5.8835%</span>。这是第一家<span lang="EN-US">H</span>股公司在本所上市<span lang="EN-US">A</span>股。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">29</span><span style="font-family: 宋体; font-size: 9pt;">日 <span style="mso-spacerun: yes;">&nbsp;</span>深圳方大实业股份有公司<span lang="EN-US">B</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p align="center" class="MsoNormal" style="text-align: center; margin: 0cm 0cm 0pt;"><b style="mso-bidi-font-weight: normal;"><span style="font-family: 宋体; font-size: 9pt;">十二月<span lang="EN-US"><o:p></o:p></span></span></b></p>
+<p class="MsoNormal" style="margin: 0cm 0cm 0pt;"><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">7</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>古巴国务委员会主席兼部长会议主席卡斯特罗在江泽民主席陪同下参观深中华、深康佳两家上市公司并给予高度评价。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">10-11</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>“振兴深圳证券市场研讨会暨深圳证券交易所开业五周年庆典活动”取得圆满成功。中国证监会主席周道炯在庆典上提出我国证券市场规模逐年扩大，初步形成以沪深交易所为中心的全国证券交易市场体系。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">13</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>东北输变电机械制造股份有公司<span lang="EN-US">A</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">15</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>“深赤湾”新增发行<span lang="EN-US">4000</span>万<span lang="EN-US">B</span>股上市流通，有助于改善流通性。经有关公司要求，“轻工”、“中意”、“凤凰”、“柳工”、“海发”及“闽东”Ａ权延长交易期至<st1:chsdate isrocdate="False" islunardate="False" day="28" month="6" year="1996" w:st="on"><span lang="EN-US">96</span>年<span lang="EN-US">6</span>月<span lang="EN-US">28</span>日</st1:chsdate>。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">18</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳市政府明确规定深圳证券管理机构职责，证管办是管理监督部门，交易所是组织者和执行部门，结算公司是中介服务机构。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">20</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>朱镕基副总理高度评价证券市场的作用，强调今后证券市场强化“法制、监管、自律、规范”建设。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">20</span><span style="font-family: 宋体; font-size: 9pt;">日 <span style="mso-spacerun: yes;">&nbsp;</span>四川省长江企业<span lang="EN-US">(</span>集团<span lang="EN-US">)</span>股份有公司<span lang="EN-US">A</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">21</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深圳大洋海运股份有公司<span lang="EN-US">A</span>股上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">23</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>在原会员管理部基础上成立了市场服务部，实行一个窗口对外、一条龙市场服务。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">25</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>《深交所内部信息保密管理办法》颁布执行，这是加强内部信息保密管理的一项重要举措。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">27</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>广东金曼集团股份有公司利用本所交易系统网定价发行<span lang="EN-US">2300</span>万<span lang="EN-US">A</span>股，中签率为<span lang="EN-US">95.4001%</span>。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">28</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>深证综指收报<span lang="EN-US">112.63</span>点，成指收报<span lang="EN-US">982</span>点，为全年最低点。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: -21pt; margin: 6pt 0cm 0pt 21pt; mso-para-margin-top: .5gd; mso-para-margin-right: 0cm; mso-para-margin-bottom: .0001pt; mso-para-margin-left: 21.0pt; mso-list: l0 level1 lfo1; tab-stops: list 21.0pt;"><span lang="EN-US" style="font-family: 'Wingdings 3'; font-size: 9pt; mso-bidi-font-family: 'Wingdings 3'; mso-fareast-font-family: 'Wingdings 3';"><span style="mso-list: Ignore;">p<span style="font: 7pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang="EN-US" style="font-family: 宋体; font-size: 9pt;">31</span><span style="font-family: 宋体; font-size: 9pt;">日<span lang="EN-US"><span style="mso-spacerun: yes;">&nbsp; </span></span>协助财政部完成<span lang="EN-US">96</span>记帐式一年期贴现国债的招标发行工作。<span lang="EN-US"><o:p></o:p></span></span></p>
+</div>
+                    </div>
+                    <script>
+                        var oldCon = document.getElementById("desContent").innerHTML;
+                        oldCon = oldCon.replace(/(o:p)|(u:p)/gi,'span');
+                        oldCon = oldCon.replace(/&lt;!--\[endif\]--&gt;/g,"");
+                        document.getElementById("desContent").innerHTML = oldCon;
+                    </script>
+<!--endprint-->
+    				<div class="des-footer">
+    					<div class="article-page display-none">
+                   
+    						
+    					</div>
+    					<div class="article-btn">
+    						<a href="javascript:void(0);" class="btn btn-gray art-print">打印</a>
+        						<a href="javascript:void(0);" target="_blank" class="btn btn-gray ml10 art-collect">收藏</a>
+        						<a href="javascript:void(0);" class="btn btn-gray ml10 art-close">关闭</a>
+    					</div>
+    				</div>  
+				</div>
+     
+            </div>
+      </div>
+
+    <script>
+  changeVertion('/common/js/toggleBig5.js', 'js');
+  navMenuAJAX('/application/publicindex/footer/index.html','/application/publicindex/footer/index.html', 'footer','www');
+  addComJsFile();
+</script>
+    <script>
+  (function () {
+    var _versionDate = new Date().getTime();
+
+    var _host = 'http://www.szse.cn';
+    if (location.protocol == 'https:') {
+      _host = 'https://www.szse.cn';
+    }
+
+    var backDomain = 'http://www.sse.org.cn'
+    var reg = /([a-zA-Z0-9][-a-zA-Z0-9]{0,62})((\.[a-zA-Z0-9][-a-zA-Z0-9]{0,62})+)\.?(:\d+)?/;
+    if (backDomain && window.location.host.match(reg)[2] === backDomain.match(reg)[2]) {
+      _host = 'http://www.sse.org.cn';
+      if (location.protocol == 'https:') {
+        _host = 'https://www.sse.org.cn';
+      }
+
+    }
+    document.write(" <script src='" + _host + "/dynamicmodule/index/sysconfig.js?random=" + _versionDate + "'> <\/script> ");
+
+  }());
+</script>
+    <script>
+    	var articleDetail = {
+    		docTitle:'1995年深圳证券交易所大事记',
+    		subDocTitle:'',
+    		docAbstract:'',
+                articleId:'497829',
+		channelCode:'aboutusEvents_news',
+    channelId : '467'
+    	}
+    </script>
+    <script>
+    	changeVertion('/common/js/articleDetail.js','js');
+    </script>
+    <script>
+  changeVertion('/lib/validator/jquery.validate.js', 'js');
+  changeVertion('/common/js/jquery.validate_extend.js', 'js');
+  changeVertion('/lib/webuploader-0.1.5/webuploader.js', 'js');
+  changeVertion('/common/plugins/index.min.js', 'js');
+  changeVertion('/common/js/articleDetailUtil.js','js');
+</script>
+  </body>
+</html>
+
+
+

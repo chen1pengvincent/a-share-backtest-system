@@ -1,0 +1,9 @@
+{
+  "family_id": "synthetic-factor-example-review-required",
+  "weights": {"DEMO_SH": "0.5"},
+  "factors": [
+    {"id": "fast", "kind": "moving_average", "lookback": 5},
+    {"id": "slow", "kind": "moving_average", "lookback": 20}
+  ],
+  "max_depth": 2
+}

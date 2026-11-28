@@ -1,0 +1,63 @@
+// Local browser integration. Set PLAYWRIGHT_MODULE to the installed package.
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const root = path.resolve(__dirname, '..');
+const output = path.join(root, 'evidence/v3/browser');
+fs.mkdirSync(output, {recursive: true});
+
+(async () => {
+  const browser = await chromium.launch({headless:true});
+  try {
+    const page = await browser.newPage({viewport:{width:1440,height:1000}});
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const service = JSON.parse(fs.readFileSync(path.join(root, 'workspaces/daily-research-v3/.daily-service.json')));
+    await page.goto(service.url);
+    await page.getByRole('button', {name:'开始回测',exact:true}).waitFor();
+    await page.screenshot({path:path.join(output,'01-start.png'),fullPage:true});
+    await page.getByRole('button', {name:'开始回测',exact:true}).click();
+    await page.getByText(/独立核账：通过/).waitFor({state:'hidden'});
+    await page.getByText(/独立核账：通过/).waitFor({timeout:120000});
+    await page.getByText('逐日追溯：命中、因子、计划和成交',{exact:true}).click();
+    await page.getByRole('button',{name:'601229',exact:true}).waitFor();
+    await page.getByRole('button',{name:'601229',exact:true}).click();
+    await page.getByText('研究问题与结论',{exact:true}).click();
+    await page.getByLabel('我的结论',{exact:true}).fill('界面验收记录：示例范围已跑通。此结论用于软件检查，不用于判断投资效果。');
+    await page.getByRole('button',{name:'保存结论',exact:true}).click();
+    await page.getByRole('button',{name:'已保存',exact:true}).waitFor();
+    await page.screenshot({path:path.join(output,'02-strategy.png'),fullPage:true});
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('link',{name:'完整结果 ZIP',exact:true}).click();
+    const downloaded = await downloadPromise;
+    await downloaded.saveAs(path.join(output,'results.zip'));
+    await page.getByRole('button',{name:'按原设置重新运行（保留本次记录）',exact:true}).click();
+    await page.getByText(/独立核账：通过/).waitFor({state:'hidden'});
+    await page.getByText(/独立核账：通过/).waitFor({timeout:120000});
+    await page.getByText('与另一记录比较',{exact:true}).click();
+    const comparison = page.locator('details').filter({has:page.locator('summary',{hasText:'与另一记录比较'})}).locator('select');
+    await comparison.selectOption({index:1});
+    await page.getByText('对照条件一致，可追查策略变化造成的差异。',{exact:false}).waitFor();
+    await page.getByRole('button',{name:'独立因子研究',exact:true}).click();
+    await page.getByLabel('研究开始',{exact:true}).fill('2018-05-02');
+    await page.getByLabel('研究结束',{exact:true}).fill('2018-05-04');
+    await page.getByLabel('历史窗口',{exact:true}).fill('2');
+    await page.getByLabel('后续收益观察天数',{exact:true}).fill('2');
+    await page.getByRole('button',{name:'开始因子研究',exact:true}).click();
+    await page.getByText('平均排名相关性',{exact:true}).waitFor({timeout:120000});
+    await page.screenshot({path:path.join(output,'03-factor.png'),fullPage:true});
+    await page.setViewportSize({width:390,height:844});
+    await page.screenshot({path:path.join(output,'04-mobile.png'),fullPage:true});
+    const dimensions = await page.evaluate(() => ({viewport:innerWidth, width:document.documentElement.scrollWidth}));
+    assert.ok(dimensions.width <= dimensions.viewport, JSON.stringify(dimensions));
+    await page.getByRole('button',{name:'策略回测',exact:true}).click();
+    await page.getByLabel('策略',{exact:true}).selectOption('custom');
+    await page.getByLabel('完整策略 JSON',{exact:true}).fill('{}');
+    await page.getByRole('button',{name:'开始回测',exact:true}).click();
+    await page.getByRole('alert').filter({hasText:'策略缺少'}).waitFor();
+    assert.deepEqual(errors, []);
+    fs.writeFileSync(path.join(output,'verification.json'),JSON.stringify({passed:true,checks:['strategy_submit','independent_accounting','daily_trace','conclusion_save','complete_zip_download','retry_preserves_original','run_comparison','factor_submit','responsive_width','invalid_draft_remains_editable','no_browser_exceptions'],dimensions},null,2));
+    console.log('PASS: 11 browser checks');
+  } finally {await browser.close();}
+})().catch(error => {console.error(error);process.exitCode=1;});

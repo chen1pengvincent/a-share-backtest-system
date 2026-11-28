@@ -1,0 +1,46 @@
+{
+  "example": {
+    "code": "002142.SZ",
+    "signal_date": "2013-07-01",
+    "report_period": "20130331",
+    "visible": "20130424",
+    "parent_equity_yuan": 23378044000,
+    "components_yuan": {
+      "total_share": 2883821000,
+      "cap_rese": 7890809000,
+      "surplus_rese": 1486302000,
+      "undistr_porfit": 9617180000,
+      "ordin_risk_reser": 1499934000
+    },
+    "native_pb": 1.0387,
+    "old_pb": 1.038656991748326,
+    "new_pb": 1.038656991748326,
+    "residual_yuan": 2000,
+    "pre_fix_pb": null,
+    "official_fact": {
+      "code": "002142.SZ",
+      "period": "20130331",
+      "published": "20130424",
+      "parent_equity_yuan": "23378044000",
+      "other_equity_instruments_yuan": "0",
+      "primary_rows_matched": 1,
+      "source_sha256": "b5c07e31f9decbba087ee83f5915ec10eafcc8b10f7e4741a6508272000d2b24",
+      "reported_reconciliation": {
+        "policy": "reported_precision_rounding",
+        "precision_yuan": "1000",
+        "differences_yuan": {
+          "parent_components_yuan": "-2000",
+          "total_equity_yuan": "0",
+          "balance_yuan": "0"
+        },
+        "bounds_yuan": {
+          "parent_components_yuan": "3000",
+          "total_equity_yuan": "1500",
+          "balance_yuan": "1500"
+        }
+      }
+    }
+  },
+  "base_manifest": "24280227e7a044d9fe9a68133dcc2dc8fe482cd8a0ea704798439bbe0edfdb56",
+  "prior_manifest": "7df07cd67d3957eb839820c0e55c06efec9776a2bf1ddd18ea5d742f10f72ad6"
+}

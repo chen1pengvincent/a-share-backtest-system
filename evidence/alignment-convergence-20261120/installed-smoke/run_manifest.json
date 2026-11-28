@@ -1,0 +1,133 @@
+{
+  "schema_version": "independent-daily-run-v1",
+  "run_id": "645bd244-74a0-4549-9d61-6eb023ee0ea7",
+  "tag": "run",
+  "origin": "tushare",
+  "execution_mode": "independent",
+  "postprocessed": false,
+  "initial_cash": "1000000",
+  "start": "2012-01-04",
+  "end": "2012-01-11",
+  "calendar": [
+    "2012-01-04",
+    "2012-01-05",
+    "2012-01-06",
+    "2012-01-09",
+    "2012-01-10",
+    "2012-01-11"
+  ],
+  "strategy_sha256": "1ba5d4852205f70651dd6a98c0b6791e821cd4e6770bee3c072ef4472acbe7a9",
+  "execution_config_sha256": "41f7bdd0c072ee158ebe238cb65f5f8148a0621750f4aa10e2397c560865e2b6",
+  "data_sha256": "a160ec475411255b0a83a9da60f4249f47ec9016e64aa6245175e77c614c30cf",
+  "code_sha256": "4b7996bd77dfdd683f2d7ddd034f346ff684dad0e0668605794beb703a392e84",
+  "files": {
+    "daily": {
+      "path": "daily-run.jsonl",
+      "sha256": "1ec674ba79b4ed84851eb9544a52e4fe059c9b7b0da743cb165a014fbcd53c4d"
+    },
+    "trades": {
+      "path": "trades-run.jsonl",
+      "sha256": "a4705ad2790984e6598f9699a6e428915bbd8d3c38635ce2212e18d2b19ff1a0"
+    },
+    "closed_trades": {
+      "path": "closed-trades-run.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "open_positions": {
+      "path": "open-positions-run.jsonl",
+      "sha256": "7cc2a4229f014f238e72375fd1c452ff89ee111fc632c4b6982f5b6bd0b9de0c"
+    },
+    "corporate_events": {
+      "path": "corporate-run.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final_account": {
+      "path": "final-account-run.json",
+      "sha256": "590b6ff2c7aa35aaa10afffde75a44c238793aaacf285c588c55c40cfb5f50a7"
+    },
+    "strategy": {
+      "path": "resolved-strategy-run.json",
+      "sha256": "f6cbc37f06a54972c4689ae2bf09f4d03b5599a149115f0e8ee337088a983eae"
+    },
+    "execution_config": {
+      "path": "execution-config-run.json",
+      "sha256": "2b2593cedb3ca113c6d41473c52e30abe9cf3cd9850cefc588c793558b74acce"
+    },
+    "data_inventory": {
+      "path": "data-inventory-run.json",
+      "sha256": "a3913ba82ea3fe4f84b7277ce562b93db8433df8ac8153c4f5550c062183ce4c"
+    },
+    "code_inventory": {
+      "path": "code-inventory-run.json",
+      "sha256": "adb394d9aab1e7252ce210b23b8c70793a628311f49db3c5e20b0d2ff6f482c1"
+    },
+    "market_rules": {
+      "path": "market-rules-run.json",
+      "sha256": "4956a11f0c2d2a16b27f01218f08fd5d91bc890ba38a2234dead580fb46b14c3"
+    },
+    "report": {
+      "path": "report-run.json",
+      "sha256": "b9ea7e2bd4ca5e7dae707beaa3571686b526a0a4540a9111044d27eb6426ede7"
+    },
+    "plans": {
+      "path": "plans-run.json",
+      "sha256": "1bd5248b45760c32773225f131a7e6a44da600b60dfe567e03087fdec0c27db9"
+    },
+    "summary": {
+      "path": "summary-run.json",
+      "sha256": "a3101fd8f745d74d8efcbacdf2d97e898530d26369c844edc8ac5ec390585c2f"
+    },
+    "caps": {
+      "path": "caps-run.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "decisions": {
+      "path": "decisions-run.jsonl",
+      "sha256": "2d62c9608ce56ea9f7c9a5d324f68fd079f7c103e86e835a9ca4f787ca95c868"
+    },
+    "execution_outcomes": {
+      "path": "execution-outcomes-run.jsonl",
+      "sha256": "d4e02801d0b1eb4ff1e5f2fad5517394119d26206908087bc371e721d5932587"
+    },
+    "preflight": {
+      "path": "preflight-run.json",
+      "sha256": "9d7403ca7670d0ac6d8616394774efae24d46db528622b908378f6835db8ba23"
+    }
+  },
+  "win_rate_rule": "closed_position_net_pnl_v1",
+  "position_grouping": "acquisition_lot_with_bonus_and_exchange_descendants_v2",
+  "closed_trades_complete": true,
+  "parameters": {
+    "start": "2012-01-04",
+    "end": "2012-01-11",
+    "tag": "run",
+    "cash": "1000000",
+    "strategy": "<LOCAL_DESKTOP>/<LOCAL_PROJECT>/A股本地回测系统/示例策略_18策略对照/F05_TURN.json",
+    "kdj_mode": "window_restart_50",
+    "fill_model": "capped",
+    "participation": "1",
+    "exit_policy": "frozen_close",
+    "dividend_tax": "jq",
+    "quantity_mode": "jq_100",
+    "fractional_shares": "account_nearest",
+    "delisting_policy": "last_close_cash",
+    "rebalance_at_open": false,
+    "history_calendar_window": null,
+    "out": "<LOCAL_DESKTOP>/<LOCAL_PROJECT>/A股本地回测系统/source/evidence/alignment-convergence-20261120/installed-smoke",
+    "data": "<LOCAL_DESKTOP>/<LOCAL_PROJECT>/A股本地回测系统/data/market-repaired-20261120/share-transfer-v36-scope30",
+    "codes_file": null,
+    "point_in_time_mode": "latest_exploration",
+    "jq_parity": true,
+    "zero_costs": false,
+    "formal": true,
+    "preflight_only": false,
+    "preflight_report": "<LOCAL_DESKTOP>/<LOCAL_PROJECT>/A股本地回测系统/source/evidence/alignment-convergence-20261120/installed-smoke/preflight-run.json",
+    "resume": false,
+    "checkpoint_every": 50,
+    "run_id": "645bd244-74a0-4549-9d61-6eb023ee0ea7",
+    "python": "3.14.8",
+    "numpy": "2.5.3",
+    "loaded_lqw_source": "<LOCAL_DESKTOP>/<LOCAL_PROJECT>/A股本地回测系统/source",
+    "account_workspace": "<LOCAL_DESKTOP>/<LOCAL_PROJECT>/A股本地回测系统/source/evidence/alignment-convergence-20261120/installed-smoke/account-workspace/645bd244-74a0-4549-9d61-6eb023ee0ea7"
+  }
+}

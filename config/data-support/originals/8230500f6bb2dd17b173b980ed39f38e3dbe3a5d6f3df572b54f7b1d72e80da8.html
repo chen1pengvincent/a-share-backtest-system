@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+<head>
+    <meta charset="utf-8">
+<title>深交所新闻发言人就汇绿生态股票重新上市有关问题答记者问</title>
+<script>
+  if(location.protocol == 'https:'){
+    document.write('<link href="https://res.szse.cn/common/images/favicon.ico" rel="shortcut icon" type="image/x-icon" />');
+  }else{
+    document.write('<link href="http://res.static.szse.cn/common/images/favicon.ico" rel="shortcut icon" type="image/x-icon" />');
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=0" />
+<meta http-equiv="cache-control" content="max-age=0">
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="expires" content="0">
+<meta http-equiv="expires" content="Web, 26 Feb 1997 08:21:57 GMT">
+<meta http-equiv="pragma" content="no-cache">
+<meta name="author" content="www.szse.cn">
+<meta name="description" content="深交所官网">
+<meta name="keywords" content="深交所,深交所官网,深圳证券交易所,交易所,交易所官网,深圳证券交易所官网">
+<meta name="renderer" content=webkit>
+<meta name="X-UA-Compatible" content="IE=edge">
+<meta name="google" value="notranslate"> 
+<meta name="format-detection" content="telephone=no">
+<meta name="format-detection" content="email=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="screen-orientation" content="portrait">
+<meta name="full-screen" content="yes">
+<meta name="browermode" content="application">
+<meta name="x5-orientation" content="portrait">
+<meta name="HandheldFriendly" content="true">
+<script type="text/javascript">
+	var u = navigator.userAgent;
+	var isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1;//android终端
+
+	function addElementMeta(name,  content) {
+		var head = document.getElementsByTagName('head')[0];
+		var meta = document.createElement('meta');
+
+		meta.setAttribute('name', name);
+		meta.setAttribute('content', content);
+		head.appendChild(meta);
+	}
+	if(isAndroid) {
+		addElementMeta('x5-fullscreen', 'true');
+		addElementMeta('x5-page-mode', 'app');
+	}
+</script> 
+    <script>
+  (function () {
+    var _versionDate = new Date().getTime();
+    if (location.protocol == 'https:') {
+      var _path = 'https://res.szse.cn';
+    } else {
+      var _path = 'http://res.static.szse.cn';
+    }
+    // _path = _path.replace(".static.", ".");
+    //var _path = 'http://res.szse.cn';
+    //document.write( " <script src='" + _path + "/common/js/first.js?random=" + _versionDate + "'> <\/script> ");
+    var _host = 'http://www.szse.cn';
+    if (location.protocol == 'https:') {
+      _host = 'https://www.szse.cn';
+    }
+
+
+    var backDomain = 'http://www.sse.org.cn'
+    var reg = /([a-zA-Z0-9][-a-zA-Z0-9]{0,62})((\.[a-zA-Z0-9][-a-zA-Z0-9]{0,62})+)\.?(:\d+)?/;
+    if (backDomain && window.location.host.match(reg)[2] === backDomain.match(reg)[2]) {
+      _host = 'http://www.sse.org.cn';
+      _path = 'http://res.static.sse.org.cn';
+      if (location.protocol == 'https:') {
+        _host = 'https://www.sse.org.cn';
+        _path = 'https://res.static.sse.org.cn';
+      }
+
+    }
+
+    _path = _path.replace(".static.", ".");
+
+    document.write(" <script src='" + _host + "/szsePath.js?random=" + _versionDate + "'> <\/script> "
+      + " <script src='" + _path + "/common/js/concatversion.js?random=" + _versionDate + "'> <\/script> ");
+  }());
+</script>
+
+<script>
+
+  function backDomainLinkSwitch(value, type) {
+    var _port = location.port ? (":" + location.port) : "";
+    var reg = /([a-zA-Z0-9][-a-zA-Z0-9]{0,62})((\.[a-zA-Z0-9][-a-zA-Z0-9]{0,62})+)\.?(:\d+)?/;
+    var urlRegx = /(.*)(http:|https:)(\/\/)(([a-zA-Z0-9][-a-zA-Z0-9]{0,62})((\.[a-zA-Z0-9][-a-zA-Z0-9]{0,62})+))\.?(:\d+)?(.*)/;
+
+    // html字符串替换
+    if (type == 'str') {
+      var strArr = value.split("=");
+      strArr = strArr.map(function (v) {
+        var host = reg.test(v) ? v.match(reg)[0] : null;
+        if (pathObj.szseHosts.indexOf(host) > -1) {
+          if (window.location.protocol == 'https:' && urlRegx.test(v)) {
+            v = v.replace(urlRegx, '$1https:$3$4' + _port + '$9');
+          };
+          if (pathObj.current_host === pathObj.back_host) {
+            v = v.replace(pathObj.main_host, pathObj.back_host);
+          }
+        }
+        return v
+      });
+      value = strArr.join("=");
+      return value;
+    }
+
+    // a标签地址替换
+    if (type === 'A') {
+      var eleA = document.querySelectorAll(value);
+      for (var i = 0; i < eleA.length; i++) {
+        var href = eleA[i].getAttribute("href");
+        var host = reg.test(href) ? href.match(reg)[0] : null;
+        if (href && pathObj.szseHosts.indexOf(host) > -1) {
+          if (window.location.protocol == 'https:') {
+            href = href.replace(urlRegx, '$1https:$3$4' + _port + '$9');
+          };
+          if (pathObj.current_host === pathObj.back_host) {
+            href = href.replace(pathObj.main_host, pathObj.back_host);
+          }
+          eleA[i].setAttribute('href', href);
+        }
+      }
+    }
+
+    // 单链接替换
+    if (type === "link") {
+      if (window.location.protocol == 'https:' && !!value) {
+        value = value.replace(urlRegx, '$1https:$3$4' + _port + '$9');
+      };
+      if (pathObj.current_host === pathObj.back_host) {
+        var host = reg.test(value) ? value.match(reg)[0] : null;
+        if (value && pathObj.szseHosts.indexOf(host) > -1) {
+          value = value.replace(pathObj.main_host, pathObj.back_host);
+        }
+      }
+      return value;
+    }
+
+    // 背景图地址更换
+    if (type === "background") {
+      var eleBg = document.querySelectorAll(value);
+      for (var i = 0; i < eleBg.length; i++) {
+        var href = eleBg[i].style.backgroundImage;
+        if (window.location.protocol == 'https:' && !!href) {
+          href = href.replace(urlRegx, '$1https:$3$4' + _port + '$9');
+        };
+        var host = reg.test(href) ? href.match(reg)[0] : null;
+        if (href && pathObj.szseHosts.indexOf(host) > -1) {
+          if (pathObj.current_host === pathObj.back_host) {
+            href = href.replace(pathObj.main_host, pathObj.back_host);
+          }
+          eleBg[i].style.backgroundImage = href;
+        }
+      }
+    }
+
+  }
+
+</script>
+
+<script>
+   if(document.cookie.indexOf('ft_language=1')>-1){
+    var style = document.createElement('style');
+    style.textContent='body{visibility:hidden;}';
+    document.head.appendChild(style);
+  }
+</script>
+<script>
+    addComCssFile()
+</script>
+<script>
+        changeVertion('/modules/report/css/report.css', 'css');
+        changeVertion('/modules/aboutus_column/introduction/css/journal.css', 'css');
+    </script>
+    <script>
+  changeVertion('/lib/validator/validator.min.css', 'css');
+  changeVertion('/common/plugins/css/index.min.css', 'css');
+  changeVertion('/common/css/form.css', 'css');
+  changeVertion('/common/css/articleDetailUtil.css','css');
+</script>
+</head>
+  <body class="article-body">
+    <script>
+  navMenuAJAX('/application/publicindex/header/index.html', '/application/publicindex/header/index.html', 'header', 'www');
+</script>
+<div class="g-locationnav">
+    <div class="banner-wrap">
+      <img src="http://res.static.szse.cn/common/images/legalrules-banner.jpg" />
+    </div>
+    <div class="g-container">
+      <div class="g-banner-txt">
+            <h2 class="hidden-xs">本所要闻</h2>
+            <p>
+              <img src="http://res.static.szse.cn/common/icon/er-banneradr.png" />位置：<a href="../../" class="CurrChnlCls">关于本所</a>/<a href="../" class="CurrChnlCls">本所动态</a>/<a href="./" class="CurrChnlCls">本所要闻</a>
+            </p>
+          </div>
+    </div>
+</div>
+  
+      <div class="g-container-wrap">
+            <div class="g-container">
+<!--startprint-->
+                <div class="news-detail-con g-conbox"> 
+                	<div class="des-header">
+                  <h2 class="title">深交所新闻发言人就汇绿生态股票重新上市有关问题答记者问</h2>
+                  		<script>
+                  			var curSubTitle ='';
+                  			if(curSubTitle != ''){
+                  				document.write('<h4 style="text-align: center;" class="sub-title"><i class=""></i><span class="">'+curSubTitle+'</span></h4>')
+                  			}                  		
+                  		</script>
+              <div class="time">时间：<span>2021-08-20</span></div>
+              <div class="des-switchsize">
+                字体：
+                <span class="bigger">大</span>
+                <span class="medium">中</span>
+                <span class="smaller">小</span>
+              </div>
+    					
+        	</div>
+    				 <div class="des-content" id="desContent">
+                       <p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span lang="EN-US" style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">2021</span><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">年<span lang="EN-US">8</span>月<span lang="EN-US">20</span>日，深交所根据《股票上市规则》（以下简称《上市规则》）《退市公司重新上市实施办法》（以下简称《实施办法》）等规定以及上市委员会审核意见，作出同意汇绿生态科技集团股份有限公司（以下简称“汇绿生态”或“公司”）股票重新上市申请的决定。深交所新闻发言人就相关工作安排及市场关注问题回答了记者的提问。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';"><strong>一、请介绍下汇绿生态重新上市的审核情况，具体包含哪些审核程序？</strong><span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">答：<span lang="EN-US">2019</span>年<span lang="EN-US">6</span>月<span lang="EN-US">19</span>日，汇绿生态向深交所提交了重新上市申请。深交所遵循“依法受理、严格审核”原则，根据《上市规则》《实施办法》和相关工作流程的规定，严格依法依规启动受理及审核工作。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">汇绿生态的重新上市审核流程包含业务部门审核、跨部门初审、上市委员会审核及深交所审议决定四个阶段。业务部门审核阶段，深交所抽调法律、会计和所属行业等三方面专业人员成立审核小组，对重新上市申请文件进行全面审核，发出多轮反馈意见，并提请相关机构进行两次现场检查。跨部门初审阶段，深交所组织相关业务部门针对持续经营能力、项目回款情况、收入季节性特征、可持续盈利能力、管理层稳定性等重点事项形成初审意见。上市委员会审核阶段，<span lang="EN-US">7</span>名委员就重点关注问题进行充分讨论，并听取公司及保荐人意见。上市委员会经表决一致同意公司重新上市申请，同时提出需要公司和中介机构进一步落实的事项。截至目前，有关事项均已予以落实。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span lang="EN-US" style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">2021</span><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">年<span lang="EN-US">8</span>月<span lang="EN-US">20</span>日，深交所依据相关规定和上市委员会审核意见，作出同意公司股票重新上市的决定。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';"><strong>二、请简要介绍汇绿生态的基本情况，公司本次重新上市需要符合哪些条件？审核过程中重点关注哪些了问题？</strong><span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">答：汇绿生态前身武汉市六渡桥百货公司，成立于<span lang="EN-US">1990</span>年，于<span lang="EN-US">1997</span>年<span lang="EN-US">11</span>月在深交所上市，证券简称“六渡桥”，证券代码“<span lang="EN-US">000765</span>”。<span lang="EN-US">2000</span>年<span lang="EN-US">3</span>月<span lang="EN-US">30</span>日，六渡桥更名为“武汉华信高新技术股份有限公司”，证券简称变更为“华信股份”。因连续三年亏损，公司股票自<span lang="EN-US">2004</span>年<span lang="EN-US">3</span>月<span lang="EN-US">22</span>日起暂停上市，并于<span lang="EN-US">2005</span>年<span lang="EN-US">7</span>月<span lang="EN-US">4</span>日起终止上市。<span lang="EN-US">2014</span>年，公司实施破产重整，汇绿园林建设发展有限公司（以下简称“汇绿园林”）原全体股东作为重组方，将汇绿园林<span lang="EN-US">100%</span>股权分次注入公司，于<span lang="EN-US">2016</span>年<span lang="EN-US">5</span>月实施完成重整相关计划，公司主营业务变更为园林工程施工、园林景观设计及苗木种植等。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">公司申请材料及重新上市保荐机构出具的保荐意见显示，汇绿生态符合深交所《上市规则》《实施办法》规定的申请重新上市的有关条件。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.1pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><b><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">一是股权结构。</span></b><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">公司股本总额为<span lang="EN-US">70,000</span>万元，社会公众持股<span lang="EN-US">40.98%</span>，符合公司股本总额不少于<span lang="EN-US">5,000</span>万元、社会公众持有的股份占公司股份总数的比例不低于<span lang="EN-US">10%</span>的规定。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.1pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><b><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">二是财务指标</span></b><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">。公司<span lang="EN-US">2018-2020</span>年度经审计净利润（以扣除非经常性损益前后较低者为计算依据）分别为<span lang="EN-US">8,094.92</span>万元、<span lang="EN-US">8,275.54</span>万元、<span lang="EN-US">8,678.91</span>万元；营业收入分别为<span lang="EN-US">74,143.54</span>万元、<span lang="EN-US">76,904.44</span>万元、<span lang="EN-US">81,425.64</span>万元；<span lang="EN-US">2020</span>年度末净资产为<span lang="EN-US">111,066.95</span>万元，符合重新上市财务指标条件。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.1pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><b><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">三是持续经营能力。</span></b><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">公司退市后，通过破产重整、两次重大资产重组、股权分置改革等措施取得汇绿园林<span lang="EN-US">100%</span>的股权，债务规模缩减，资本结构改善，最近三年公司主营业务未发生重大变化，经营稳定，具备持续经营能力。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.1pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><b><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">四是公司治理。</span></b><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">公司已建立以股东大会、董事会、监事会等为核心的治理机制；建立较为完备的内部控制制度，未发现存在重大内控缺陷。最近三年公司董事、高级管理人员未发生重大变化，实际控制人未发生变更，符合相关规定。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.1pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><b><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">五是合规要求。</span></b><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">公司最近三个会计年度的财务报告均被出具无保留意见的审计报告；公司及公司董事、监事、高级管理人员最近三年不存在重大违法违规行为；公司董监高具备任职资格，且不存在影响其任职的情形，符合相关规定。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">此外，深交所围绕公司财务会计、合法合规、信息披露三个方面情况进行全面深入审核，重点关注收入真实性、存货真实性、坏账准备计提充分性、招投标程序合规性、现金交易真实性、土地租赁及承包合规性等事项。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';"><strong>三、深交所作出同意汇绿生态股票重新上市申请的决定后，后续还有哪些工作安排？</strong><span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">答：根据《实施办法》有关规定，公司重新上市申请获得深交所同意的，应当自深交所作出同意其股票重新上市决定之日起三个月内完成重新上市的所有准备工作并上市交易。公司遇特殊情形需延长办理期限的，应当向深交所申请并获同意。公司股票未在上述规定期限内上市交易的，深交所关于同意其股票重新上市的文件失效。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">在股票重新上市申请获得深交所同意至股票上市交易期间，公司及其保荐人、证券服务机构应按照《实施办法》规定及时更新重新上市相关文件、履行相关信息披露义务、与深交所签订上市协议，办理完成股份重新确认、登记、托管等业务，并做好与投资者沟通解释。深交所将认真稳妥做好汇绿生态重新上市的各项业务准备和技术支持工作。上述工作完成后，安排公司股票上市交易。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';"><strong>四、汇绿生态重新上市首日的交易安排是怎样的？投资者需要注意哪些风险？</strong><span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">答：汇绿生态重新上市申请文件显示，公司控股股东、实际控制人李晓明及其一致行动人李晓伟、金小川、宁波汇宁投资有限公司承诺，自公司股票重新上市之日起三十六个月内，不转让或者委托他人管理其直接或者间接持有的公司股份，也不由公司回购其直接或者间接持有的公司股份；其他董事、监事及高级管理人员间接持有公司股份，承诺股份锁定期限为十二个月。此外，针对汇绿生态在退市期间发行的新增股份，除已在重新上市前公开转让的股份之外，涉及相关股东均承诺在重新上市后的减持行为，将严格按照《上市公司股东、董监高减持股份的若干规定》（证监会公告〔<span lang="EN-US">2017</span>〕<span lang="EN-US">9</span>号）及《深圳证券交易所上市公司股东及董事、监事、高级管理人员减持股份实施细则》等规定，遵守有关减持比例、数量和信息披露要求。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">根据《实施办法》规定，公司股票重新上市首日的开盘参考价原则上为其在股转系统等证券交易场所最后一个转让日的成交价，公司股票重新上市首日不实行价格涨跌幅限制。公司认为有必要调整上述开盘参考定价的，可以向深交所提出申请并说明理由。经深交所同意，公司应当对外披露具体情况，重新上市保荐机构应当对此发表专项意见。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">需要提醒的是，汇绿生态还存在应收账款余额较高、收入波动性较大等需要关注的行业风险因素，对此，深交所已要求公司予以充分披露说明。请广大投资者认真阅读公司后续披露的重新上市报告书、重新上市保荐书等公告文件，全面了解公司在宏观及微观层面的主要风险，理性合规参与交易，避免盲目跟风炒作。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';"><strong>五、其他退市公司申请重新上市需要注意哪些事项？</strong><span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%; layout-grid-mode: char; mso-layout-grid-align: none;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">答：为做好与新证券法的衔接，贯彻落实中央深改委审议通过的《健全上市公司退市机制实施方案》，深交所按照中国证监会统一部署，于<span lang="EN-US">2020</span>年<span lang="EN-US">12</span>月<span lang="EN-US">31</span>日发布了修订后的《上市规则》《实施办法》。退市公司申请重新上市，需要符合《上市规则》《实施办法》规定的申请条件，并提交符合条件的申报材料。公司因触及欺诈发行强制退市情形，其股票被强制终止上市的，不得申请重新上市；其他强制终止上市公司申请时间要符合规定的间隔期要求。同时，公司应当严格遵守重新上市有关申请材料受理、审核、决定以及期后事项等流程和时限要求。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">在审核过程中，深交所坚持市场化、法治化原则，参照<span lang="EN-US">IPO</span>审核标准，严格遵守工作制度和流程，全面强化审核业务质量控制，确保各项流程严谨规范，坚决防范制度套利行为。<span lang="EN-US"><o:p></o:p></span></span></p>
+<p class="MsoNormal" style="text-indent: 24.0pt; mso-char-indent-count: 2.0; line-height: 200%;"><span style="font-size: 12.0pt; line-height: 200%; font-family: 宋体; mso-bidi-font-family: 'Times New Roman';">重新上市制度安排，旨在支持退市公司在恢复持续经营能力、完善治理结构、满足相关标准后返回<span lang="EN-US">A</span>股市场。申请重新上市的公司，应当专注主业、改善基本面，真正具备持续经营能力和增长潜力。对于只是形式上满足条件，但实质上主业不突出、治理不健全、运作不规范的公司，深交所将严把市场“入口关”，依法依规不予受理或不予同意其重新上市。</span><span lang="EN-US" style="font-size: 12.0pt; line-height: 200%; font-family: 宋体;"><o:p></o:p></span></p>
+                    </div>
+                    <script>
+                        var oldCon = document.getElementById("desContent").innerHTML;
+                        oldCon = oldCon.replace(/(o:p)|(u:p)/gi,'span');
+                        oldCon = oldCon.replace(/&lt;!--\[endif\]--&gt;/g,"");
+                        document.getElementById("desContent").innerHTML = oldCon;
+                    </script>
+<!--endprint-->
+    				<div class="des-footer">
+    					<div class="article-page display-none">
+                   
+    						
+    					</div>
+    					<div class="article-btn">
+    						<a href="javascript:void(0);" class="btn btn-gray art-print">打印</a>
+        						<a href="javascript:void(0);" target="_blank" class="btn btn-gray ml10 art-collect">收藏</a>
+        						<a href="javascript:void(0);" class="btn btn-gray ml10 art-close">关闭</a>
+    					</div>
+    				</div>  
+				</div>
+     
+            </div>
+      </div>
+
+    <script>
+  changeVertion('/common/js/toggleBig5.js', 'js');
+  navMenuAJAX('/application/publicindex/footer/index.html','/application/publicindex/footer/index.html', 'footer','www');
+  addComJsFile();
+</script>
+    <script>
+  (function () {
+    var _versionDate = new Date().getTime();
+
+    var _host = 'http://www.szse.cn';
+    if (location.protocol == 'https:') {
+      _host = 'https://www.szse.cn';
+    }
+
+    var backDomain = 'http://www.sse.org.cn'
+    var reg = /([a-zA-Z0-9][-a-zA-Z0-9]{0,62})((\.[a-zA-Z0-9][-a-zA-Z0-9]{0,62})+)\.?(:\d+)?/;
+    if (backDomain && window.location.host.match(reg)[2] === backDomain.match(reg)[2]) {
+      _host = 'http://www.sse.org.cn';
+      if (location.protocol == 'https:') {
+        _host = 'https://www.sse.org.cn';
+      }
+
+    }
+    document.write(" <script src='" + _host + "/dynamicmodule/index/sysconfig.js?random=" + _versionDate + "'> <\/script> ");
+
+  }());
+</script>
+    <script>
+    	var articleDetail = {
+    		docTitle:'深交所新闻发言人就汇绿生态股票重新上市有关问题答记者问',
+    		subDocTitle:'',
+    		docAbstract:'',
+                articleId:'587874',
+		channelCode:'newstroduction_news',
+    channelId : '469'
+    	}
+    </script>
+    <script>
+    	changeVertion('/common/js/articleDetail.js','js');
+    </script>
+    <script>
+  changeVertion('/lib/validator/jquery.validate.js', 'js');
+  changeVertion('/common/js/jquery.validate_extend.js', 'js');
+  changeVertion('/lib/webuploader-0.1.5/webuploader.js', 'js');
+  changeVertion('/common/plugins/index.min.js', 'js');
+  changeVertion('/common/js/articleDetailUtil.js','js');
+</script>
+  </body>
+</html>
+
+
+

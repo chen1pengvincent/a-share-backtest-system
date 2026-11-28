@@ -1,0 +1,5 @@
+{
+  "initial_quiet": true,
+  "second_normal_request_opens": true,
+  "second_quiet_request_keeps_quiet": true
+}

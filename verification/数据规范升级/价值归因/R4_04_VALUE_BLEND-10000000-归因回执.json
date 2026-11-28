@@ -1,0 +1,22 @@
+{
+  "case": "R4_04_VALUE_BLEND-10000000",
+  "production_manifest": "0bd3d96b70ddc814ac166765f201658232bfc5b38de77396bad5a4799467c428",
+  "native": "2d92f0deaccac7a1b4282058231946c7f23163118e46a906d764cfe5fc2b39bc",
+  "counterfactual_manifest": "851687fb1720166b392e42e1a476a258b99fe6be51fe82fc3840a50c4c18557b",
+  "counterfactual_grade": "B",
+  "daily": "0.03242106522265322576915955800",
+  "terminal": "0.179178849119900",
+  "production_min_cash": "6.48",
+  "counterfactual_min_cash": "3.48",
+  "intervention": {
+    "production": false,
+    "parent": "24280227e7a044d9fe9a68133dcc2dc8fe482cd8a0ea704798439bbe0edfdb56",
+    "source_sha256": "78997599f2d3749c00f58acb7d521bb28dba91116396dab69857b3ce3d381074",
+    "fields": [
+      "pe_ttm",
+      "pb_financial"
+    ],
+    "sessions": 59,
+    "rows": 1741
+  }
+}

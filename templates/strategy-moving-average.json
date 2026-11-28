@@ -1,0 +1,12 @@
+{
+  "name": "合成演示：20日均线",
+  "description": "仅对应虚构DEMO_SH；真实研究必须更换为已认证快照内的稳定身份并确认参数。",
+  "spec": {
+    "strategy": {"kind": "moving_average", "lookback": 20, "weights": {"DEMO_SH": "0.5"}},
+    "initial_cash": "1000000",
+    "commission_rate": "0.0003",
+    "minimum_commission": "5",
+    "slippage_bps": "10",
+    "max_participation": "0.01"
+  }
+}

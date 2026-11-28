@@ -1,0 +1,86 @@
+{
+  "share-transfer-v35-scope30": {
+    "base_manifest_sha256": "24280227e7a044d9fe9a68133dcc2dc8fe482cd8a0ea704798439bbe0edfdb56",
+    "days": 3582,
+    "denominator": 104472,
+    "pb_before": 103790,
+    "pb_after": 103790,
+    "factor_before_missing": 0,
+    "factor_after_missing": 0,
+    "previous_release_pb": 100053,
+    "previous_release_manifest_sha256": "7df07cd67d3957eb839820c0e55c06efec9776a2bf1ddd18ea5d742f10f72ad6",
+    "pb_before_basis": "最初发布的输入；previous_release_pb 为本次修复前已签发结果"
+  },
+  "share-transfer-v36-scope30": {
+    "base_manifest_sha256": "6094c0d87abf6ff12bfd93bf3807ca125e6c72256dd60ba0be7ce3ef53c0c1d5",
+    "days": 3582,
+    "denominator": 104472,
+    "pb_before": 103790,
+    "pb_after": 103790,
+    "factor_before_missing": 0,
+    "factor_after_missing": 0,
+    "previous_release_pb": 100053,
+    "previous_release_manifest_sha256": "5107824949a991e280decf75b4cf598ba03fd3c53d7dc7c6572566773e9024c2",
+    "pb_before_basis": "最初发布的输入；previous_release_pb 为本次修复前已签发结果"
+  },
+  "share-transfer-v36-seasonal10": {
+    "base_manifest_sha256": "543ecc07e03cdde00e2cfbf81ef3677caf4ae8d1e2634865c9164426aa16ad5f",
+    "days": 3582,
+    "denominator": 35640,
+    "pb_before": 15348,
+    "pb_after": 32733,
+    "factor_before_missing": 0,
+    "factor_after_missing": 0,
+    "previous_release_pb": 32496,
+    "previous_release_manifest_sha256": "92aca69bad7422b40f36c57d2a2c733f9d1270f9f2da10270934c3b80ed0ea4b",
+    "pb_before_basis": "最初发布的输入；previous_release_pb 为本次修复前已签发结果"
+  },
+  "发布窗5562": {
+    "base_manifest_sha256": "e0db30ef64683ebf6c13f918400437d2f977a2859b38802748a05e5f3733fe3c",
+    "days": 3582,
+    "denominator": 13141036,
+    "pb_before": 1249871,
+    "pb_after": 12877795,
+    "factor_before_missing": 0,
+    "factor_after_missing": 0,
+    "previous_release_pb": 12753897,
+    "previous_release_manifest_sha256": "c389ae28f50c86e8ea60ff429e5051a26517849f2b465323f947ab016321ef7e",
+    "pb_before_basis": "最初发布的输入；previous_release_pb 为本次修复前已签发结果"
+  },
+  "指标39": {
+    "base_manifest_sha256": "9e714c0b4f249df9ff3edb9e7fc00f848acd204efbcfde995ed07b2dba542ced",
+    "days": 3582,
+    "denominator": 136542,
+    "pb_before": 115568,
+    "pb_after": 132953,
+    "factor_before_missing": 0,
+    "factor_after_missing": 0,
+    "previous_release_pb": 128979,
+    "previous_release_manifest_sha256": "321a681be16cff8c38420b0a8aa11f49736c90adeebee0756dc17c90a19096c6",
+    "pb_before_basis": "最初发布的输入；previous_release_pb 为本次修复前已签发结果"
+  },
+  "日常至1126": {
+    "base_manifest_sha256": "0e344f21cb08f01d6a6dfb6db87f27cdbbe10e6c4580c5020f8385d030b3825a",
+    "days": 3582,
+    "denominator": 13141036,
+    "pb_before": 1249871,
+    "pb_after": 12877795,
+    "factor_before_missing": 0,
+    "factor_after_missing": 0,
+    "previous_release_pb": 12753897,
+    "previous_release_manifest_sha256": "0711ecede9edd16aa1cf9064771cb5e66d1d9d9d368b64693e3cedd01c117c98",
+    "pb_before_basis": "最初发布的输入；previous_release_pb 为本次修复前已签发结果"
+  },
+  "样本300": {
+    "base_manifest_sha256": "0372e7ecfa2bc37f12e0d342787a573e27a1177f2a82bebaea01bc41a184b8f9",
+    "days": 3582,
+    "denominator": 727132,
+    "pb_before": 174961,
+    "pb_after": 714360,
+    "factor_before_missing": 0,
+    "factor_after_missing": 0,
+    "previous_release_pb": 705651,
+    "previous_release_manifest_sha256": "48b7174b6f255f4880ea3c61128aaa3b7730110ab77a80ea550515a42ffebc93",
+    "pb_before_basis": "最初发布的输入；previous_release_pb 为本次修复前已签发结果"
+  }
+}

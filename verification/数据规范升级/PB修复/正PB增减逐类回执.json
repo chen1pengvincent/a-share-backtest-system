@@ -1,0 +1,115 @@
+{
+  "share-transfer-v35-scope30": {
+    "previous": "7df07cd67d3957eb839820c0e55c06efec9776a2bf1ddd18ea5d742f10f72ad6",
+    "current": "24280227e7a044d9fe9a68133dcc2dc8fe482cd8a0ea704798439bbe0edfdb56",
+    "gross_gain": 3738,
+    "gross_loss": 0,
+    "net": 3738,
+    "evidence": {
+      "gained": {
+        "verified_zero_other_equity_supplement": 3738
+      },
+      "lost": {}
+    }
+  },
+  "share-transfer-v36-scope30": {
+    "previous": "5107824949a991e280decf75b4cf598ba03fd3c53d7dc7c6572566773e9024c2",
+    "current": "6094c0d87abf6ff12bfd93bf3807ca125e6c72256dd60ba0be7ce3ef53c0c1d5",
+    "gross_gain": 3738,
+    "gross_loss": 0,
+    "net": 3738,
+    "evidence": {
+      "gained": {
+        "verified_zero_other_equity_supplement": 3738
+      },
+      "lost": {}
+    }
+  },
+  "share-transfer-v36-seasonal10": {
+    "previous": "92aca69bad7422b40f36c57d2a2c733f9d1270f9f2da10270934c3b80ed0ea4b",
+    "current": "543ecc07e03cdde00e2cfbf81ef3677caf4ae8d1e2634865c9164426aa16ad5f",
+    "gross_gain": 237,
+    "gross_loss": 0,
+    "net": 237,
+    "evidence": {
+      "gained": {
+        "share_lag_bps_reconciled": 237
+      },
+      "lost": {}
+    }
+  },
+  "发布窗5562": {
+    "previous": "c389ae28f50c86e8ea60ff429e5051a26517849f2b465323f947ab016321ef7e",
+    "current": "e0db30ef64683ebf6c13f918400437d2f977a2859b38802748a05e5f3733fe3c",
+    "gross_gain": 125057,
+    "gross_loss": 1159,
+    "net": 123898,
+    "evidence": {
+      "gained": {
+        "share_lag_bps_reconciled": 109667,
+        "verified_zero_other_equity_supplement": 3738,
+        "components_reconcile": 4201,
+        "share_lag": 1636,
+        "unit_rounding": 1372,
+        "par_value": 4334,
+        "components_bps_reconciled": 109
+      },
+      "lost": {
+        "period_share_capital_conflict": 1159
+      }
+    }
+  },
+  "指标39": {
+    "previous": "321a681be16cff8c38420b0a8aa11f49736c90adeebee0756dc17c90a19096c6",
+    "current": "9e714c0b4f249df9ff3edb9e7fc00f848acd204efbcfde995ed07b2dba542ced",
+    "gross_gain": 3975,
+    "gross_loss": 0,
+    "net": 3975,
+    "evidence": {
+      "gained": {
+        "share_lag_bps_reconciled": 237,
+        "verified_zero_other_equity_supplement": 3738
+      },
+      "lost": {}
+    }
+  },
+  "日常至1126": {
+    "previous": "0711ecede9edd16aa1cf9064771cb5e66d1d9d9d368b64693e3cedd01c117c98",
+    "current": "0e344f21cb08f01d6a6dfb6db87f27cdbbe10e6c4580c5020f8385d030b3825a",
+    "gross_gain": 125583,
+    "gross_loss": 1481,
+    "net": 124102,
+    "evidence": {
+      "gained": {
+        "share_lag_bps_reconciled": 110115,
+        "verified_zero_other_equity_supplement": 3748,
+        "components_reconcile": 4228,
+        "share_lag": 1636,
+        "unit_rounding": 1413,
+        "par_value": 4334,
+        "components_bps_reconciled": 109
+      },
+      "lost": {
+        "period_share_capital_conflict": 1481
+      }
+    }
+  },
+  "样本300": {
+    "previous": "48b7174b6f255f4880ea3c61128aaa3b7730110ab77a80ea550515a42ffebc93",
+    "current": "0372e7ecfa2bc37f12e0d342787a573e27a1177f2a82bebaea01bc41a184b8f9",
+    "gross_gain": 8782,
+    "gross_loss": 73,
+    "net": 8709,
+    "evidence": {
+      "gained": {
+        "share_lag_bps_reconciled": 4801,
+        "verified_zero_other_equity_supplement": 3738,
+        "share_lag": 212,
+        "unit_rounding": 31
+      },
+      "lost": {
+        "period_share_capital_conflict": 73
+      }
+    }
+  }
+}

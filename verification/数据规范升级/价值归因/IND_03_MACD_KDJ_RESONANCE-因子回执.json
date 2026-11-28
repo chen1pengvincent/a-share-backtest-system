@@ -1,0 +1,110 @@
+{
+  "production_manifest": "ed71ad75a717ddd745f2048a094c0915478796746a97554b13a5e1747e20c3ca",
+  "counterfactual_manifest": "47550ea15c792c04493ea00315290918d985be7b077b3f0fb8414f96e04cfcb7",
+  "intervention": "7a108c4930f16fc37185126561fc6d27eb769065718b2b7be3a2dc61380dee21",
+  "source_sha256": "1d7b94937e731f68d1a391f02e92f3495e1c40868c5f9fd21572d09f47310927",
+  "comparison": {
+    "native_index_sha256": "2d604b0b4b954f045d6ac4621cb5dbb891db02aa9f8a3bad95c25587d71d9202",
+    "local_manifest_sha256": "47550ea15c792c04493ea00315290918d985be7b077b3f0fb8414f96e04cfcb7",
+    "full_exact": false,
+    "source_precision_pp": "0.01",
+    "jq_display_return_pct": "-25.1",
+    "local_return_pct": "-25.0999500",
+    "max_daily_rel_pct_display": "0.030159668835008870490833800",
+    "max_daily_rel_pct_interval": [
+      "0.022765910266834207997634700",
+      "0.037554520588452724181267100"
+    ],
+    "terminal_pp_display": "0.0000500",
+    "terminal_pp_interval": [
+      "-0.0049500",
+      "0.0050500"
+    ],
+    "exact_native_days": 36,
+    "max_daily_rel_pct_on_exact_native_dates": "0.000010448409756310885597700",
+    "holdings_dates": 176,
+    "holdings_first": "2012-01-04",
+    "holdings_last": "2012-09-20",
+    "holdings_equal_sets": 176,
+    "holdings_equal_quantities": 176,
+    "holdings_mean_jaccard": 1.0,
+    "signal_dates": 7,
+    "signal_order_equal": 7,
+    "signal_mean_jaccard": 1.0,
+    "score_errors": {
+      "n": 172,
+      "mean_abs": 0.0,
+      "max_abs": 0.0
+    },
+    "indicator_errors": {
+      "daily_j": {
+        "n": 172,
+        "mean_abs": 0.0,
+        "max_abs": 0.0,
+        "worst": {
+          "date": "2012-01-06",
+          "security_id": "CN_A_SH_600000_19991110",
+          "code": "600000.SH",
+          "local": 84.8747781223281,
+          "native": 84.8747781223281,
+          "absolute_error": 0.0
+        }
+      },
+      "weekly_j": {
+        "n": 172,
+        "mean_abs": 4.601040995228602e-11,
+        "max_abs": 2.0972592551515845e-09,
+        "worst": {
+          "date": "2012-02-10",
+          "security_id": "VENDOR_IDENTITY_SSE_600316_20001215",
+          "code": "600316.SH",
+          "local": 54.92340925138478,
+          "native": 54.92340925348204,
+          "absolute_error": 2.0972592551515845e-09
+        }
+      },
+      "weekly_dif": {
+        "n": 172,
+        "mean_abs": 0.0,
+        "max_abs": 0.0,
+        "worst": {
+          "date": "2012-01-06",
+          "security_id": "CN_A_SH_600000_19991110",
+          "code": "600000.SH",
+          "local": -0.2952574700519828,
+          "native": -0.2952574700519828,
+          "absolute_error": 0.0
+        }
+      },
+      "weekly_dea": {
+        "n": 172,
+        "mean_abs": 0.0,
+        "max_abs": 0.0,
+        "worst": {
+          "date": "2012-01-06",
+          "security_id": "CN_A_SH_600000_19991110",
+          "code": "600000.SH",
+          "local": -0.302372113517181,
+          "native": -0.302372113517181,
+          "absolute_error": 0.0
+        }
+      }
+    },
+    "pnl_constrained": {
+      "assumption": "页面逐日盈亏显示至分，误差每股票账户日最多半分。已披露的精确日另行核验。",
+      "sha256": "a20201d71d36f3c0b23362bb1cab9456848d7d3d8077f93bd0ca413e55dda9e9",
+      "max_daily_rel_pct_interval": [
+        "0.0264371600369304552987028600",
+        "0.0275138506781392010862846900"
+      ],
+      "terminal_pp_interval": [
+        "-0.0006150006100",
+        "-0.0000599998600"
+      ],
+      "native_return_pct_interval": [
+        "-25.0998900001400",
+        "-25.0993349993900"
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "688339_20230629.pdf": {
+    "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2023-06-29/688339_20230629_CLEH.pdf",
+    "error": "not PDF"
+  },
+  "688339_20240712.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2024-07-12/1220614824.PDF",
+    "sha256": "9fec1196a420a44bcf9fa90cc2f0d2009de4c0db610d166c39e241fddc6b8d46",
+    "bytes": 367247,
+    "acquired_at": "2026-11-06T15:04:05.645989+00:00"
+  },
+  "002943_20260602.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-06-02/1225344459.PDF",
+    "sha256": "9b3d016d7919be3c8ece163ce7b3302391dab822b9910e41585b17d3f3ae9439",
+    "bytes": 124433,
+    "acquired_at": "2026-11-06T15:04:05.709482+00:00"
+  },
+  "688339_20230428.pdf": {
+    "url": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2023-04-28/688339_20230428_8SE0.pdf",
+    "sha256": "8fb68363faa658f86004fbdc4af8645cec2c78a3505334a9a5088668c95c0bdb",
+    "bytes": 819523,
+    "acquired_at": "2026-11-06T15:04:05.994454+00:00"
+  },
+  "688339_20240427.pdf": {
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202404261631405027_1.pdf",
+    "sha256": "03be65449d41356e8a500b6ae7eeaaa90f3871b4fe623d5e0dd026a3ab1f3b0d",
+    "bytes": 319356,
+    "acquired_at": "2026-11-06T15:04:06.228703+00:00"
+  },
+  "688339_20230629.html": {
+    "url": "https://epaper.cs.com.cn/zgzqb/html/2023-06/29/nw.D110000zgzqb_20230629_7-B007.htm",
+    "sha256": "5e99a5b6f45b1c0386e0c416caa28bde955c99d3a9024c876dc6e1b883526c0a",
+    "bytes": 87747,
+    "acquired_at": "2026-11-06T15:04:34.285587+00:00"
+  },
+  "688339_20230629_publication.pdf": {
+    "url": "https://epaper.cs.com.cn/zgzqb/images/2023-06/29/B007/zqB00729.pdf",
+    "sha256": "f608b3d7d6527866d6181923551928a50b5dd2bc5a1432f60a176479aa21bf2a",
+    "bytes": 469988,
+    "acquired_at": "2026-11-06T15:10:31.228192+00:00"
+  }
+}

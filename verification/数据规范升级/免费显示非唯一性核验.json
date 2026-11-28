@@ -1,0 +1,71 @@
+{
+  "purpose": "对公开数值能否唯一反推的数学检验。两条示例续序均为构造值，两种续序共同使用全部已披露持仓与信号之后的同一个锚点。计算逐日复验每个展示收益与盈亏。",
+  "cases": {
+    "IND_01_KDJ_DAILY": {
+      "cutoff": "2012-09-10",
+      "common_anchor_yuan": "90504.64000000",
+      "suffix_dates": 3415,
+      "prefix_max_upper_bound_pct": "1.560651142862464032275995700",
+      "two_compatible_numeric_continuations": [
+        {
+          "path_sha256": "5f51cbcc9dc4ee8cfeb06fac8e9201ae2cfaed0a4de7e6c152a56132cd1af3b3",
+          "max_daily_rel_pct": "2.176531570431739050658450200",
+          "terminal_native_equity_yuan": "8909.182499700",
+          "terminal_pp": "-0.0026924997"
+        },
+        {
+          "path_sha256": "3c89df50bfb228ca3bd22cea96da5c24459f2a2fb05e64420be38f0f399eafea",
+          "max_daily_rel_pct": "2.176239942723049576906718000",
+          "terminal_native_equity_yuan": "8909.467498900",
+          "terminal_pp": "-0.0029774989"
+        }
+      ],
+      "verified_chart_days": 3582,
+      "source_bounds_sha256": "08d14fc00a97b2aa2f6c23c8b51fcfdeaa4cf29f0844e37098b0dd4833aa19b2"
+    },
+    "IND_02_KDJ_WEEKLY": {
+      "cutoff": "2012-11-30",
+      "common_anchor_yuan": "81664.89339999999",
+      "suffix_dates": 3361,
+      "prefix_max_upper_bound_pct": "0.000051608671043224573895400",
+      "two_compatible_numeric_continuations": [
+        {
+          "path_sha256": "6636661825436f48bcfe80bcb1acd950c1bc1c06fd83afa05ac5130e7e5ac7a2",
+          "max_daily_rel_pct": "1.386583919291343258539163500",
+          "terminal_native_equity_yuan": "107930.467505300",
+          "terminal_pp": "0.0133524947"
+        },
+        {
+          "path_sha256": "8aa5f03cffcbed5d3ef1c43dbdc68592e69132bc1730f63d623677342bb9416f",
+          "max_daily_rel_pct": "1.386472768307890229543788700",
+          "terminal_native_equity_yuan": "107931.102499700",
+          "terminal_pp": "0.0127175003"
+        }
+      ],
+      "verified_chart_days": 3582,
+      "source_bounds_sha256": "ae997689b0efa7f9bfb9ad0d10ac121396315fd2088bc6ba9249811c4da30d8d"
+    },
+    "IND_03_MACD_KDJ_RESONANCE": {
+      "cutoff": "2012-09-20",
+      "common_anchor_yuan": "93144.63000000",
+      "suffix_dates": 3407,
+      "prefix_max_upper_bound_pct": "0.0001137037786638611939477400",
+      "two_compatible_numeric_continuations": [
+        {
+          "path_sha256": "c9710f8456d0cd8d8560b6056d2ec6dd97ca6df640c0c6436fc1066654d6c1d9",
+          "max_daily_rel_pct": "1.456786929818648698202038300",
+          "terminal_native_equity_yuan": "74900.248748975",
+          "terminal_pp": "0.813561251025"
+        },
+        {
+          "path_sha256": "b4d67f1113d7dc6428ca9756232574b9b3adc5beeef2483a7285a1cb39de0e31",
+          "max_daily_rel_pct": "1.456578401011759430060976300",
+          "terminal_native_equity_yuan": "74900.526246325",
+          "terminal_pp": "0.813283753675"
+        }
+      ],
+      "verified_chart_days": 3582,
+      "source_bounds_sha256": "a20201d71d36f3c0b23362bb1cab9456848d7d3d8077f93bd0ca413e55dda9e9"
+    }
+  }
+}

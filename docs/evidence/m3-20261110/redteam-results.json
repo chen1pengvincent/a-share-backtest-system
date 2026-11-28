@@ -1,0 +1,61 @@
+{
+ "cases": [
+  {
+   "case": "index_record_removed",
+   "expected_status": [
+    "MISSING"
+   ],
+   "observed": {
+    "blocking_units": 34,
+    "kinds": [
+     "evidence_field_scope_missing",
+     "evidence_not_indexed"
+    ],
+    "passed": false,
+    "status": "MISSING"
+   },
+   "ok": true,
+   "removed": 19
+  },
+  {
+   "case": "forged_claim_value",
+   "changed": 4,
+   "expected_status": [
+    "CONFLICT"
+   ],
+   "observed": {
+    "blocking_units": 4,
+    "kinds": [
+     "evidence_claim_value_mismatch"
+    ],
+    "passed": false,
+    "status": "CONFLICT"
+   },
+   "ok": true
+  },
+  {
+   "case": "original_byte_flipped",
+   "expected_status": [
+    "CONFLICT",
+    "ERROR",
+    "INVALID",
+    "MISSING"
+   ],
+   "file": "original.pdf",
+   "observed": {
+    "blocking_units": 39,
+    "kinds": [
+     "evidence_field_scope_missing",
+     "evidence_index",
+     "evidence_not_indexed"
+    ],
+    "passed": false,
+    "status": "CONFLICT"
+   },
+   "ok": true
+  }
+ ],
+ "note": "在真实 r020 的临时副本上制造错误；原始数据与证据库未被修改",
+ "passed": true,
+ "schema": "m3-redteam-v1"
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "code": "002943.SZ",
+    "issue": {
+      "security_id": "VENDOR_IDENTITY_SZSE_002943_20181129",
+      "code": "corporate_terms_unknown",
+      "dates": {
+        "ann_date": "20260529",
+        "div_listdate": "20260608",
+        "ex_date": "20260608",
+        "imp_ann_date": "20260602",
+        "pay_date": null,
+        "record_date": "20260605"
+      },
+      "missing_fields": [
+        "cash_div_tax"
+      ]
+    }
+  },
+  {
+    "code": "688339.SH",
+    "issue": {
+      "security_id": "VENDOR_IDENTITY_SSE_688339_20200810",
+      "code": "corporate_terms_unknown",
+      "dates": {
+        "ann_date": "20240629",
+        "div_listdate": "20240722",
+        "ex_date": "20240722",
+        "imp_ann_date": "20240712",
+        "pay_date": null,
+        "record_date": "20240719"
+      },
+      "missing_fields": [
+        "cash_div_tax"
+      ]
+    }
+  },
+  {
+    "code": "688339.SH",
+    "issue": {
+      "security_id": "VENDOR_IDENTITY_SSE_688339_20200810",
+      "code": "corporate_terms_unknown",
+      "dates": {
+        "ann_date": "20230617",
+        "div_listdate": "20230705",
+        "ex_date": "20230705",
+        "imp_ann_date": "20230629",
+        "pay_date": null,
+        "record_date": "20230704"
+      },
+      "missing_fields": [
+        "cash_div_tax"
+      ]
+    }
+  }
+]

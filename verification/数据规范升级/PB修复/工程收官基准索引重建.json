@@ -1,0 +1,12 @@
+{
+  "non_incremental_script_sha256": {
+    "build_precision_runtime.py": "e2ffabb1a5bcbe63c529063e6fd8af24b08c0af34d0df94ecec95ed8b5b36098",
+    "precision_equity.py": "28002a4c170f2ef2355960438a48f9d4055c39fd9d52ebbfb2c3ea12133cbdcc"
+  },
+  "baseline_manifest": "6df5b05e1a67e67990744695c3413730ecb6039152a9fe568e1d4601608feea1",
+  "exact_files": {
+    "balance_index.json": "0d812327ce99d40492b3dd595f515b9f92a661384ebf560ba724b9c0ce935f85",
+    "balances.json.gz": "56513e5cbdfedf960b831eb13dd25b760362f4879459b12442d9928560b4c053",
+    "权益负控.json": "934cf7605fd61e3b8d63b2167ccd7e0eab4314dc931ee3c5530b2978d1281185"
+  }
+}

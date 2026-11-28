@@ -1,0 +1,14 @@
+{
+  "rows": 787640,
+  "changed": {
+    "adj_factor": 673798,
+    "equity_published_date": 14060,
+    "equity_report_period": 14267,
+    "financial_pb_observed": 19086,
+    "other_equity_instruments": 596808,
+    "parent_equity": 14273,
+    "pb_financial": 581144
+  },
+  "old_only": [],
+  "new_only": []
+}

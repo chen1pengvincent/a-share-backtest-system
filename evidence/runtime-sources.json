@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://www.python.org/ftp/python/3.14.8/python-3.14.8-macos11.pkg",
+    "file": "python-3.14.8-macos11.pkg",
+    "algorithm": "sha256",
+    "digest": "507fc086c5c006ff875d344a75b4e67b8fb3c401f1bc4908c6250adb673d4907",
+    "bytes": 75240265
+  },
+  {
+    "url": "https://www.python.org/ftp/python/3.14.8/Python-3.14.8.tar.xz",
+    "file": "Python-3.14.8.tar.xz",
+    "algorithm": "sha256",
+    "digest": "c2215904f02b175596dc49351585104f4bc20341e1c47378b26a2c274360ce73",
+    "bytes": 24130644
+  },
+  {
+    "url": "https://www.sqlite.org/2026/sqlite-amalgamation-3530400.zip",
+    "file": "sqlite-amalgamation-3530400.zip",
+    "algorithm": "sha3_256",
+    "digest": "628a44cfe82c66aed1ccbbe85a562d2e33ebe64b3288981ed76285612227934e",
+    "bytes": 2946650
+  }
+]

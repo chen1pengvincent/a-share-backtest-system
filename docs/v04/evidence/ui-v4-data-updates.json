@@ -1,0 +1,96 @@
+{
+  "configs": [
+    {
+      "automatic_adoption": false,
+      "definition": {
+        "history_sessions": 80,
+        "max_requests": 20,
+        "name": "UI 单券资料更新验证",
+        "refresh_time": "20:30",
+        "security_map": {
+          "CN_A_SZ_SDB_1991": "000001.SZ"
+        },
+        "seed_dataset_id": "v04-dataset-ea8a518c2d0984bd652a2b177bed8461894f72e54872f47a1fd8671587e1e67d",
+        "source_family": "ui-single-sz-000001"
+      },
+      "enabled": false,
+      "schema_version": "v04-update-config-1",
+      "id": "v04-update-config-e8e6d12462f82fca09bfc5294ce62edfe7efd7c25e5bbb846cce982376bb910b",
+      "kind": "v04_update_config",
+      "created_at": "2026-10-22T18:46:23.216256+00:00"
+    }
+  ],
+  "runs": [
+    {
+      "acquired_at": "2026-10-23T02:50:41.734531+08:00",
+      "automatic_adoption": false,
+      "config_id": "v04-update-config-e8e6d12462f82fca09bfc5294ce62edfe7efd7c25e5bbb846cce982376bb910b",
+      "coverage": {
+        "calendar_sessions": 80,
+        "daily_rows": 80,
+        "expected_daily_rows": 80,
+        "expected_history_sessions": 80,
+        "expected_securities": 1
+      },
+      "dataset_id": "v04-dataset-6efcd774660bf57d972e0ed281b34590e6265998e901088a75f22e0ad4b6531f",
+      "date": "2026-10-22",
+      "formal_signal_eligible": false,
+      "gaps": [
+        {
+          "code": "effective_rule_or_corporate_coverage_missing",
+          "security_id": "CN_A_SZ_SDB_1991"
+        },
+        {
+          "code": "field_missing",
+          "date": "2026-10-22",
+          "field": "rule",
+          "security_id": "CN_A_SZ_SDB_1991"
+        },
+        {
+          "code": "field_missing",
+          "date": "2026-10-22",
+          "field": "next_session",
+          "security_id": "CN_A_SZ_SDB_1991"
+        }
+      ],
+      "purpose": "signal",
+      "receipt_ids": [
+        "v04-update-receipt-93023e9d56800bc64c44aa0e551340c6455917b621d73f63c32f0444a32cad0d",
+        "v04-update-receipt-b85a99b4859df92eb42abd02a926f8d0dfe3407d17bd2f328a647a04e47043b2",
+        "v04-update-receipt-724c68cbc65c88b7095253a9ff4ca4e43a1cd06b91e4d86e0220cc557c6486b0",
+        "v04-update-receipt-f9e2d4c5a6323f6e1d0c25cd95cbf1c3b239ded1709270c32ac6f8f535b587f7",
+        "v04-update-receipt-9e1249d9f60e0e8f85bd621bc8210d8e8f4cc77f07251b45524e7e07e6256df2",
+        "v04-update-receipt-e229210510b1281cf421b1a1c28f845995b3950753d2aa438682ed7bd6a118bb",
+        "v04-update-receipt-35fe2b40e6d36ddf01e5465cad27c0715f84d5b0bc6a7b973573100d591eb05b",
+        "v04-update-receipt-179da41c4e7992c01aa4eb13863a6b53451fc24f25fb5e51cbd7487f8e3bdc99",
+        "v04-update-receipt-3c9042805e6fb1c7e56a2d3ddd1475341a802e4f0ce03ebc760e926df0bf294e",
+        "v04-update-receipt-9dcb1e6293cd2eee322de8d9119278afdecbe38f420adf50c86873ad68f341a3",
+        "v04-update-receipt-c6d65b2eccb9a05a5bdd4d2d09607fb8372cf746b41fe9dd51fc49db3fcfb65e"
+      ],
+      "request_count": 11,
+      "request_limit": 20,
+      "run_nonce": "f1828a9a9e3c49df962616ce7c7c02c3",
+      "schema_version": "v04-update-run-1",
+      "session_id": "v04-update-session-7c5c6b30d3c4eb828e40ba444befd70b52c618d916c5b7ac47dd5649fa5ad643",
+      "source_refs": [
+        "15964a7ae5025dca3aca751c55b5aaa6e21fa353094a064f186914b74e935572",
+        "1e40ba4f84c8e33b9b6914e5b478e6978f7e28b4e0c810d914c4920904c494a2",
+        "2e3fcaf143b98c92605d356e9580416deba82eb202024044c13c371341eaa64c",
+        "40d69ba4b0b8f04e2cafd811f7f76e77c97e050391f85dbcc77c6dbd74c8f9d7",
+        "62f492585645b64e7b6430247aff1a6fb44f3816897d7fb3c97b9d577f2830a1",
+        "83dfc8cf660fa077cdeced33809b472fb5a1b7658ea4b0626d9d8809d23043ee",
+        "bea08623671c60156a024eea7d5887c257d65765a2563d19e5fcdf9b3bc46102",
+        "c8ffae5b81f8b49c19046d76676a292536c9ce7a77350664f57c4f5972699d29",
+        "ec5825e243125435e69bef662996a2f470c9261805b33886250cd44533171b7f",
+        "f1719d7ead98cccad053154138f1dd2599fb720746cf2edd0d653e55ef3de74c",
+        "f322d8ca60ea589b4647aad492deef1df0d2067aee3c5a58bd71545dfd41f91a"
+      ],
+      "status": "partial",
+      "task_id": "task-63e3d3e4358c454f8440fe65c912f6e1",
+      "validated_at": "2026-10-23T02:50:41.753092+08:00",
+      "id": "v04-update-run-57eb38aed31bcfdccf24e793164e8fc0f736d71cf352f293cf2f52f17c7f13e4",
+      "kind": "v04_update_run",
+      "created_at": "2026-10-22T18:50:41.753215+00:00"
+    }
+  ]
+}

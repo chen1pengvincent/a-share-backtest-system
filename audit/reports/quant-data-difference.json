@@ -1,0 +1,4135 @@
+{
+  "windows": {
+    "warmup_start": "2022-06-01",
+    "evaluation_start": "2023-06-01",
+    "evaluation_end": "2026-09-29",
+    "data_end": "2026-09-30"
+  },
+  "rows": {
+    "tushare_subset": 283730,
+    "jq_subset": 314092,
+    "matched": 283730,
+    "tushare_only": 0,
+    "jq_only": 30362,
+    "focus_matched": 219927,
+    "focus_live_both": 219431
+  },
+  "fields": {
+    "open": {
+      "comparable_focus": 219927,
+      "different_focus": 486,
+      "different_live": 0,
+      "max_abs_focus": 144.0,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-01",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-01",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-01",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-02",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-02",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "603880.SH",
+          "tushare": 0.0,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-05",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-05",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-05",
+          "code": "603880.SH",
+          "tushare": 0.0,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-06",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        }
+      ]
+    },
+    "high": {
+      "comparable_focus": 219927,
+      "different_focus": 486,
+      "different_live": 0,
+      "max_abs_focus": 144.0,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-01",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-01",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-01",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-02",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-02",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "603880.SH",
+          "tushare": 0.0,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-05",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-05",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-05",
+          "code": "603880.SH",
+          "tushare": 0.0,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-06",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        }
+      ]
+    },
+    "low": {
+      "comparable_focus": 219927,
+      "different_focus": 486,
+      "different_live": 0,
+      "max_abs_focus": 144.0,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-01",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-01",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-01",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-02",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-02",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "603880.SH",
+          "tushare": 0.0,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-05",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-05",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-05",
+          "code": "603880.SH",
+          "tushare": 0.0,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-06",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        }
+      ]
+    },
+    "close": {
+      "comparable_focus": 219927,
+      "different_focus": 486,
+      "different_live": 0,
+      "max_abs_focus": 144.0,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-01",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-01",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-01",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-02",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-02",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "603880.SH",
+          "tushare": 0.0,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-05",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-05",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-05",
+          "code": "603880.SH",
+          "tushare": 0.0,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-06",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        }
+      ]
+    },
+    "limit_up": {
+      "comparable_focus": 219927,
+      "different_focus": 593,
+      "different_live": 97,
+      "max_abs_focus": 131006.54079999999,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-01",
+          "code": "000038.SZ",
+          "tushare": 3.6,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000667.SZ",
+          "tushare": 0.61,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-01",
+          "code": "002564.SZ",
+          "tushare": 4.13,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-01",
+          "code": "301353.SZ",
+          "tushare": 141006.5408,
+          "jq": 10000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "600122.SH",
+          "tushare": 0.4,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000038.SZ",
+          "tushare": 3.6,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000667.SZ",
+          "tushare": 0.61,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-02",
+          "code": "002564.SZ",
+          "tushare": 4.13,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-02",
+          "code": "301353.SZ",
+          "tushare": 141006.5408,
+          "jq": 10000.0
+        },
+        {
+          "date": "2023-06-02",
+          "code": "600122.SH",
+          "tushare": 0.4,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "603880.SH",
+          "tushare": 4.8,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000038.SZ",
+          "tushare": 3.6,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000667.SZ",
+          "tushare": 0.61,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-05",
+          "code": "002564.SZ",
+          "tushare": 4.13,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-05",
+          "code": "301353.SZ",
+          "tushare": 141006.5408,
+          "jq": 10000.0
+        }
+      ]
+    },
+    "limit_down": {
+      "comparable_focus": 219927,
+      "different_focus": 496,
+      "different_live": 0,
+      "max_abs_focus": 28.799999999999997,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-01",
+          "code": "000038.SZ",
+          "tushare": 3.26,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000667.SZ",
+          "tushare": 0.55,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-01",
+          "code": "002564.SZ",
+          "tushare": 3.38,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-01",
+          "code": "600122.SH",
+          "tushare": 0.36,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000038.SZ",
+          "tushare": 3.26,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000667.SZ",
+          "tushare": 0.55,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-02",
+          "code": "002564.SZ",
+          "tushare": 3.38,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-02",
+          "code": "600122.SH",
+          "tushare": 0.36,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "603880.SH",
+          "tushare": 4.34,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000038.SZ",
+          "tushare": 3.26,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000667.SZ",
+          "tushare": 0.55,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-05",
+          "code": "002564.SZ",
+          "tushare": 3.38,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-05",
+          "code": "600122.SH",
+          "tushare": 0.36,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-05",
+          "code": "603880.SH",
+          "tushare": 4.34,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-06",
+          "code": "000038.SZ",
+          "tushare": 3.26,
+          "jq": 3.43
+        }
+      ]
+    },
+    "provider_reference_price": {
+      "comparable_focus": 219927,
+      "different_focus": 1549,
+      "different_live": 1072,
+      "max_abs_focus": 197.0,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-01",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-01",
+          "code": "002148.SZ",
+          "tushare": 6.08,
+          "jq": 6.09
+        },
+        {
+          "date": "2023-06-01",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-01",
+          "code": "300991.SZ",
+          "tushare": 16.98,
+          "jq": 17.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000667.SZ",
+          "tushare": 0.0,
+          "jq": 0.58
+        },
+        {
+          "date": "2023-06-02",
+          "code": "002564.SZ",
+          "tushare": 0.0,
+          "jq": 3.75
+        },
+        {
+          "date": "2023-06-02",
+          "code": "002582.SZ",
+          "tushare": 8.0,
+          "jq": 8.1
+        },
+        {
+          "date": "2023-06-02",
+          "code": "300088.SZ",
+          "tushare": 6.29,
+          "jq": 6.39
+        },
+        {
+          "date": "2023-06-02",
+          "code": "300707.SZ",
+          "tushare": 14.05,
+          "jq": 14.11
+        },
+        {
+          "date": "2023-06-02",
+          "code": "600122.SH",
+          "tushare": 0.0,
+          "jq": 0.38
+        },
+        {
+          "date": "2023-06-02",
+          "code": "603880.SH",
+          "tushare": 0.0,
+          "jq": 4.57
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 3.43
+        }
+      ]
+    },
+    "st": {
+      "comparable_focus": 219927,
+      "different_focus": 88,
+      "different_live": 72,
+      "max_abs_focus": 1.0,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-02",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-05",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-06",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-07",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-08",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-09",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-12",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-13",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-14",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-15",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-16",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-19",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-19",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-20",
+          "code": "000038.SZ",
+          "tushare": 0.0,
+          "jq": 1.0
+        },
+        {
+          "date": "2023-06-20",
+          "code": "600532.SH",
+          "tushare": 0.0,
+          "jq": 1.0
+        }
+      ]
+    },
+    "suspended": {
+      "comparable_focus": 219927,
+      "different_focus": 10,
+      "different_live": 0,
+      "max_abs_focus": 1.0,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-19",
+          "code": "600122.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-20",
+          "code": "600122.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-21",
+          "code": "600122.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-21",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-26",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-27",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2024-06-27",
+          "code": "600647.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2024-06-28",
+          "code": "600647.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2024-07-01",
+          "code": "600647.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2024-07-02",
+          "code": "600647.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        }
+      ]
+    },
+    "delisting": {
+      "comparable_focus": 219927,
+      "different_focus": 89,
+      "different_live": 73,
+      "max_abs_focus": 1.0,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-01",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-02",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-05",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-06",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-07",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-08",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-09",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-12",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-13",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-14",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-15",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-16",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-19",
+          "code": "000038.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-19",
+          "code": "600532.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-20",
+          "code": "000038.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        }
+      ]
+    },
+    "corporate_action_pending": {
+      "comparable_focus": 219927,
+      "different_focus": 1604,
+      "different_live": 1604,
+      "max_abs_focus": 1.0,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-01",
+          "code": "000520.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "002148.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "300991.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000520.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-02",
+          "code": "002582.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-02",
+          "code": "300088.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-02",
+          "code": "300707.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000520.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-05",
+          "code": "600970.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-06",
+          "code": "000520.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-06",
+          "code": "301155.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-06",
+          "code": "603051.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-06",
+          "code": "603533.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-07",
+          "code": "000520.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-07",
+          "code": "002807.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        }
+      ]
+    },
+    "opening_blocked": {
+      "comparable_focus": 219927,
+      "different_focus": 499,
+      "different_live": 3,
+      "max_abs_focus": 1.0,
+      "missing_t_only": 0,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-01",
+          "code": "000038.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000667.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "002564.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "600122.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000038.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-02",
+          "code": "000667.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-02",
+          "code": "002564.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-02",
+          "code": "600122.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-02",
+          "code": "603880.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000038.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-05",
+          "code": "000667.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-05",
+          "code": "002564.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-05",
+          "code": "600122.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-05",
+          "code": "603880.SH",
+          "tushare": 1.0,
+          "jq": 0.0
+        },
+        {
+          "date": "2023-06-06",
+          "code": "000038.SZ",
+          "tushare": 1.0,
+          "jq": 0.0
+        }
+      ]
+    },
+    "circ_mv_yuan": {
+      "comparable_focus": 219431,
+      "different_focus": 214305,
+      "different_live": 214305,
+      "max_abs_focus": 13157894182.0,
+      "missing_t_only": 496,
+      "missing_j_only": 0,
+      "samples": [
+        {
+          "date": "2023-06-01",
+          "code": "000001.SZ",
+          "tushare": 224910289151.0,
+          "jq": 224910290000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000019.SZ",
+          "tushare": 3109136560.0,
+          "jq": 3109140000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000065.SZ",
+          "tushare": 13706671931.0,
+          "jq": 13706670000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000158.SZ",
+          "tushare": 10768148406.0,
+          "jq": 10768150000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000501.SZ",
+          "tushare": 7657689226.000001,
+          "jq": 7657690000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000520.SZ",
+          "tushare": 3096975372.0,
+          "jq": 3096980000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000538.SZ",
+          "tushare": 89485669401.99998,
+          "jq": 89485670000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000576.SZ",
+          "tushare": 4479403692.0,
+          "jq": 4479399999.999999
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000597.SZ",
+          "tushare": 7111003222.000001,
+          "jq": 7111000000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000617.SZ",
+          "tushare": 100883791050.0,
+          "jq": 100883790000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000637.SZ",
+          "tushare": 1188653379.0,
+          "jq": 1188650000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000709.SZ",
+          "tushare": 23874790567.0,
+          "jq": 23874790000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000729.SZ",
+          "tushare": 29110897369.0,
+          "jq": 29110900000.000004
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000758.SZ",
+          "tushare": 9314926615.0,
+          "jq": 9314930000.0
+        },
+        {
+          "date": "2023-06-01",
+          "code": "000785.SZ",
+          "tushare": 10508360145.0,
+          "jq": 10508360000.0
+        }
+      ],
+      "relative_quantiles_live": [
+        4.184133141462804e-07,
+        1.9704993183030687e-06,
+        0.007567462839754128,
+        0.6927843621295515
+      ]
+    }
+  },
+  "cap_50e8_gate_flips": {
+    "count": 222,
+    "samples": [
+      {
+        "date": "2023-06-19",
+        "code": "600491.SH",
+        "tushare": null,
+        "jq": 8275990000.0
+      },
+      {
+        "date": "2023-06-20",
+        "code": "600491.SH",
+        "tushare": null,
+        "jq": 8275990000.0
+      },
+      {
+        "date": "2023-06-21",
+        "code": "600491.SH",
+        "tushare": null,
+        "jq": 8275990000.0
+      },
+      {
+        "date": "2023-06-26",
+        "code": "600491.SH",
+        "tushare": null,
+        "jq": 8275990000.0
+      },
+      {
+        "date": "2023-06-27",
+        "code": "600491.SH",
+        "tushare": null,
+        "jq": 8275990000.0
+      },
+      {
+        "date": "2023-07-19",
+        "code": "601010.SH",
+        "tushare": 4959531217.0,
+        "jq": 5026560000.0
+      },
+      {
+        "date": "2023-08-08",
+        "code": "601010.SH",
+        "tushare": 4977764787.0,
+        "jq": 5045040000.0
+      },
+      {
+        "date": "2023-08-09",
+        "code": "601010.SH",
+        "tushare": 4977764787.0,
+        "jq": 5045040000.0
+      },
+      {
+        "date": "2023-08-10",
+        "code": "601010.SH",
+        "tushare": 4995998358.0,
+        "jq": 5063520000.0
+      },
+      {
+        "date": "2023-08-14",
+        "code": "300323.SZ",
+        "tushare": 6169744852.999999,
+        "jq": 4937710000.0
+      },
+      {
+        "date": "2023-08-14",
+        "code": "601010.SH",
+        "tushare": 4959531217.0,
+        "jq": 5026560000.0
+      },
+      {
+        "date": "2023-08-15",
+        "code": "300323.SZ",
+        "tushare": 6049674968.0,
+        "jq": 4841620000.000001
+      },
+      {
+        "date": "2023-08-15",
+        "code": "601010.SH",
+        "tushare": 4995998358.0,
+        "jq": 5063520000.0
+      },
+      {
+        "date": "2023-08-16",
+        "code": "300323.SZ",
+        "tushare": 5966549664.0,
+        "jq": 4775090000.0
+      },
+      {
+        "date": "2023-08-16",
+        "code": "601010.SH",
+        "tushare": 4959531217.0,
+        "jq": 5026560000.0
+      }
+    ],
+    "live_count": 140,
+    "live_samples": [
+      {
+        "date": "2023-07-19",
+        "code": "601010.SH",
+        "tushare": 4959531217.0,
+        "jq": 5026560000.0
+      },
+      {
+        "date": "2023-08-08",
+        "code": "601010.SH",
+        "tushare": 4977764787.0,
+        "jq": 5045040000.0
+      },
+      {
+        "date": "2023-08-09",
+        "code": "601010.SH",
+        "tushare": 4977764787.0,
+        "jq": 5045040000.0
+      },
+      {
+        "date": "2023-08-10",
+        "code": "601010.SH",
+        "tushare": 4995998358.0,
+        "jq": 5063520000.0
+      },
+      {
+        "date": "2023-08-14",
+        "code": "300323.SZ",
+        "tushare": 6169744852.999999,
+        "jq": 4937710000.0
+      },
+      {
+        "date": "2023-08-14",
+        "code": "601010.SH",
+        "tushare": 4959531217.0,
+        "jq": 5026560000.0
+      },
+      {
+        "date": "2023-08-15",
+        "code": "300323.SZ",
+        "tushare": 6049674968.0,
+        "jq": 4841620000.000001
+      },
+      {
+        "date": "2023-08-15",
+        "code": "601010.SH",
+        "tushare": 4995998358.0,
+        "jq": 5063520000.0
+      },
+      {
+        "date": "2023-08-16",
+        "code": "300323.SZ",
+        "tushare": 5966549664.0,
+        "jq": 4775090000.0
+      },
+      {
+        "date": "2023-08-16",
+        "code": "601010.SH",
+        "tushare": 4959531217.0,
+        "jq": 5026560000.0
+      },
+      {
+        "date": "2023-08-17",
+        "code": "300323.SZ",
+        "tushare": 6040438823.000001,
+        "jq": 4834220000.0
+      },
+      {
+        "date": "2023-08-17",
+        "code": "601010.SH",
+        "tushare": 4959531217.0,
+        "jq": 5026560000.0
+      },
+      {
+        "date": "2023-08-18",
+        "code": "300323.SZ",
+        "tushare": 6021966533.0,
+        "jq": 4819440000.0
+      },
+      {
+        "date": "2023-08-21",
+        "code": "300323.SZ",
+        "tushare": 5938841229.0,
+        "jq": 4752910000.0
+      },
+      {
+        "date": "2023-08-22",
+        "code": "300323.SZ",
+        "tushare": 5948077374.0,
+        "jq": 4760310000.0
+      }
+    ]
+  },
+  "signals": {
+    "known_comparable": 218276,
+    "entry_formula_flips": 19,
+    "trend_exit_flips": 69,
+    "funnel_hit_flips": 13,
+    "t_hits": 611,
+    "jq_hits": 612,
+    "first_entry_formula_flips": [
+      {
+        "date": "2023-08-14",
+        "code": "605339.SH",
+        "t_j": -13.022238592264841,
+        "jq_j": -12.99179846651478,
+        "t_bbi_over_ma60": 1.0091324824920127,
+        "jq_bbi_over_ma60": 1.0090461215932969,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-08-16",
+        "code": "600438.SH",
+        "t_j": -13.002634442780305,
+        "jq_j": -12.984870112479811,
+        "t_bbi_over_ma60": 1.0056778303679237,
+        "jq_bbi_over_ma60": 1.0056892616625421,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": true,
+        "jq_hit": false
+      },
+      {
+        "date": "2024-05-28",
+        "code": "000709.SZ",
+        "t_j": -12.79418644463638,
+        "jq_j": -13.68022619893268,
+        "t_bbi_over_ma60": 1.0031400320683985,
+        "jq_bbi_over_ma60": 1.0034191472244351,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": true
+      },
+      {
+        "date": "2024-07-01",
+        "code": "688450.SH",
+        "t_j": -12.993862138519397,
+        "jq_j": -13.021705551740077,
+        "t_bbi_over_ma60": 1.0223672329705231,
+        "jq_bbi_over_ma60": 1.0223756829077912,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2024-11-01",
+        "code": "300991.SZ",
+        "t_j": -13.009098104043076,
+        "jq_j": -12.968934155010786,
+        "t_bbi_over_ma60": 1.1856353576782126,
+        "jq_bbi_over_ma60": 1.1857723217077805,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2024-11-18",
+        "code": "002419.SZ",
+        "t_j": -13.009619402441615,
+        "jq_j": -12.614913576908151,
+        "t_bbi_over_ma60": 1.1300315205970888,
+        "jq_bbi_over_ma60": 1.130220902171892,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": true,
+        "jq_hit": false
+      },
+      {
+        "date": "2024-11-18",
+        "code": "002546.SZ",
+        "t_j": -13.53520912778886,
+        "jq_j": -12.87222053747817,
+        "t_bbi_over_ma60": 1.1808593198814639,
+        "jq_bbi_over_ma60": 1.1809795350200416,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2024-11-25",
+        "code": "600629.SH",
+        "t_j": -13.050982335898127,
+        "jq_j": -12.99905863061678,
+        "t_bbi_over_ma60": 1.3955209438343996,
+        "jq_bbi_over_ma60": 1.3956039153994053,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": true,
+        "jq_hit": false
+      },
+      {
+        "date": "2024-12-18",
+        "code": "002004.SZ",
+        "t_j": -13.778788136906911,
+        "jq_j": -12.768372678714456,
+        "t_bbi_over_ma60": 1.03338926779979,
+        "jq_bbi_over_ma60": 1.0332472759798361,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": true,
+        "jq_hit": false
+      },
+      {
+        "date": "2025-04-07",
+        "code": "603181.SH",
+        "t_j": -12.926627760690906,
+        "jq_j": -13.009362995407258,
+        "t_bbi_over_ma60": 1.0720586104470025,
+        "jq_bbi_over_ma60": 1.0720679890929925,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": true
+      },
+      {
+        "date": "2025-06-13",
+        "code": "000729.SZ",
+        "t_j": -13.008842146223856,
+        "jq_j": -12.97014904009255,
+        "t_bbi_over_ma60": 1.031299646389591,
+        "jq_bbi_over_ma60": 1.0311936542964024,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": true,
+        "jq_hit": false
+      },
+      {
+        "date": "2025-07-10",
+        "code": "002846.SZ",
+        "t_j": -12.999494346713703,
+        "jq_j": -13.00767336213623,
+        "t_bbi_over_ma60": 1.3330604645463346,
+        "jq_bbi_over_ma60": 1.3328998145471331,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2025-08-14",
+        "code": "300251.SZ",
+        "t_j": -12.958869767868748,
+        "jq_j": -13.015958687718204,
+        "t_bbi_over_ma60": 1.0333204010064583,
+        "jq_bbi_over_ma60": 1.033346304863008,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": true
+      },
+      {
+        "date": "2025-08-18",
+        "code": "603810.SH",
+        "t_j": -15.993465883433359,
+        "jq_j": -16.006112689204386,
+        "t_bbi_over_ma60": 1.0000358646978813,
+        "jq_bbi_over_ma60": 0.9999999999999907,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2025-08-29",
+        "code": "000501.SZ",
+        "t_j": -12.979899719517299,
+        "jq_j": -13.100287954716052,
+        "t_bbi_over_ma60": 1.148296925141168,
+        "jq_bbi_over_ma60": 1.1482747395833293,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": true
+      }
+    ],
+    "first_funnel_flips": [
+      {
+        "date": "2023-08-16",
+        "code": "600438.SH",
+        "t_j": -13.002634442780305,
+        "jq_j": -12.984870112479811,
+        "t_bbi_over_ma60": 1.0056778303679237,
+        "jq_bbi_over_ma60": 1.0056892616625421,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": true,
+        "jq_hit": false
+      },
+      {
+        "date": "2024-05-28",
+        "code": "000709.SZ",
+        "t_j": -12.79418644463638,
+        "jq_j": -13.68022619893268,
+        "t_bbi_over_ma60": 1.0031400320683985,
+        "jq_bbi_over_ma60": 1.0034191472244351,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": true
+      },
+      {
+        "date": "2024-11-18",
+        "code": "002419.SZ",
+        "t_j": -13.009619402441615,
+        "jq_j": -12.614913576908151,
+        "t_bbi_over_ma60": 1.1300315205970888,
+        "jq_bbi_over_ma60": 1.130220902171892,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": true,
+        "jq_hit": false
+      },
+      {
+        "date": "2024-11-25",
+        "code": "600629.SH",
+        "t_j": -13.050982335898127,
+        "jq_j": -12.99905863061678,
+        "t_bbi_over_ma60": 1.3955209438343996,
+        "jq_bbi_over_ma60": 1.3956039153994053,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": true,
+        "jq_hit": false
+      },
+      {
+        "date": "2024-12-18",
+        "code": "002004.SZ",
+        "t_j": -13.778788136906911,
+        "jq_j": -12.768372678714456,
+        "t_bbi_over_ma60": 1.03338926779979,
+        "jq_bbi_over_ma60": 1.0332472759798361,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": true,
+        "jq_hit": false
+      },
+      {
+        "date": "2025-04-07",
+        "code": "603181.SH",
+        "t_j": -12.926627760690906,
+        "jq_j": -13.009362995407258,
+        "t_bbi_over_ma60": 1.0720586104470025,
+        "jq_bbi_over_ma60": 1.0720679890929925,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": true
+      },
+      {
+        "date": "2025-06-13",
+        "code": "000729.SZ",
+        "t_j": -13.008842146223856,
+        "jq_j": -12.97014904009255,
+        "t_bbi_over_ma60": 1.031299646389591,
+        "jq_bbi_over_ma60": 1.0311936542964024,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": true,
+        "jq_hit": false
+      },
+      {
+        "date": "2025-08-14",
+        "code": "300251.SZ",
+        "t_j": -12.958869767868748,
+        "jq_j": -13.015958687718204,
+        "t_bbi_over_ma60": 1.0333204010064583,
+        "jq_bbi_over_ma60": 1.033346304863008,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": true
+      },
+      {
+        "date": "2025-08-29",
+        "code": "000501.SZ",
+        "t_j": -12.979899719517299,
+        "jq_j": -13.100287954716052,
+        "t_bbi_over_ma60": 1.148296925141168,
+        "jq_bbi_over_ma60": 1.1482747395833293,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": true
+      },
+      {
+        "date": "2025-09-04",
+        "code": "002130.SZ",
+        "t_j": -12.986970048490491,
+        "jq_j": -13.000808118587926,
+        "t_bbi_over_ma60": 1.0203191613312594,
+        "jq_bbi_over_ma60": 1.02030883434294,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": true
+      },
+      {
+        "date": "2025-11-03",
+        "code": "603071.SH",
+        "t_j": -13.309835738076089,
+        "jq_j": -12.720229539488344,
+        "t_bbi_over_ma60": 1.0261775068239611,
+        "jq_bbi_over_ma60": 1.0262584101669567,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": true,
+        "jq_hit": false
+      },
+      {
+        "date": "2025-11-24",
+        "code": "002004.SZ",
+        "t_j": -12.882454376669145,
+        "jq_j": -13.641996803087693,
+        "t_bbi_over_ma60": 1.033131205220747,
+        "jq_bbi_over_ma60": 1.0331182957017362,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": true
+      },
+      {
+        "date": "2026-07-17",
+        "code": "001248.SZ",
+        "t_j": -0.8480112298777662,
+        "jq_j": -15.070845225506908,
+        "t_bbi_over_ma60": null,
+        "jq_bbi_over_ma60": 3.914660422149971,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": true
+      }
+    ],
+    "first_trend_exit_flips": [
+      {
+        "date": "2023-06-06",
+        "code": "003041.SZ",
+        "t_j": 52.49986493065438,
+        "jq_j": 52.3408455960201,
+        "t_bbi_over_ma60": 0.9999669137109604,
+        "jq_bbi_over_ma60": 1.0000733618725437,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-06-15",
+        "code": "603386.SH",
+        "t_j": 80.27635262141936,
+        "jq_j": 80.17057851965117,
+        "t_bbi_over_ma60": 0.9998034292924212,
+        "jq_bbi_over_ma60": 1.0002110423269535,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-06-20",
+        "code": "000019.SZ",
+        "t_j": 35.91056455786287,
+        "jq_j": 36.24886910882174,
+        "t_bbi_over_ma60": 0.9999379130361448,
+        "jq_bbi_over_ma60": 1.0000425821836139,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-07-03",
+        "code": "603386.SH",
+        "t_j": 32.30989091559777,
+        "jq_j": 32.04377291240198,
+        "t_bbi_over_ma60": 0.9998378301289861,
+        "jq_bbi_over_ma60": 1.0000112666746823,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-07-07",
+        "code": "002923.SZ",
+        "t_j": 65.29009087395835,
+        "jq_j": 65.76672288209835,
+        "t_bbi_over_ma60": 0.9997876740312602,
+        "jq_bbi_over_ma60": 1.0000336008601858,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-07-17",
+        "code": "603976.SH",
+        "t_j": 3.790524544202796,
+        "jq_j": 3.6701251544670086,
+        "t_bbi_over_ma60": 0.9997750595575206,
+        "jq_bbi_over_ma60": 1.0000124549357838,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-07-21",
+        "code": "603071.SH",
+        "t_j": 31.279097563896144,
+        "jq_j": 32.79105038769785,
+        "t_bbi_over_ma60": 1.000031611811252,
+        "jq_bbi_over_ma60": 0.9999700742159441,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-07-24",
+        "code": "002787.SZ",
+        "t_j": 74.44483112109536,
+        "jq_j": 74.6214975346141,
+        "t_bbi_over_ma60": 0.9998242561135833,
+        "jq_bbi_over_ma60": 1.0000786786646783,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-07-24",
+        "code": "600512.SH",
+        "t_j": 84.98098966620748,
+        "jq_j": 85.0778986836788,
+        "t_bbi_over_ma60": 1.0000912075884711,
+        "jq_bbi_over_ma60": 0.9998284894598979,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-07-24",
+        "code": "601678.SH",
+        "t_j": 59.598454811732395,
+        "jq_j": 60.47065742367042,
+        "t_bbi_over_ma60": 0.9998912255016668,
+        "jq_bbi_over_ma60": 1.0000369358055634,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-08-18",
+        "code": "300070.SZ",
+        "t_j": 50.47046412983454,
+        "jq_j": 50.4889408495643,
+        "t_bbi_over_ma60": 1.0001909563091966,
+        "jq_bbi_over_ma60": 0.99978771035973,
+        "t_eligible": true,
+        "jq_eligible": true,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-09-07",
+        "code": "002148.SZ",
+        "t_j": 97.9601952622588,
+        "jq_j": 98.02407741191101,
+        "t_bbi_over_ma60": 0.9999999999999973,
+        "jq_bbi_over_ma60": 1.0000000000000036,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-09-20",
+        "code": "002184.SZ",
+        "t_j": 84.7978915708647,
+        "jq_j": 84.68339148536523,
+        "t_bbi_over_ma60": 1.0000050143689327,
+        "jq_bbi_over_ma60": 0.9999870619760112,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-11-01",
+        "code": "301028.SZ",
+        "t_j": 112.81397646824553,
+        "jq_j": 112.89300721360321,
+        "t_bbi_over_ma60": 1.0000557333715494,
+        "jq_bbi_over_ma60": 0.9999811819413621,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      },
+      {
+        "date": "2023-11-21",
+        "code": "600512.SH",
+        "t_j": 87.09081016460769,
+        "jq_j": 87.45678489986554,
+        "t_bbi_over_ma60": 0.999419935159881,
+        "jq_bbi_over_ma60": 1.0001220703125049,
+        "t_eligible": false,
+        "jq_eligible": false,
+        "t_hit": false,
+        "jq_hit": false
+      }
+    ]
+  },
+  "diagnostic_jq_factor_on_tushare": {
+    "purpose": "仅隔离因子影响，不能作为Tushare纯源交付数据",
+    "funnel_hit_flips_vs_jq": 1,
+    "entry_formula_flips_vs_jq": 0,
+    "trend_exit_flips_vs_jq": 0
+  },
+  "factor_noise": {
+    "paired_daily_intervals": 219066,
+    "t_factor_changes": 857,
+    "jq_derived_factor_changes": 140503,
+    "jq_changes_when_t_constant": 139655,
+    "export_qfq_close_on_cent_fraction": 1.0
+  },
+  "affine_close_factor": {
+    "formula": "各未来除权事件逐次 P <- (P-cash)/(1+bonus)",
+    "qfq_close_abs_error_live_quantiles": [
+      0.010000000000001563,
+      0.22875269355007433,
+      3.286200000000034,
+      42.52
+    ],
+    "qfq_close_within_half_cent_live": 94698,
+    "qfq_close_within_cent_live": 112191,
+    "funnel_hit_flips_vs_jq": 35,
+    "entry_formula_flips_vs_jq": 64,
+    "trend_exit_flips_vs_jq": 210,
+    "largest_errors": [
+      {
+        "date": "2023-06-01",
+        "code": "000001.SZ",
+        "constructed": 9.133,
+        "jq_export": 9.29,
+        "abs_error": 0.15700000000000003
+      },
+      {
+        "date": "2023-06-01",
+        "code": "000065.SZ",
+        "constructed": 14.6996368,
+        "jq_export": 14.56,
+        "abs_error": 0.1396367999999999
+      },
+      {
+        "date": "2023-06-01",
+        "code": "000538.SZ",
+        "constructed": 45.004999999999995,
+        "jq_export": 45.87,
+        "abs_error": 0.865000000000002
+      },
+      {
+        "date": "2023-06-01",
+        "code": "000858.SZ",
+        "constructed": 143.9653148,
+        "jq_export": 138.86,
+        "abs_error": 5.105314799999974
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002130.SZ",
+        "constructed": 6.4883598,
+        "jq_export": 6.77,
+        "abs_error": 0.2816402
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002275.SZ",
+        "constructed": 17.36,
+        "jq_export": 16.97,
+        "abs_error": 0.39000000000000057
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002311.SZ",
+        "constructed": 43.15,
+        "jq_export": 43.41,
+        "abs_error": 0.259999999999998
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002401.SZ",
+        "constructed": 25.242,
+        "jq_export": 25.05,
+        "abs_error": 0.19200000000000017
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002582.SZ",
+        "constructed": 5.3999999999999995,
+        "jq_export": 5.88,
+        "abs_error": 0.4800000000000004
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002690.SZ",
+        "constructed": 22.950000000000003,
+        "jq_export": 22.24,
+        "abs_error": 0.7100000000000044
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002709.SZ",
+        "constructed": 41.25,
+        "jq_export": 40.87,
+        "abs_error": 0.38000000000000256
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002768.SZ",
+        "constructed": 15.270270270270268,
+        "jq_export": 15.65,
+        "abs_error": 0.37972972972973196
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002826.SZ",
+        "constructed": 10.379999999999999,
+        "jq_export": 10.48,
+        "abs_error": 0.10000000000000142
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002865.SZ",
+        "constructed": 112.7538236,
+        "jq_export": 111.89,
+        "abs_error": 0.8638236000000035
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002884.SZ",
+        "constructed": 11.56,
+        "jq_export": 12.39,
+        "abs_error": 0.8300000000000001
+      }
+    ]
+  },
+  "multiplicative_ex_reference": {
+    "formula": "P * product((prev_close-cash)/(prev_close*(1+bonus)))",
+    "qfq_close_abs_error_live_quantiles": [
+      0.0016317016317017874,
+      0.009331476323120924,
+      0.4634338514248975,
+      42.52
+    ],
+    "qfq_close_within_half_cent_live": 181659,
+    "qfq_close_within_cent_live": 198674,
+    "funnel_hit_flips_vs_jq": 13,
+    "entry_formula_flips_vs_jq": 20,
+    "trend_exit_flips_vs_jq": 175,
+    "largest_errors": [
+      {
+        "date": "2023-06-01",
+        "code": "002768.SZ",
+        "constructed": 15.522129002109759,
+        "jq_export": 15.65,
+        "abs_error": 0.12787099789024126
+      },
+      {
+        "date": "2023-06-01",
+        "code": "002943.SZ",
+        "constructed": 22.71662763466042,
+        "jq_export": 17.51,
+        "abs_error": 5.206627634660418
+      },
+      {
+        "date": "2023-06-01",
+        "code": "300125.SZ",
+        "constructed": 6.587999999999999,
+        "jq_export": 13.03,
+        "abs_error": 6.442
+      },
+      {
+        "date": "2023-06-01",
+        "code": "300953.SZ",
+        "constructed": 36.432207349106086,
+        "jq_export": 36.71000000000001,
+        "abs_error": 0.2777926508939217
+      },
+      {
+        "date": "2023-06-01",
+        "code": "301068.SZ",
+        "constructed": 24.836881712570147,
+        "jq_export": 24.96,
+        "abs_error": 0.12311828742985398
+      },
+      {
+        "date": "2023-06-01",
+        "code": "301353.SZ",
+        "constructed": 23.230467797611137,
+        "jq_export": 23.52,
+        "abs_error": 0.28953220238886246
+      },
+      {
+        "date": "2023-06-01",
+        "code": "600323.SH",
+        "constructed": 17.159668023682904,
+        "jq_export": 17.0,
+        "abs_error": 0.15966802368290445
+      },
+      {
+        "date": "2023-06-01",
+        "code": "601222.SH",
+        "constructed": 6.8621795567740875,
+        "jq_export": 6.74,
+        "abs_error": 0.12217955677408732
+      },
+      {
+        "date": "2023-06-01",
+        "code": "688113.SH",
+        "constructed": 45.6622991215848,
+        "jq_export": 45.46,
+        "abs_error": 0.2022991215848009
+      },
+      {
+        "date": "2023-06-01",
+        "code": "688301.SH",
+        "constructed": 105.67327567096062,
+        "jq_export": 105.79,
+        "abs_error": 0.11672432903938557
+      },
+      {
+        "date": "2023-06-01",
+        "code": "688339.SH",
+        "constructed": 76.5,
+        "jq_export": 39.03,
+        "abs_error": 37.47
+      },
+      {
+        "date": "2023-06-01",
+        "code": "688409.SH",
+        "constructed": 72.712605895646,
+        "jq_export": 72.91,
+        "abs_error": 0.19739410435398952
+      },
+      {
+        "date": "2023-06-01",
+        "code": "688566.SH",
+        "constructed": 35.085765831179614,
+        "jq_export": 34.75,
+        "abs_error": 0.33576583117961434
+      },
+      {
+        "date": "2023-06-02",
+        "code": "000729.SZ",
+        "constructed": 11.190898130586659,
+        "jq_export": 11.09,
+        "abs_error": 0.10089813058665875
+      },
+      {
+        "date": "2023-06-02",
+        "code": "002768.SZ",
+        "constructed": 15.970136121016152,
+        "jq_export": 16.1,
+        "abs_error": 0.12986387898384955
+      }
+    ]
+  },
+  "affine_ohlc": {
+    "funnel_hit_flips_vs_jq": 14,
+    "entry_formula_flips_vs_jq": 20,
+    "trend_exit_flips_vs_jq": 210
+  },
+  "corporate_subset": {
+    "events": 968,
+    "securities_no_events": [
+      "000038.SZ",
+      "000520.SZ",
+      "000576.SZ",
+      "000667.SZ",
+      "000687.SZ",
+      "000805.SZ",
+      "000826.SZ",
+      "000909.SZ",
+      "000929.SZ",
+      "001248.SZ",
+      "002058.SZ",
+      "002076.SZ",
+      "002094.SZ",
+      "002220.SZ",
+      "002256.SZ",
+      "002329.SZ",
+      "002383.SZ",
+      "002437.SZ",
+      "002473.SZ",
+      "002491.SZ",
+      "002509.SZ",
+      "002528.SZ",
+      "002564.SZ",
+      "002618.SZ",
+      "300051.SZ",
+      "300106.SZ",
+      "300197.SZ",
+      "300269.SZ",
+      "300287.SZ",
+      "300323.SZ",
+      "300359.SZ",
+      "300670.SZ",
+      "300895.SZ",
+      "301569.SZ",
+      "301677.SZ",
+      "600001.SH",
+      "600068.SH",
+      "600086.SH",
+      "600122.SH",
+      "600145.SH",
+      "600166.SH",
+      "600205.SH",
+      "600225.SH",
+      "600243.SH",
+      "600265.SH",
+      "600303.SH",
+      "600532.SH",
+      "600555.SH",
+      "600593.SH",
+      "600647.SH",
+      "600683.SH",
+      "600701.SH",
+      "600719.SH",
+      "600882.SH",
+      "601798.SH",
+      "603363.SH",
+      "603880.SH",
+      "605178.SH",
+      "688011.SH",
+      "688031.SH",
+      "688132.SH",
+      "688177.SH",
+      "688235.SH"
+    ]
+  },
+  "example_000001": [
+    {
+      "date": "2022-06-01",
+      "code": "000001.SZ",
+      "raw_tushare": 14.08,
+      "raw_jq": 14.08,
+      "jq_qfq_close": 11.09,
+      "t_affine_close": 11.395,
+      "t_mul_close": 11.096981228001598
+    },
+    {
+      "date": "2023-06-01",
+      "code": "000001.SZ",
+      "raw_tushare": 11.59,
+      "raw_jq": 11.59,
+      "jq_qfq_close": 9.29,
+      "t_affine_close": 9.133,
+      "t_mul_close": 9.29745566023313
+    },
+    {
+      "date": "2023-06-14",
+      "code": "000001.SZ",
+      "raw_tushare": 11.47,
+      "raw_jq": 11.47,
+      "jq_qfq_close": 9.42,
+      "t_affine_close": 9.298,
+      "t_mul_close": 9.429519460219726
+    },
+    {
+      "date": "2024-06-14",
+      "code": "000001.SZ",
+      "raw_tushare": 10.18,
+      "raw_jq": 10.18,
+      "jq_qfq_close": 8.96,
+      "t_affine_close": 8.727,
+      "t_mul_close": 8.965903535628172
+    },
+    {
+      "date": "2026-09-29",
+      "code": "000001.SZ",
+      "raw_tushare": 11.35,
+      "raw_jq": 11.35,
+      "jq_qfq_close": 11.35,
+      "t_affine_close": 11.35,
+      "t_mul_close": 11.35
+    }
+  ],
+  "first_actual_fill_divergence": {
+    "date": "2023-06-12",
+    "tushare": [
+      {
+        "code": "688566.SH",
+        "side": "buy",
+        "quantity": 29284,
+        "fill_price": "34.20",
+        "fees": {
+          "commission": "100.15",
+          "transfer_fee": "0.00",
+          "stamp_tax": "0.00"
+        }
+      }
+    ],
+    "jq_fixture": [
+      {
+        "code": "688566.SH",
+        "side": "buy",
+        "quantity": 29200,
+        "fill_price": "34.20",
+        "fees": {
+          "commission": "99.86",
+          "transfer_fee": "0.00",
+          "stamp_tax": "0.00"
+        }
+      }
+    ]
+  },
+  "limit_up_live_samples": [
+    {
+      "date": "2023-06-01",
+      "code": "301353.SZ",
+      "tushare": 141006.5408,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-02",
+      "code": "301353.SZ",
+      "tushare": 141006.5408,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-05",
+      "code": "301353.SZ",
+      "tushare": 141006.5408,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-06",
+      "code": "301323.SZ",
+      "tushare": 141006.5408,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-07",
+      "code": "301323.SZ",
+      "tushare": 141006.5408,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-08",
+      "code": "301323.SZ",
+      "tushare": 141006.5408,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-09",
+      "code": "301323.SZ",
+      "tushare": 141006.5408,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-12",
+      "code": "301323.SZ",
+      "tushare": 141006.5408,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-19",
+      "code": "000038.SZ",
+      "tushare": 141006.5398,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-21",
+      "code": "688543.SH",
+      "tushare": 99999.999,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-26",
+      "code": "688543.SH",
+      "tushare": 99999.999,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-27",
+      "code": "300804.SZ",
+      "tushare": 141006.5398,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-27",
+      "code": "688543.SH",
+      "tushare": 99999.999,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-28",
+      "code": "300804.SZ",
+      "tushare": 141006.5398,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    },
+    {
+      "date": "2023-06-28",
+      "code": "688543.SH",
+      "tushare": 99999.999,
+      "jq": 10000.0,
+      "t_price_status": 1,
+      "jq_price_status": 0
+    }
+  ],
+  "st_live_by_code": {
+    "000038.SZ": 15,
+    "600225.SH": 15,
+    "600387.SH": 15,
+    "600532.SH": 12,
+    "600647.SH": 15
+  },
+  "jq_only_rows_classification": {
+    "focus": 21155,
+    "focus_unpaused_positive_open": 0,
+    "focus_suspended": 0,
+    "focus_zero_open": 21155,
+    "unpaused_positive_samples": []
+  },
+  "jq_last_factor_not_one": [
+    {
+      "code": "000729.SZ",
+      "last_date": "2026-09-30",
+      "last_raw": 11.0,
+      "last_qfq": 10.9,
+      "last_factor": 0.990909090909091
+    },
+    {
+      "code": "001285.SZ",
+      "last_date": "2026-09-30",
+      "last_raw": 41.62,
+      "last_qfq": 28.71,
+      "last_factor": 0.6898125901009131
+    },
+    {
+      "code": "002807.SZ",
+      "last_date": "2026-09-30",
+      "last_raw": 4.2,
+      "last_qfq": 4.1,
+      "last_factor": 0.976190476190476
+    },
+    {
+      "code": "301028.SZ",
+      "last_date": "2026-09-30",
+      "last_raw": 13.04,
+      "last_qfq": 12.93,
+      "last_factor": 0.9915644171779141
+    },
+    {
+      "code": "301536.SZ",
+      "last_date": "2026-09-30",
+      "last_raw": 123.36,
+      "last_qfq": 122.47,
+      "last_factor": 0.9927853437094682
+    },
+    {
+      "code": "600323.SH",
+      "last_date": "2026-09-30",
+      "last_raw": 29.48,
+      "last_qfq": 29.2,
+      "last_factor": 0.9905020352781546
+    },
+    {
+      "code": "601222.SH",
+      "last_date": "2026-09-30",
+      "last_raw": 5.94,
+      "last_qfq": 5.84,
+      "last_factor": 0.9831649831649831
+    },
+    {
+      "code": "601990.SH",
+      "last_date": "2026-09-30",
+      "last_raw": 6.58,
+      "last_qfq": 6.53,
+      "last_factor": 0.9924012158054711
+    },
+    {
+      "code": "688113.SH",
+      "last_date": "2026-09-30",
+      "last_raw": 36.95,
+      "last_qfq": 36.77,
+      "last_factor": 0.995128552097429
+    },
+    {
+      "code": "688409.SH",
+      "last_date": "2026-09-30",
+      "last_raw": 170.1,
+      "last_qfq": 169.79,
+      "last_factor": 0.9981775426219871
+    },
+    {
+      "code": "688566.SH",
+      "last_date": "2026-09-30",
+      "last_raw": 27.46,
+      "last_qfq": 27.19,
+      "last_factor": 0.9901675163874727
+    }
+  ],
+  "first_fill_code_direction_date_divergence": {
+    "date": "2023-08-17",
+    "tushare": [
+      [
+        "600104.SH",
+        "buy"
+      ],
+      [
+        "600438.SH",
+        "buy"
+      ]
+    ],
+    "jq_fixture": [
+      [
+        "600104.SH",
+        "buy"
+      ]
+    ]
+  },
+  "factor_probe": {
+    "normalized_factor": {
+      "quantiles": [
+        0.0013976143141167796,
+        0.005243786461534228,
+        0.20531887118448408,
+        19.445499307890053
+      ],
+      "within_halfcent": 195429,
+      "matches_rounded": 195423,
+      "matches_truncated": 140202,
+      "max_relative": 0.4500359453630485,
+      "full_entry_flips": 19,
+      "full_trend_flips": 69,
+      "rounded_entry_flips": 2,
+      "rounded_trend_flips": 34
+    },
+    "cash_exact": {
+      "quantiles": [
+        0.0016317016317017874,
+        0.009331476323120924,
+        0.4634338514248975,
+        42.52
+      ],
+      "within_halfcent": 181659,
+      "matches_rounded": 181648,
+      "matches_truncated": 130218,
+      "max_relative": 0.9601344860710855,
+      "full_entry_flips": 20,
+      "full_trend_flips": 175,
+      "rounded_entry_flips": 9,
+      "rounded_trend_flips": 146
+    },
+    "cash_round_cent": {
+      "quantiles": [
+        0.0014778325123128155,
+        0.00924791086350929,
+        0.4620315750771436,
+        42.52
+      ],
+      "within_halfcent": 194349,
+      "matches_rounded": 194340,
+      "matches_truncated": 134204,
+      "max_relative": 0.9601344860710855,
+      "full_entry_flips": 20,
+      "full_trend_flips": 168,
+      "rounded_entry_flips": 2,
+      "rounded_trend_flips": 114
+    },
+    "provider_reference": {
+      "quantiles": [
+        0.001322599294675264,
+        0.004604112502960334,
+        0.27081539325282317,
+        42.52
+      ],
+      "within_halfcent": 207905,
+      "matches_rounded": 207896,
+      "matches_truncated": 141575,
+      "max_relative": 0.9601344860710855,
+      "full_entry_flips": 19,
+      "full_trend_flips": 153,
+      "rounded_entry_flips": 1,
+      "rounded_trend_flips": 96
+    },
+    "example_000001": [
+      {
+        "date": "2022-06-01",
+        "jq": 11.09,
+        "normalized_factor": 11.092157874398449,
+        "cash_exact": 11.096981228001598,
+        "cash_round_cent": 11.092129268185651,
+        "provider_reference": 11.092129268185651
+      },
+      {
+        "date": "2023-06-01",
+        "jq": 9.29,
+        "normalized_factor": 9.294848803300349,
+        "cash_exact": 9.29745566023313,
+        "cash_round_cent": 9.294844876025412,
+        "provider_reference": 9.294844876025412
+      },
+      {
+        "date": "2023-06-14",
+        "jq": 9.42,
+        "normalized_factor": 9.4228130659626,
+        "cash_exact": 9.429519460219726,
+        "cash_round_cent": 9.422769384704822,
+        "provider_reference": 9.422769384704822
+      },
+      {
+        "date": "2024-06-14",
+        "jq": 8.96,
+        "normalized_factor": 8.960441303893365,
+        "cash_exact": 8.965903535628172,
+        "cash_round_cent": 8.960374175142771,
+        "provider_reference": 8.960374175142771
+      }
+    ]
+  },
+  "corporate_event_parameter_comparison": {
+    "matched_keys": 968,
+    "mismatch_count": 41,
+    "mismatches": [
+      {
+        "code": "300305.SZ",
+        "date": "2022-06-08",
+        "tushare": [
+          0.2702949,
+          0.0
+        ],
+        "jq_fixture": [
+          0.27029000000000003,
+          0.0
+        ]
+      },
+      {
+        "code": "301048.SZ",
+        "date": "2022-06-15",
+        "tushare": [
+          0.1191354,
+          0.0
+        ],
+        "jq_fixture": [
+          0.11914,
+          0.0
+        ]
+      },
+      {
+        "code": "300341.SZ",
+        "date": "2022-06-28",
+        "tushare": [
+          0.0695596,
+          0.0
+        ],
+        "jq_fixture": [
+          0.06956,
+          0.0
+        ]
+      },
+      {
+        "code": "300707.SZ",
+        "date": "2022-07-01",
+        "tushare": [
+          0.0399997,
+          0.0
+        ],
+        "jq_fixture": [
+          0.04,
+          0.0
+        ]
+      },
+      {
+        "code": "000065.SZ",
+        "date": "2022-07-11",
+        "tushare": [
+          0.0622699,
+          0.0
+        ],
+        "jq_fixture": [
+          0.062270000000000006,
+          0.0
+        ]
+      },
+      {
+        "code": "300015.SZ",
+        "date": "2022-07-11",
+        "tushare": [
+          0.1196653,
+          0.2991634
+        ],
+        "jq_fixture": [
+          0.11967000000000001,
+          0.29916
+        ]
+      },
+      {
+        "code": "002865.SZ",
+        "date": "2023-04-17",
+        "tushare": [
+          0.5971178,
+          0.3980785
+        ],
+        "jq_fixture": [
+          0.59712,
+          0.39808
+        ]
+      },
+      {
+        "code": "300305.SZ",
+        "date": "2023-05-24",
+        "tushare": [
+          0.1178719,
+          0.0
+        ],
+        "jq_fixture": [
+          0.11787,
+          0.0
+        ]
+      },
+      {
+        "code": "300088.SZ",
+        "date": "2023-06-02",
+        "tushare": [
+          0.0999999,
+          0.0
+        ],
+        "jq_fixture": [
+          0.1,
+          0.0
+        ]
+      },
+      {
+        "code": "300015.SZ",
+        "date": "2023-06-08",
+        "tushare": [
+          0.1000149,
+          0.3000447
+        ],
+        "jq_fixture": [
+          0.10001,
+          0.30004
+        ]
+      },
+      {
+        "code": "002983.SZ",
+        "date": "2023-06-21",
+        "tushare": [
+          0.2478149,
+          0.0
+        ],
+        "jq_fixture": [
+          0.24781,
+          0.0
+        ]
+      },
+      {
+        "code": "000977.SZ",
+        "date": "2023-06-28",
+        "tushare": [
+          0.1491414,
+          0.0
+        ],
+        "jq_fixture": [
+          0.14914,
+          0.0
+        ]
+      },
+      {
+        "code": "000065.SZ",
+        "date": "2023-07-07",
+        "tushare": [
+          0.0634892,
+          0.0
+        ],
+        "jq_fixture": [
+          0.06349,
+          0.0
+        ]
+      },
+      {
+        "code": "002600.SZ",
+        "date": "2023-07-07",
+        "tushare": [
+          0.1155017,
+          0.0
+        ],
+        "jq_fixture": [
+          0.1155,
+          0.0
+        ]
+      },
+      {
+        "code": "300378.SZ",
+        "date": "2023-07-07",
+        "tushare": [
+          0.0991629,
+          0.0
+        ],
+        "jq_fixture": [
+          0.09916,
+          0.0
+        ]
+      },
+      {
+        "code": "301048.SZ",
+        "date": "2023-07-11",
+        "tushare": [
+          0.0490661,
+          0.0
+        ],
+        "jq_fixture": [
+          0.04907,
+          0.0
+        ]
+      },
+      {
+        "code": "300341.SZ",
+        "date": "2023-07-12",
+        "tushare": [
+          0.1091459,
+          0.0
+        ],
+        "jq_fixture": [
+          0.10915,
+          0.0
+        ]
+      },
+      {
+        "code": "300486.SZ",
+        "date": "2023-07-14",
+        "tushare": [
+          0.0119756,
+          0.0
+        ],
+        "jq_fixture": [
+          0.011980000000000001,
+          0.0
+        ]
+      },
+      {
+        "code": "300560.SZ",
+        "date": "2023-08-29",
+        "tushare": [
+          0.0426389,
+          0.0
+        ],
+        "jq_fixture": [
+          0.04264,
+          0.0
+        ]
+      },
+      {
+        "code": "002865.SZ",
+        "date": "2024-04-26",
+        "tushare": [
+          0.7461764,
+          0.0
+        ],
+        "jq_fixture": [
+          0.7461800000000001,
+          0.0
+        ]
+      },
+      {
+        "code": "300953.SZ",
+        "date": "2024-05-28",
+        "tushare": [
+          0.0439996,
+          0.0
+        ],
+        "jq_fixture": [
+          0.044,
+          0.0
+        ]
+      },
+      {
+        "code": "301195.SZ",
+        "date": "2024-05-29",
+        "tushare": [
+          0.6802002,
+          0.0
+        ],
+        "jq_fixture": [
+          0.6801999999999999,
+          0.0
+        ]
+      },
+      {
+        "code": "300378.SZ",
+        "date": "2024-05-30",
+        "tushare": [
+          0.114915,
+          0.0
+        ],
+        "jq_fixture": [
+          0.11491,
+          0.0
+        ]
+      },
+      {
+        "code": "300015.SZ",
+        "date": "2024-06-06",
+        "tushare": [
+          0.1500225,
+          0.0
+        ],
+        "jq_fixture": [
+          0.15002,
+          0.0
+        ]
+      },
+      {
+        "code": "301285.SZ",
+        "date": "2024-06-06",
+        "tushare": [
+          0.0930078,
+          0.0
+        ],
+        "jq_fixture": [
+          0.09301000000000001,
+          0.0
+        ]
+      },
+      {
+        "code": "300707.SZ",
+        "date": "2024-06-07",
+        "tushare": [
+          0.0198409,
+          0.0
+        ],
+        "jq_fixture": [
+          0.01984,
+          0.0
+        ]
+      },
+      {
+        "code": "002983.SZ",
+        "date": "2024-06-18",
+        "tushare": [
+          0.3493438,
+          0.199625
+        ],
+        "jq_fixture": [
+          0.34934,
+          0.19963
+        ]
+      },
+      {
+        "code": "000065.SZ",
+        "date": "2024-06-21",
+        "tushare": [
+          0.0919768,
+          0.0
+        ],
+        "jq_fixture": [
+          0.09197999999999999,
+          0.0
+        ]
+      },
+      {
+        "code": "300305.SZ",
+        "date": "2024-07-03",
+        "tushare": [
+          0.0141727,
+          0.0
+        ],
+        "jq_fixture": [
+          0.014169999999999999,
+          0.0
+        ]
+      },
+      {
+        "code": "300597.SZ",
+        "date": "2024-07-09",
+        "tushare": [
+          0.0040112,
+          0.0
+        ],
+        "jq_fixture": [
+          0.00401,
+          0.0
+        ]
+      },
+      {
+        "code": "300015.SZ",
+        "date": "2025-06-11",
+        "tushare": [
+          0.1600278,
+          0.0
+        ],
+        "jq_fixture": [
+          0.16003,
+          0.0
+        ]
+      },
+      {
+        "code": "300088.SZ",
+        "date": "2025-06-12",
+        "tushare": [
+          0.0589923,
+          0.0
+        ],
+        "jq_fixture": [
+          0.05899,
+          0.0
+        ]
+      },
+      {
+        "code": "301215.SZ",
+        "date": "2025-06-18",
+        "tushare": [
+          0.051941,
+          0.0
+        ],
+        "jq_fixture": [
+          0.05194,
+          0.0
+        ]
+      },
+      {
+        "code": "000065.SZ",
+        "date": "2025-06-23",
+        "tushare": [
+          0.1478972,
+          0.0
+        ],
+        "jq_fixture": [
+          0.1479,
+          0.0
+        ]
+      },
+      {
+        "code": "002130.SZ",
+        "date": "2025-06-23",
+        "tushare": [
+          0.1366402,
+          0.0
+        ],
+        "jq_fixture": [
+          0.13664,
+          0.0
+        ]
+      },
+      {
+        "code": "000758.SZ",
+        "date": "2025-06-26",
+        "tushare": [
+          0.046027,
+          0.0
+        ],
+        "jq_fixture": [
+          0.04603,
+          0.0
+        ]
+      },
+      {
+        "code": "301048.SZ",
+        "date": "2025-07-07",
+        "tushare": [
+          0.0621171,
+          0.0
+        ],
+        "jq_fixture": [
+          0.062119999999999995,
+          0.0
+        ]
+      },
+      {
+        "code": "300972.SZ",
+        "date": "2026-05-06",
+        "tushare": [
+          0.8372088,
+          0.0
+        ],
+        "jq_fixture": [
+          0.83721,
+          0.0
+        ]
+      },
+      {
+        "code": "300541.SZ",
+        "date": "2026-07-03",
+        "tushare": [
+          0.070327,
+          0.0
+        ],
+        "jq_fixture": [
+          0.07033,
+          0.0
+        ]
+      },
+      {
+        "code": "000858.SZ",
+        "date": "2026-07-16",
+        "tushare": [
+          2.5796852,
+          0.0
+        ],
+        "jq_fixture": [
+          2.5796900000000003,
+          0.0
+        ]
+      },
+      {
+        "code": "301048.SZ",
+        "date": "2026-07-21",
+        "tushare": [
+          0.1077262,
+          0.0
+        ],
+        "jq_fixture": [
+          0.10772999999999999,
+          0.0
+        ]
+      }
+    ],
+    "jq_keys_not_in_tushare": [
+      {
+        "code": "002112.SZ",
+        "date": "2022-09-23",
+        "jq_fixture_events": [
+          {
+            "security_id": "CN_A_SZ_002112_20070208",
+            "event_id": "jq-xr-002112.XSHE-260222",
+            "kind": "distribution",
+            "ex_date": "2022-09-23",
+            "record_date": "2022-09-22",
+            "pay_date": "2022-09-23",
+            "announcement_date": "2022-09-16",
+            "cash_gross_per_share": "0.0",
+            "cash_net_per_share": "0.0",
+            "bonus_ratio": "0.3",
+            "retained_ratio": "0",
+            "evidence_kind": "latest_series",
+            "revision_id": null,
+            "contemporaneous": false
+          }
+        ]
+      },
+      {
+        "code": "002729.SZ",
+        "date": "2022-09-29",
+        "jq_fixture_events": [
+          {
+            "security_id": "CN_A_SZ_002729_20140912",
+            "event_id": "jq-xr-002729.XSHE-261733",
+            "kind": "distribution",
+            "ex_date": "2022-09-29",
+            "record_date": "2022-09-28",
+            "pay_date": "2022-09-29",
+            "announcement_date": "2022-09-22",
+            "cash_gross_per_share": "0.0",
+            "cash_net_per_share": "0.0",
+            "bonus_ratio": "0.4",
+            "retained_ratio": "0",
+            "evidence_kind": "latest_series",
+            "revision_id": null,
+            "contemporaneous": false
+          }
+        ]
+      },
+      {
+        "code": "002943.SZ",
+        "date": "2023-05-04",
+        "jq_fixture_events": [
+          {
+            "security_id": "CN_A_SZ_002943_20181129",
+            "event_id": "jq-xr-002943.XSHE-264010",
+            "kind": "distribution",
+            "ex_date": "2023-05-04",
+            "record_date": "2023-04-28",
+            "pay_date": "2023-05-04",
+            "announcement_date": "2023-04-25",
+            "cash_gross_per_share": "0.0",
+            "cash_net_per_share": "0.0",
+            "bonus_ratio": "0.3",
+            "retained_ratio": "0",
+            "evidence_kind": "latest_series",
+            "revision_id": null,
+            "contemporaneous": false
+          }
+        ]
+      },
+      {
+        "code": "002943.SZ",
+        "date": "2026-06-08",
+        "jq_fixture_events": [
+          {
+            "security_id": "CN_A_SZ_002943_20181129",
+            "event_id": "jq-xr-002943.XSHE-338334",
+            "kind": "distribution",
+            "ex_date": "2026-06-08",
+            "record_date": "2026-06-05",
+            "pay_date": "2026-06-08",
+            "announcement_date": "2026-06-02",
+            "cash_gross_per_share": "0.0",
+            "cash_net_per_share": "0.0",
+            "bonus_ratio": "0.3",
+            "retained_ratio": "0",
+            "evidence_kind": "latest_series",
+            "revision_id": null,
+            "contemporaneous": false
+          }
+        ]
+      },
+      {
+        "code": "300747.SZ",
+        "date": "2022-07-15",
+        "jq_fixture_events": [
+          {
+            "security_id": "CN_A_SZ_300747_20180625",
+            "event_id": "jq-xr-300747.XSHE-245856",
+            "kind": "distribution",
+            "ex_date": "2022-07-15",
+            "record_date": "2022-07-14",
+            "pay_date": "2022-07-15",
+            "announcement_date": "2022-07-08",
+            "cash_gross_per_share": "0.0",
+            "cash_net_per_share": "0.0",
+            "bonus_ratio": "0.3",
+            "retained_ratio": "0",
+            "evidence_kind": "latest_series",
+            "revision_id": null,
+            "contemporaneous": false
+          }
+        ]
+      },
+      {
+        "code": "300895.SZ",
+        "date": "2023-05-31",
+        "jq_fixture_events": [
+          {
+            "security_id": "CN_A_SZ_300895_20200924",
+            "event_id": "jq-xr-300895.XSHE-266993",
+            "kind": "distribution",
+            "ex_date": "2023-05-31",
+            "record_date": "2023-05-30",
+            "pay_date": "2023-05-31",
+            "announcement_date": "2023-05-24",
+            "cash_gross_per_share": "0.0",
+            "cash_net_per_share": "0.0",
+            "bonus_ratio": "0.1",
+            "retained_ratio": "0",
+            "evidence_kind": "latest_series",
+            "revision_id": null,
+            "contemporaneous": false
+          }
+        ]
+      }
+    ]
+  },
+  "tushare_factor_steps_without_distribution": {
+    "steps_total": 902,
+    "without_distribution_count": 121,
+    "events": [
+      {
+        "code": "000001.SZ",
+        "date": "2024-06-25",
+        "old_factor": 125.05,
+        "new_factor": 125.049
+      },
+      {
+        "code": "000019.SZ",
+        "date": "2023-06-01",
+        "old_factor": 4.454,
+        "new_factor": 4.453
+      },
+      {
+        "code": "000019.SZ",
+        "date": "2024-06-25",
+        "old_factor": 4.756,
+        "new_factor": 4.755
+      },
+      {
+        "code": "000538.SZ",
+        "date": "2024-05-15",
+        "old_factor": 28.6852,
+        "new_factor": 28.685
+      },
+      {
+        "code": "000617.SZ",
+        "date": "2023-06-01",
+        "old_factor": 7.497,
+        "new_factor": 7.498
+      },
+      {
+        "code": "000729.SZ",
+        "date": "2023-06-01",
+        "old_factor": 8.168,
+        "new_factor": 8.167
+      },
+      {
+        "code": "000858.SZ",
+        "date": "2023-06-01",
+        "old_factor": 17.997,
+        "new_factor": 17.998
+      },
+      {
+        "code": "002094.SZ",
+        "date": "2024-06-25",
+        "old_factor": 5.304,
+        "new_factor": 5.305
+      },
+      {
+        "code": "002094.SZ",
+        "date": "2024-06-26",
+        "old_factor": 5.305,
+        "new_factor": 5.304
+      },
+      {
+        "code": "002166.SZ",
+        "date": "2024-06-25",
+        "old_factor": 7.497,
+        "new_factor": 7.498
+      },
+      {
+        "code": "002184.SZ",
+        "date": "2023-06-01",
+        "old_factor": 3.25,
+        "new_factor": 3.251
+      },
+      {
+        "code": "002238.SZ",
+        "date": "2024-06-25",
+        "old_factor": 3.364,
+        "new_factor": 3.365
+      },
+      {
+        "code": "002238.SZ",
+        "date": "2024-06-26",
+        "old_factor": 3.365,
+        "new_factor": 3.364
+      },
+      {
+        "code": "002275.SZ",
+        "date": "2024-05-15",
+        "old_factor": 1.9778,
+        "new_factor": 1.978
+      },
+      {
+        "code": "002275.SZ",
+        "date": "2024-06-25",
+        "old_factor": 2.021,
+        "new_factor": 2.022
+      },
+      {
+        "code": "002293.SZ",
+        "date": "2024-06-25",
+        "old_factor": 8.786,
+        "new_factor": 8.785
+      },
+      {
+        "code": "002419.SZ",
+        "date": "2024-05-15",
+        "old_factor": 4.3769,
+        "new_factor": 4.377
+      },
+      {
+        "code": "002546.SZ",
+        "date": "2023-06-01",
+        "old_factor": 10.646,
+        "new_factor": 10.645
+      },
+      {
+        "code": "002582.SZ",
+        "date": "2024-06-25",
+        "old_factor": 5.058,
+        "new_factor": 5.057
+      },
+      {
+        "code": "002600.SZ",
+        "date": "2024-05-15",
+        "old_factor": 4.3568,
+        "new_factor": 4.357
+      },
+      {
+        "code": "002672.SZ",
+        "date": "2023-06-01",
+        "old_factor": 6.224,
+        "new_factor": 6.223
+      },
+      {
+        "code": "002690.SZ",
+        "date": "2024-06-26",
+        "old_factor": 5.544,
+        "new_factor": 5.543
+      },
+      {
+        "code": "002709.SZ",
+        "date": "2024-05-15",
+        "old_factor": 14.4295,
+        "new_factor": 14.43
+      },
+      {
+        "code": "002709.SZ",
+        "date": "2024-06-25",
+        "old_factor": 14.43,
+        "new_factor": 14.429
+      },
+      {
+        "code": "002729.SZ",
+        "date": "2024-06-25",
+        "old_factor": 2.791,
+        "new_factor": 2.792
+      },
+      {
+        "code": "002768.SZ",
+        "date": "2023-06-01",
+        "old_factor": 3.16,
+        "new_factor": 3.159
+      },
+      {
+        "code": "002807.SZ",
+        "date": "2024-05-15",
+        "old_factor": 1.5554,
+        "new_factor": 1.555
+      },
+      {
+        "code": "002826.SZ",
+        "date": "2024-06-25",
+        "old_factor": 1.045,
+        "new_factor": 1.044
+      },
+      {
+        "code": "002865.SZ",
+        "date": "2024-05-15",
+        "old_factor": 1.4648,
+        "new_factor": 1.465
+      },
+      {
+        "code": "002884.SZ",
+        "date": "2024-06-26",
+        "old_factor": 5.597,
+        "new_factor": 5.596
+      },
+      {
+        "code": "002923.SZ",
+        "date": "2023-06-01",
+        "old_factor": 3.691,
+        "new_factor": 3.69
+      },
+      {
+        "code": "002943.SZ",
+        "date": "2023-06-01",
+        "old_factor": 1.305,
+        "new_factor": 1.306
+      },
+      {
+        "code": "002943.SZ",
+        "date": "2024-06-26",
+        "old_factor": 1.725,
+        "new_factor": 1.724
+      },
+      {
+        "code": "002943.SZ",
+        "date": "2026-06-08",
+        "old_factor": 1.724,
+        "new_factor": 2.2371
+      },
+      {
+        "code": "003002.SZ",
+        "date": "2024-06-25",
+        "old_factor": 1.075,
+        "new_factor": 1.074
+      },
+      {
+        "code": "300033.SZ",
+        "date": "2024-05-15",
+        "old_factor": 9.2377,
+        "new_factor": 9.238
+      },
+      {
+        "code": "300088.SZ",
+        "date": "2024-06-26",
+        "old_factor": 18.044,
+        "new_factor": 18.043
+      },
+      {
+        "code": "300161.SZ",
+        "date": "2023-06-01",
+        "old_factor": 1.549,
+        "new_factor": 1.548
+      },
+      {
+        "code": "300233.SZ",
+        "date": "2023-06-01",
+        "old_factor": 2.231,
+        "new_factor": 2.232
+      },
+      {
+        "code": "300233.SZ",
+        "date": "2024-05-15",
+        "old_factor": 2.2557,
+        "new_factor": 2.256
+      },
+      {
+        "code": "300233.SZ",
+        "date": "2024-06-25",
+        "old_factor": 2.256,
+        "new_factor": 2.255
+      },
+      {
+        "code": "300251.SZ",
+        "date": "2024-06-25",
+        "old_factor": 26.837,
+        "new_factor": 26.836
+      },
+      {
+        "code": "300305.SZ",
+        "date": "2023-06-01",
+        "old_factor": 4.024,
+        "new_factor": 4.023
+      },
+      {
+        "code": "300396.SZ",
+        "date": "2024-06-25",
+        "old_factor": 5.187,
+        "new_factor": 5.186
+      },
+      {
+        "code": "300450.SZ",
+        "date": "2023-06-01",
+        "old_factor": 19.881,
+        "new_factor": 19.88
+      },
+      {
+        "code": "300468.SZ",
+        "date": "2024-06-25",
+        "old_factor": 4.976,
+        "new_factor": 4.975
+      },
+      {
+        "code": "300541.SZ",
+        "date": "2023-06-01",
+        "old_factor": 2.618,
+        "new_factor": 2.617
+      },
+      {
+        "code": "300541.SZ",
+        "date": "2024-06-25",
+        "old_factor": 3.436,
+        "new_factor": 3.437
+      },
+      {
+        "code": "300560.SZ",
+        "date": "2024-06-25",
+        "old_factor": 2.772,
+        "new_factor": 2.773
+      },
+      {
+        "code": "300560.SZ",
+        "date": "2024-06-26",
+        "old_factor": 2.773,
+        "new_factor": 2.772
+      },
+      {
+        "code": "300579.SZ",
+        "date": "2024-06-25",
+        "old_factor": 3.46,
+        "new_factor": 3.461
+      },
+      {
+        "code": "300579.SZ",
+        "date": "2024-06-26",
+        "old_factor": 3.461,
+        "new_factor": 3.46
+      },
+      {
+        "code": "300597.SZ",
+        "date": "2023-06-01",
+        "old_factor": 1.011,
+        "new_factor": 1.01
+      },
+      {
+        "code": "300597.SZ",
+        "date": "2024-06-25",
+        "old_factor": 1.012,
+        "new_factor": 1.013
+      },
+      {
+        "code": "300597.SZ",
+        "date": "2024-06-26",
+        "old_factor": 1.013,
+        "new_factor": 1.012
+      },
+      {
+        "code": "300726.SZ",
+        "date": "2024-06-26",
+        "old_factor": 1.067,
+        "new_factor": 1.066
+      },
+      {
+        "code": "300747.SZ",
+        "date": "2024-06-25",
+        "old_factor": 4.429,
+        "new_factor": 4.43
+      },
+      {
+        "code": "300747.SZ",
+        "date": "2024-06-26",
+        "old_factor": 4.43,
+        "new_factor": 4.429
+      },
+      {
+        "code": "300785.SZ",
+        "date": "2024-06-25",
+        "old_factor": 3.486,
+        "new_factor": 3.485
+      },
+      {
+        "code": "300804.SZ",
+        "date": "2024-05-15",
+        "old_factor": 1.0218,
+        "new_factor": 1.022
+      },
+      {
+        "code": "300822.SZ",
+        "date": "2023-06-01",
+        "old_factor": 2.336,
+        "new_factor": 2.335
+      },
+      {
+        "code": "300840.SZ",
+        "date": "2023-06-01",
+        "old_factor": 1.004,
+        "new_factor": 1.005
+      },
+      {
+        "code": "300895.SZ",
+        "date": "2023-06-01",
+        "old_factor": 1.458,
+        "new_factor": 1.457
+      },
+      {
+        "code": "300913.SZ",
+        "date": "2023-06-01",
+        "old_factor": 1.517,
+        "new_factor": 1.516
+      },
+      {
+        "code": "300953.SZ",
+        "date": "2023-06-01",
+        "old_factor": 1.005,
+        "new_factor": 1.004
+      },
+      {
+        "code": "301068.SZ",
+        "date": "2024-05-15",
+        "old_factor": 1.3209,
+        "new_factor": 1.321
+      },
+      {
+        "code": "301175.SZ",
+        "date": "2024-06-25",
+        "old_factor": 1.028,
+        "new_factor": 1.029
+      },
+      {
+        "code": "301175.SZ",
+        "date": "2024-06-26",
+        "old_factor": 1.029,
+        "new_factor": 1.028
+      },
+      {
+        "code": "301263.SZ",
+        "date": "2023-06-01",
+        "old_factor": 1.863,
+        "new_factor": 1.862
+      },
+      {
+        "code": "301373.SZ",
+        "date": "2024-06-25",
+        "old_factor": 1.031,
+        "new_factor": 1.032
+      },
+      {
+        "code": "301396.SZ",
+        "date": "2024-06-25",
+        "old_factor": 1.219,
+        "new_factor": 1.218
+      },
+      {
+        "code": "600050.SH",
+        "date": "2023-06-01",
+        "old_factor": 1.688,
+        "new_factor": 1.689
+      },
+      {
+        "code": "600050.SH",
+        "date": "2024-05-15",
+        "old_factor": 1.7354,
+        "new_factor": 1.735
+      },
+      {
+        "code": "600367.SH",
+        "date": "2023-06-01",
+        "old_factor": 4.403,
+        "new_factor": 4.402
+      },
+      {
+        "code": "600367.SH",
+        "date": "2024-06-25",
+        "old_factor": 4.406,
+        "new_factor": 4.407
+      },
+      {
+        "code": "600387.SH",
+        "date": "2023-06-01",
+        "old_factor": 2.915,
+        "new_factor": 2.914
+      },
+      {
+        "code": "600438.SH",
+        "date": "2023-06-01",
+        "old_factor": 12.154,
+        "new_factor": 12.153
+      },
+      {
+        "code": "600469.SH",
+        "date": "2023-06-01",
+        "old_factor": 2.703,
+        "new_factor": 2.702
+      },
+      {
+        "code": "600491.SH",
+        "date": "2023-06-01",
+        "old_factor": 10.933,
+        "new_factor": 10.934
+      },
+      {
+        "code": "600611.SH",
+        "date": "2024-06-25",
+        "old_factor": 710.931,
+        "new_factor": 710.932
+      },
+      {
+        "code": "600611.SH",
+        "date": "2024-06-26",
+        "old_factor": 710.932,
+        "new_factor": 710.931
+      },
+      {
+        "code": "600665.SH",
+        "date": "2023-06-01",
+        "old_factor": 4.79,
+        "new_factor": 4.791
+      },
+      {
+        "code": "600665.SH",
+        "date": "2024-06-25",
+        "old_factor": 4.906,
+        "new_factor": 4.907
+      },
+      {
+        "code": "600665.SH",
+        "date": "2024-06-26",
+        "old_factor": 4.907,
+        "new_factor": 4.906
+      },
+      {
+        "code": "600809.SH",
+        "date": "2023-06-01",
+        "old_factor": 6.232,
+        "new_factor": 6.233
+      },
+      {
+        "code": "600827.SH",
+        "date": "2023-06-01",
+        "old_factor": 8.725,
+        "new_factor": 8.724
+      },
+      {
+        "code": "600845.SH",
+        "date": "2023-06-01",
+        "old_factor": 10.008,
+        "new_factor": 10.009
+      },
+      {
+        "code": "600970.SH",
+        "date": "2024-06-25",
+        "old_factor": 14.603,
+        "new_factor": 14.604
+      },
+      {
+        "code": "600970.SH",
+        "date": "2024-06-26",
+        "old_factor": 14.604,
+        "new_factor": 14.603
+      },
+      {
+        "code": "601010.SH",
+        "date": "2023-06-01",
+        "old_factor": 4.972,
+        "new_factor": 4.971
+      },
+      {
+        "code": "601162.SH",
+        "date": "2023-06-01",
+        "old_factor": 1.137,
+        "new_factor": 1.136
+      },
+      {
+        "code": "601512.SH",
+        "date": "2023-06-01",
+        "old_factor": 1.079,
+        "new_factor": 1.08
+      },
+      {
+        "code": "601869.SH",
+        "date": "2023-06-01",
+        "old_factor": 1.046,
+        "new_factor": 1.047
+      },
+      {
+        "code": "603029.SH",
+        "date": "2024-06-25",
+        "old_factor": 1.367,
+        "new_factor": 1.368
+      },
+      {
+        "code": "603071.SH",
+        "date": "2024-06-25",
+        "old_factor": 1.136,
+        "new_factor": 1.135
+      },
+      {
+        "code": "603130.SH",
+        "date": "2024-06-25",
+        "old_factor": 1.024,
+        "new_factor": 1.023
+      },
+      {
+        "code": "603200.SH",
+        "date": "2024-05-15",
+        "old_factor": 2.4511,
+        "new_factor": 2.451
+      },
+      {
+        "code": "603239.SH",
+        "date": "2023-06-01",
+        "old_factor": 3.647,
+        "new_factor": 3.646
+      },
+      {
+        "code": "603297.SH",
+        "date": "2024-06-25",
+        "old_factor": 1.39,
+        "new_factor": 1.391
+      },
+      {
+        "code": "603297.SH",
+        "date": "2024-06-26",
+        "old_factor": 1.391,
+        "new_factor": 1.39
+      },
+      {
+        "code": "603318.SH",
+        "date": "2023-06-01",
+        "old_factor": 3.035,
+        "new_factor": 3.034
+      },
+      {
+        "code": "603386.SH",
+        "date": "2023-06-01",
+        "old_factor": 1.482,
+        "new_factor": 1.481
+      },
+      {
+        "code": "603607.SH",
+        "date": "2024-06-25",
+        "old_factor": 2.275,
+        "new_factor": 2.276
+      },
+      {
+        "code": "603698.SH",
+        "date": "2024-06-25",
+        "old_factor": 1.366,
+        "new_factor": 1.367
+      },
+      {
+        "code": "603698.SH",
+        "date": "2024-06-26",
+        "old_factor": 1.367,
+        "new_factor": 1.366
+      },
+      {
+        "code": "603725.SH",
+        "date": "2024-06-25",
+        "old_factor": 2.075,
+        "new_factor": 2.074
+      },
+      {
+        "code": "603903.SH",
+        "date": "2023-06-01",
+        "old_factor": 2.036,
+        "new_factor": 2.037
+      },
+      {
+        "code": "603976.SH",
+        "date": "2024-06-25",
+        "old_factor": 1.483,
+        "new_factor": 1.484
+      },
+      {
+        "code": "605268.SH",
+        "date": "2024-06-25",
+        "old_factor": 1.083,
+        "new_factor": 1.084
+      },
+      {
+        "code": "605268.SH",
+        "date": "2024-06-26",
+        "old_factor": 1.084,
+        "new_factor": 1.083
+      },
+      {
+        "code": "605339.SH",
+        "date": "2023-06-01",
+        "old_factor": 1.024,
+        "new_factor": 1.023
+      },
+      {
+        "code": "688196.SH",
+        "date": "2024-06-25",
+        "old_factor": 1.103,
+        "new_factor": 1.102
+      },
+      {
+        "code": "688260.SH",
+        "date": "2023-06-01",
+        "old_factor": 1.006,
+        "new_factor": 1.005
+      },
+      {
+        "code": "688260.SH",
+        "date": "2024-06-25",
+        "old_factor": 1.005,
+        "new_factor": 1.006
+      },
+      {
+        "code": "688260.SH",
+        "date": "2024-06-26",
+        "old_factor": 1.006,
+        "new_factor": 1.005
+      },
+      {
+        "code": "688301.SH",
+        "date": "2024-06-25",
+        "old_factor": 2.014,
+        "new_factor": 2.015
+      },
+      {
+        "code": "688301.SH",
+        "date": "2024-06-26",
+        "old_factor": 2.015,
+        "new_factor": 2.014
+      },
+      {
+        "code": "688320.SH",
+        "date": "2024-06-25",
+        "old_factor": 1.008,
+        "new_factor": 1.009
+      },
+      {
+        "code": "688339.SH",
+        "date": "2023-07-05",
+        "old_factor": 1.4,
+        "new_factor": 1.96
+      },
+      {
+        "code": "688339.SH",
+        "date": "2024-07-22",
+        "old_factor": 1.96,
+        "new_factor": 2.7438
+      },
+      {
+        "code": "688409.SH",
+        "date": "2024-06-25",
+        "old_factor": 1.493,
+        "new_factor": 1.494
+      }
+    ],
+    "material_ratio_steps_without_distribution": [
+      {
+        "code": "002943.SZ",
+        "date": "2026-06-08",
+        "old_factor": 1.724,
+        "new_factor": 2.2371
+      },
+      {
+        "code": "688339.SH",
+        "date": "2023-07-05",
+        "old_factor": 1.4,
+        "new_factor": 1.96
+      },
+      {
+        "code": "688339.SH",
+        "date": "2024-07-22",
+        "old_factor": 1.96,
+        "new_factor": 2.7438
+      }
+    ]
+  }
+}

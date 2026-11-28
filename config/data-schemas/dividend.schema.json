@@ -1,0 +1,22 @@
+{
+  "url": "https://tushare.pro/document/2?doc_id=103",
+  "sha256": "f072bc01c5b3988550d9bbf8bf0e7919ae17c294f6c751aa3ba0638347b65be5",
+  "fields": [
+    "ts_code",
+    "end_date",
+    "ann_date",
+    "div_proc",
+    "stk_div",
+    "stk_bo_rate",
+    "stk_co_rate",
+    "cash_div",
+    "cash_div_tax",
+    "record_date",
+    "ex_date",
+    "pay_date",
+    "div_listdate",
+    "imp_ann_date",
+    "base_date",
+    "base_share"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "case": "PXVOL10",
+  "manifest": "274572e634df4ec2e5b64124a6867ec69e3b77eb7b3d4f7ef30562cac6fa347c",
+  "registered_native": "6cc4a3e9f3c4d0d87eb952485cb2eb56b96d1b41c844447b87c31442f0d880a5",
+  "local_return_pct": "8.1881400",
+  "daily": "0.01913710790796371571841470046",
+  "terminal": "0.0200822799999900",
+  "numeric_grade": "A",
+  "min_cash": "51.31",
+  "old_data_inventory": {
+    "bars.npz": "4b46f925d84506d33d2259952f47ac5a98a596840aa1d4f14341d561ef454844",
+    "corporate.json": "56b7072e6d91c0099ceb7f823fe1522eeb2c9bfee7162f98b1ab40ef0249b0a3",
+    "day_index.npz": "ac8f74b18d9c0f7516ca48eeab9af8400565b3626c341073ce4329b07ee6998b",
+    "meta.json": "2e3110b8610e095ecd32d0f14dc38bbcb6f3de62217afdc07f88ff86da6167ee"
+  },
+  "old_execution_config_changes": {
+    "opening_prints": {
+      "old": null,
+      "now": {
+        "index_sha256": "c44c71151b16dfcc8df9db397f5e004f146bc2920ca7d9b5a09d7b2428feaf42",
+        "no_print_sessions": 1
+      }
+    },
+    "target_order_style": {
+      "old": null,
+      "now": "market_without_protection_price"
+    }
+  },
+  "strategy_sha256": "7db29c8574d58064dd530c560a0bb2e4d5e2897e42d530a156c9b2b51a1c6f95",
+  "frozen_code_sha256": "1285eac935164a882631915746af25a5dfedebcaf96d7adca9a7e673aa70a520",
+  "execution_config_sha256": "6b7b0ecbbeafec6417af2de865a02c3e8601bccfd7f877213f1726ad154a4547"
+}

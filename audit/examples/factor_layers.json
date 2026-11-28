@@ -1,0 +1,93 @@
+{
+  "name": "动量加均线筛选和仓位因子示例",
+  "family_id": "example-factor",
+  "kind": "momentum",
+  "purpose": "因子接口示例，参数未经投资有效性检验",
+  "price_basis": "adjusted",
+  "universe": {
+    "markets": [
+      "SSE",
+      "SZSE"
+    ],
+    "exclude_st": true,
+    "exclude_delisting": true,
+    "min_circ_mv_yuan": null
+  },
+  "entry": {
+    "window": 20,
+    "threshold": "0"
+  },
+  "portfolio": {
+    "target_weight": "0.2",
+    "max_single_weight": "0.3",
+    "max_positions": 5,
+    "max_buy_securities": 3,
+    "add_to_existing": false,
+    "cross_lot_policy": "explicit_lots_only"
+  },
+  "exit": {
+    "stop_loss_multiple": null,
+    "stop_loss_anchor": "signal_low",
+    "take_profit_multiple": null,
+    "max_hold_days": 20,
+    "trend_exit": false,
+    "risk_exit": true,
+    "paused_policy": "count_days_wait",
+    "conflict": "exit_priority",
+    "pending": "until_fill",
+    "known_true_exit": "proceed"
+  },
+  "execution": {
+    "model": "strict_b",
+    "cash_policy": "shrink_before_publish",
+    "commission_rate": "0.0001",
+    "minimum_commission": "5",
+    "slippage_bps": "15",
+    "quantity_reference": "signal_close",
+    "reserve": "known_upper_price_plus_fees"
+  },
+  "buy_conditions": null,
+  "factor_layers": [
+    {
+      "factor": {
+        "name": "20日均线偏离",
+        "kind": "ma_gap",
+        "window": 20,
+        "price_basis": "adjusted"
+      },
+      "uses": [
+        "filter",
+        "rank"
+      ],
+      "direction": "descending",
+      "filter": {
+        "operator": ">",
+        "threshold": "0"
+      }
+    },
+    {
+      "factor": {
+        "name": "20日动量仓位",
+        "kind": "momentum",
+        "window": 20,
+        "price_basis": "adjusted"
+      },
+      "uses": [
+        "position"
+      ],
+      "position": {
+        "intercept": "0.1",
+        "slope": "0.2",
+        "min": "0.05",
+        "max": "0.3",
+        "rebalance_existing": false
+      }
+    }
+  ],
+  "missing_policy": "block_affected",
+  "tie_break": "security_id",
+  "unused_exit_types": [
+    "trailing_stop"
+  ],
+  "state_policy": "explicit_json"
+}

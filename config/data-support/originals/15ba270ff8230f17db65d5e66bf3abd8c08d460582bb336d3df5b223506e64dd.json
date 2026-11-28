@@ -1,0 +1,204 @@
+{
+  "schema": "v04-sse-transition-low-price-review-1",
+  "created_at": "2026-10-24T06:31:06.817721+00:00",
+  "source_refs": [
+    {
+      "path": "evidence/v04-readiness/official-rule-review/sse-risk-2015-notice.html",
+      "sha256": "464f29dc4f2a7eaf89624ca59485e253a5d794b34a248472e0d6add3953d0b8f"
+    },
+    {
+      "path": "evidence/v04-readiness/official-rule-review/sse-risk-202012-transition-notice.html",
+      "sha256": "da76611170180e9ead9f1bd15e5061ed6a27c5736fee47c406b2110e890e70cf"
+    },
+    {
+      "path": "evidence/v04-readiness/official-rule-review/sse-risk-202006-low-price-notice.html",
+      "sha256": "fc6fe1b0cae60832ab949e8fc501e4c0e8fc0eadb76f310c8a6576c415c64db3"
+    },
+    {
+      "path": "evidence/v04-readiness/official-rule-review/sse-risk-202012-notice.html",
+      "sha256": "2945bb792a2cddc43875eb0b968e59e8a621d78f2ce900ad8d8e55b9134f9464"
+    },
+    {
+      "path": "evidence/v04-readiness/official-rule-review/sse-risk-202012-rules.doc",
+      "sha256": "feb958dc925d08f005d9bb96d9ae3d51c2dfeef89f6e807664d9d007e965ecb8"
+    }
+  ],
+  "version_chain_review": {
+    "path": "evidence/v04-readiness/official-rule-review/sse-risk-version-chain-review.json",
+    "sha256": "0919931e7223cc24f956aa1f65b3b114cecb9e5c9816f5bd03707033a9d6ca85"
+  },
+  "issuer_event_review": {
+    "path": "evidence/v04-readiness/official-rule-review/sse-delisting-transition-event-review.json",
+    "sha256": "a07991c19a2acb91269f3c2652b874f8f05b8ef5467ddde74f716e45704c7e67"
+  },
+  "grandfathered_events": [
+    {
+      "code": "600086.SH",
+      "security_id": "VENDOR_IDENTITY_SSE_600086_19970606",
+      "delisting_start_date": "2021-01-21",
+      "announced_date": "2021-01-14"
+    },
+    {
+      "code": "600614.SH",
+      "security_id": "VENDOR_IDENTITY_SSE_600614_19920828",
+      "delisting_start_date": "2021-06-02",
+      "announced_date": "2021-05-26"
+    },
+    {
+      "code": "600634.SH",
+      "security_id": "VENDOR_IDENTITY_SSE_600634_19930304",
+      "delisting_start_date": "2021-06-02",
+      "announced_date": "2021-05-26"
+    },
+    {
+      "code": "600687.SH",
+      "security_id": "VENDOR_IDENTITY_SSE_600687_19931108",
+      "delisting_start_date": "2021-01-07",
+      "announced_date": "2020-12-30"
+    },
+    {
+      "code": "600701.SH",
+      "security_id": "VENDOR_IDENTITY_SSE_600701_19960528",
+      "delisting_start_date": "2021-03-15",
+      "announced_date": "2021-03-06"
+    },
+    {
+      "code": "600891.SH",
+      "security_id": "VENDOR_IDENTITY_SSE_600891_19960325",
+      "delisting_start_date": "2021-03-19",
+      "announced_date": "2021-03-12"
+    }
+  ],
+  "legal_interpretation": {
+    "classification": "interpretation_from_official_transition_scope_and_explicit_issuer_old_regime_notices",
+    "recommendation": "Apply the immediately pre-reform 2020-06 risk-board low-price policy throughout each of these six exact grandfathered delisting episodes, retaining the transition and old-policy originals as provenance. Do not limit the episode override to its first day.",
+    "basis": [
+      "一、对于新《上市规则》生效实施前已经被暂停上市的公司，本所后续适用原《上市规则》决定公司股票是否恢复上市或终止上市，适用原《上市规则》及原配套业务规则实施恢复上市或终止上市相关程序。",
+      "按照前述情形计算，连续20个交易日每日收盘价均低于人民币1元并被终止上市的公司股票，退市整理期相关安排适用原《上市规则》及原配套业务规则。",
+      "对《上海证券交易所退市公司重新上市实施办法》、《上海证券交易所退市整理期业务实施细则》、《上海证券交易所风险警示板股票交易暂行办法》3项退市配套规则进行了修订。"
+    ],
+    "limits": "The issuer notices themselves explicitly establish daily 10% limits, but do not quote the low-price threshold. The full-period policy recommendation is an interpretation of the exchange's grandfathering language; no issuer is claimed to have stated it directly."
+  },
+  "old_policy": {
+    "kind": "fixed_change_below",
+    "threshold": "0.1",
+    "inclusive": true,
+    "change": "0.01",
+    "minimum_price": "0.01"
+  },
+  "general_new_policy": {
+    "kind": "fixed_change_below",
+    "threshold": "0.05",
+    "inclusive": true,
+    "change": "0.01",
+    "minimum_price": "0.01"
+  },
+  "price_equivalence": {
+    "domain": {
+      "reference": "strictly positive integer multiples of 0.01 CNY",
+      "tick": "0.01",
+      "up_ratio": "0.10",
+      "down_ratio": "0.10",
+      "rounding": "ROUND_HALF_UP",
+      "minimum_price": "0.01"
+    },
+    "result": "equal_for_entire_domain",
+    "proof": "At references <=0.05 both policies apply the same fixed change and floor. At references >0.10 both policies apply the same rounded percentage formula and floor. The remaining domain has only 0.06,0.07,0.08,0.09,0.10; each rounds to precisely +0.01/-0.01 and is checked below.",
+    "independent_decimal_comparison_count": 1000,
+    "production_comparisons": 2000,
+    "boundary_rows": [
+      {
+        "reference": "0.01",
+        "old_upper": "0.02",
+        "old_lower": "0.01",
+        "new_upper": "0.02",
+        "new_lower": "0.01"
+      },
+      {
+        "reference": "0.02",
+        "old_upper": "0.03",
+        "old_lower": "0.01",
+        "new_upper": "0.03",
+        "new_lower": "0.01"
+      },
+      {
+        "reference": "0.03",
+        "old_upper": "0.04",
+        "old_lower": "0.02",
+        "new_upper": "0.04",
+        "new_lower": "0.02"
+      },
+      {
+        "reference": "0.04",
+        "old_upper": "0.05",
+        "old_lower": "0.03",
+        "new_upper": "0.05",
+        "new_lower": "0.03"
+      },
+      {
+        "reference": "0.05",
+        "old_upper": "0.06",
+        "old_lower": "0.04",
+        "new_upper": "0.06",
+        "new_lower": "0.04"
+      },
+      {
+        "reference": "0.06",
+        "old_upper": "0.07",
+        "old_lower": "0.05",
+        "new_upper": "0.07",
+        "new_lower": "0.05"
+      },
+      {
+        "reference": "0.07",
+        "old_upper": "0.08",
+        "old_lower": "0.06",
+        "new_upper": "0.08",
+        "new_lower": "0.06"
+      },
+      {
+        "reference": "0.08",
+        "old_upper": "0.09",
+        "old_lower": "0.07",
+        "new_upper": "0.09",
+        "new_lower": "0.07"
+      },
+      {
+        "reference": "0.09",
+        "old_upper": "0.10",
+        "old_lower": "0.08",
+        "new_upper": "0.10",
+        "new_lower": "0.08"
+      },
+      {
+        "reference": "0.1",
+        "old_upper": "0.11",
+        "old_lower": "0.09",
+        "new_upper": "0.11",
+        "new_lower": "0.09"
+      },
+      {
+        "reference": "0.11",
+        "old_upper": "0.12",
+        "old_lower": "0.10",
+        "new_upper": "0.12",
+        "new_lower": "0.10"
+      }
+    ],
+    "excluded_domains": [
+      "fractional-cent references",
+      "different limit ratios",
+      "different rounding modes",
+      "B shares"
+    ]
+  },
+  "production_source": {
+    "path": "lqw/v04_price_limits.py",
+    "sha256": "0b9b49514e4b9e43f3c27bef0bb3cf25a8f7abebe4d60b39a8f52c05e93a173e"
+  },
+  "script": {
+    "path": "evidence/v04-readiness/official-rule-review/review_sse_transition_low_price.py",
+    "sha256": "ee27bb2d23790288a8e346396538ea2b90924fa687ec70872a9553d293c8e9a3"
+  },
+  "provider_requests_sent": 0
+}

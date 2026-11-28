@@ -1,0 +1,62 @@
+{
+  "name": "Python动量示例",
+  "family_id": "example-python",
+  "kind": "python",
+  "purpose": "自定义策略接口示例，参数未经投资有效性检验",
+  "price_basis": "raw",
+  "universe": {
+    "markets": [
+      "SSE",
+      "SZSE"
+    ],
+    "exclude_st": true,
+    "exclude_delisting": true,
+    "min_circ_mv_yuan": null
+  },
+  "entry": {
+    "window": 20,
+    "threshold": "0"
+  },
+  "portfolio": {
+    "target_weight": "0.2",
+    "max_single_weight": "0.3",
+    "max_positions": 5,
+    "max_buy_securities": 3,
+    "add_to_existing": false,
+    "cross_lot_policy": "explicit_lots_only"
+  },
+  "exit": {
+    "stop_loss_multiple": null,
+    "stop_loss_anchor": "signal_low",
+    "take_profit_multiple": null,
+    "max_hold_days": 20,
+    "trend_exit": false,
+    "risk_exit": true,
+    "paused_policy": "count_days_wait",
+    "conflict": "exit_priority",
+    "pending": "until_fill",
+    "known_true_exit": "proceed"
+  },
+  "execution": {
+    "model": "strict_b",
+    "cash_policy": "shrink_before_publish",
+    "commission_rate": "0.0001",
+    "minimum_commission": "5",
+    "slippage_bps": "15",
+    "quantity_reference": "signal_close",
+    "reserve": "known_upper_price_plus_fees"
+  },
+  "buy_conditions": null,
+  "factor_layers": [],
+  "missing_policy": "block_affected",
+  "tie_break": "security_id",
+  "unused_exit_types": [
+    "trailing_stop"
+  ],
+  "state_policy": "explicit_json",
+  "parameters": {
+    "window": 20,
+    "threshold": "0"
+  },
+  "source": "def evaluate(context, parameters, state):\n    from decimal import Decimal\n    state = dict(state)\n    state[\"calls\"] = state.get(\"calls\", 0) + 1\n    state[\"last_date\"] = context[\"date\"]\n    if context[\"phase\"] == \"position_management\":\n        return {\"exits\": [], \"state\": state}\n    window = parameters[\"window\"]\n    candidates = []\n    for sid in context[\"securities\"]:\n        rows = context[\"history\"].get(sid) or []\n        current = context[\"current\"].get(sid)\n        if len(rows) < window + 1 or not current or current.get(\"suspended\"):\n            continue\n        if context[\"membership\"][sid][\"status\"] != \"included\":\n            continue\n        selected = rows[-window - 1:]\n        if any(row.get(\"close\") is None for row in selected):\n            continue\n        if any(selected[0][\"date\"] <= day <= context[\"date\"] for day in context[\"history_gaps\"].get(sid, [])):\n            continue\n        score = Decimal(selected[-1][\"close\"]) / Decimal(selected[0][\"close\"]) - 1\n        if score > Decimal(parameters[\"threshold\"]):\n            candidates.append({\"security_id\": sid, \"target_weight\": \"0.2\", \"score\": str(score),\n                               \"anchors\": {\"signal_date\": context[\"date\"], \"signal_low\": current[\"low\"], \"signal_close\": current[\"close\"]},\n                               \"reason\": \"20日原始价格动量超过阈值\"})\n    return {\"candidates\": candidates, \"state\": state}\n"
+}

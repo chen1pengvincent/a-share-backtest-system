@@ -1,0 +1,100 @@
+{
+  "normalized_factor": {
+    "quantiles": [
+      0.0013976143141167796,
+      0.005243786461534228,
+      0.20531887118448408,
+      19.445499307890053
+    ],
+    "within_halfcent": 195429,
+    "matches_rounded": 195423,
+    "matches_truncated": 140202,
+    "max_relative": 0.4500359453630485,
+    "full_entry_flips": 19,
+    "full_trend_flips": 69,
+    "rounded_entry_flips": 2,
+    "rounded_trend_flips": 34
+  },
+  "cash_exact": {
+    "quantiles": [
+      0.0016317016317017874,
+      0.009331476323120924,
+      0.4634338514248975,
+      42.52
+    ],
+    "within_halfcent": 181659,
+    "matches_rounded": 181648,
+    "matches_truncated": 130218,
+    "max_relative": 0.9601344860710855,
+    "full_entry_flips": 20,
+    "full_trend_flips": 175,
+    "rounded_entry_flips": 9,
+    "rounded_trend_flips": 146
+  },
+  "cash_round_cent": {
+    "quantiles": [
+      0.0014778325123128155,
+      0.00924791086350929,
+      0.4620315750771436,
+      42.52
+    ],
+    "within_halfcent": 194349,
+    "matches_rounded": 194340,
+    "matches_truncated": 134204,
+    "max_relative": 0.9601344860710855,
+    "full_entry_flips": 20,
+    "full_trend_flips": 168,
+    "rounded_entry_flips": 2,
+    "rounded_trend_flips": 114
+  },
+  "provider_reference": {
+    "quantiles": [
+      0.001322599294675264,
+      0.004604112502960334,
+      0.27081539325282317,
+      42.52
+    ],
+    "within_halfcent": 207905,
+    "matches_rounded": 207896,
+    "matches_truncated": 141575,
+    "max_relative": 0.9601344860710855,
+    "full_entry_flips": 19,
+    "full_trend_flips": 153,
+    "rounded_entry_flips": 1,
+    "rounded_trend_flips": 96
+  },
+  "example_000001": [
+    {
+      "date": "2022-06-01",
+      "jq": 11.09,
+      "normalized_factor": 11.092157874398449,
+      "cash_exact": 11.096981228001598,
+      "cash_round_cent": 11.092129268185651,
+      "provider_reference": 11.092129268185651
+    },
+    {
+      "date": "2023-06-01",
+      "jq": 9.29,
+      "normalized_factor": 9.294848803300349,
+      "cash_exact": 9.29745566023313,
+      "cash_round_cent": 9.294844876025412,
+      "provider_reference": 9.294844876025412
+    },
+    {
+      "date": "2023-06-14",
+      "jq": 9.42,
+      "normalized_factor": 9.4228130659626,
+      "cash_exact": 9.429519460219726,
+      "cash_round_cent": 9.422769384704822,
+      "provider_reference": 9.422769384704822
+    },
+    {
+      "date": "2024-06-14",
+      "jq": 8.96,
+      "normalized_factor": 8.960441303893365,
+      "cash_exact": 8.965903535628172,
+      "cash_round_cent": 8.960374175142771,
+      "provider_reference": 8.960374175142771
+    }
+  ]
+}

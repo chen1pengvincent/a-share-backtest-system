@@ -1,0 +1,102 @@
+{
+ "checks": [
+  {
+   "check": "daily_equity_identity",
+   "days": 106,
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "cash": "6534793.13",
+   "check": "final_account_vs_daily",
+   "daily_cash": "6534793.13",
+   "daily_holdings": "1699460.0000",
+   "lot_count": 1,
+   "lots_value": "1699460.0000",
+   "ok": true
+  },
+  {
+   "check": "closed_pnl_identity",
+   "mismatches": [],
+   "ok": true,
+   "positions": 13
+  },
+  {
+   "check": "closed_quantity_identity",
+   "mismatches": [],
+   "ok": true,
+   "positions": 13
+  },
+  {
+   "check": "fee_identity",
+   "mismatches": [],
+   "ok": true,
+   "positions": 13
+  },
+  {
+   "check": "corporate_cash_math",
+   "events": 4,
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "check": "corporate_bonus_math",
+   "events": 4,
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "check": "corporate_paid_math",
+   "events": 4,
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "check": "corporate_visibility",
+   "events": 4,
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "check": "bonus_availability",
+   "events": 4,
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "check": "evidence_binding",
+   "events": 4,
+   "mismatches": [],
+   "ok": true,
+   "records": 36
+  },
+  {
+   "account_bonus": 85040,
+   "account_cash": "109290.00",
+   "check": "corporate_log_matches_account",
+   "log_bonus": 85040,
+   "log_cash": "109290.00",
+   "log_paid": "109290.00",
+   "ok": true
+  }
+ ],
+ "data": "<LOCAL_WORK>/generalized-data-integrity-m3-20261110/m2/data2-r020-supplemented",
+ "generated_at": "2026-11-10T03:25:46.836620+00:00",
+ "limitations": [
+  "只复核冻结清单内 4 个公司行动事件，其余事件不在本报告范围",
+  "未核验券商真实到账与零碎股实际分配；账户按公开条款重算"
+ ],
+ "online_engine_call_performed": false,
+ "passed": true,
+ "run": "m3/formal-r020-a2",
+ "schema": "m3-independent-verification-v1",
+ "summary": {
+  "closed_positions": 13,
+  "corporate_events_in_scope": 4,
+  "days": 106,
+  "fills": 29,
+  "final_equity": "8234253.1300",
+  "run_complete": true,
+  "unknown_execution_days": 0
+ }
+}

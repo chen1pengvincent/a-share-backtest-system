@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 import ctypes
-import fcntl
+from . import _filelock as fcntl
 import hmac
 import json
 import os

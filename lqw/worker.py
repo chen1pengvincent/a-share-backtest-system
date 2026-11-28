@@ -7,7 +7,7 @@ Python strategies are trusted local code; process isolation is not a sandbox.
 from __future__ import annotations
 
 from copy import deepcopy
-import fcntl
+from . import _filelock as fcntl
 import math
 import os
 from pathlib import Path

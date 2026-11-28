@@ -13,7 +13,10 @@ import collections.abc
 import ctypes
 import decimal
 import errno
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None  # type: ignore[assignment]
 import functools
 import hashlib
 import heapq
@@ -24,7 +27,10 @@ import math
 import operator
 import os
 import random
-import resource
+try:
+    import resource
+except ImportError:
+    resource = None  # type: ignore[assignment]
 import select
 import signal
 import socket

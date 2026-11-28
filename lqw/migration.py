@@ -9,7 +9,7 @@ from __future__ import annotations
 from contextlib import closing, contextmanager
 from datetime import date
 import hashlib
-import fcntl
+from . import _filelock as fcntl
 import json
 import os
 from pathlib import Path, PurePosixPath

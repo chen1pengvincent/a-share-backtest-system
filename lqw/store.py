@@ -7,7 +7,6 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from datetime import datetime, timezone
-import fcntl
 import hashlib
 import json
 import os
@@ -16,12 +15,14 @@ import sqlite3
 import threading
 import uuid
 
+from . import _filelock as fcntl
 from .v04_plan_storage import encode_plan, load_plan, reject_misplaced_envelope, PlanStorageError
 from .v04_account_storage import encode_account, load_account, PATHS as ACCOUNT_PATHS, AccountStorageError
 
 
 SCHEMA_VERSION = 1
 MIN_SQLITE = (3, 51, 3)
+MIN_STANDARD_SQLITE = (3, 35, 0)
 
 
 def utcnow() -> str:
@@ -41,9 +42,17 @@ class StoreError(ValueError):
 
 
 class Store:
-    def __init__(self, root: Path | str):
-        if sqlite3.sqlite_version_info < MIN_SQLITE:
-            raise StoreError("SQLite 运行库低于 3.51.3，禁止写入；请使用应用自带运行时。")
+    def __init__(self, root: Path | str, *, allow_standard_sqlite: bool | None = None):
+        if allow_standard_sqlite is None:
+            allow_standard_sqlite = os.environ.get("LQW_ALLOW_STANDARD_SQLITE", "").strip().lower() in {"1", "true", "yes"}
+        if sqlite3.sqlite_version_info >= MIN_SQLITE:
+            self._journal_mode = "WAL"
+        elif allow_standard_sqlite and sqlite3.sqlite_version_info >= MIN_STANDARD_SQLITE:
+            # Older SQLite builds (<3.51.3) fall back to DELETE journal mode instead of WAL
+            # so standard Python 3.11-3.13 runtimes on Windows/Linux/macOS remain safe.
+            self._journal_mode = "DELETE"
+        else:
+            raise StoreError("SQLite 运行库低于 3.51.3，禁止写入；请使用应用自带运行时或通过 `ashare` 入口运行。")
         self.root = Path(root).expanduser().resolve()
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
         if not self.root.is_dir():
@@ -102,7 +111,7 @@ class Store:
             db.execute("PRAGMA trusted_schema=OFF")
             db.execute("PRAGMA foreign_keys=ON")
             db.execute("PRAGMA busy_timeout=30000")
-            db.execute("PRAGMA journal_mode=WAL")
+            db.execute(f"PRAGMA journal_mode={self._journal_mode}")
             db.execute("PRAGMA synchronous=FULL")
             with db:
                 yield db

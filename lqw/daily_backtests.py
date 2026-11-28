@@ -40,8 +40,15 @@ def configured_data():
         return Path(os.environ["LQW_DAILY_DATA"]).expanduser().resolve()
     config = SOURCE / ".daily-research.json"
     if config.is_file():
-        path = Path(json.loads(config.read_text())["data_path"]).expanduser()
-        return (path if path.is_absolute() else config.parent / path).resolve()
+        payload = json.loads(config.read_text(encoding="utf-8"))
+        raw_path = payload.get("data_path") or payload.get("data")
+        if raw_path:
+            path = Path(raw_path).expanduser()
+            return (path if path.is_absolute() else config.parent / path).resolve()
+    from .precision_bootstrap import resolve_current_panel
+    current = resolve_current_panel(SOURCE / "local-data")
+    if current is not None:
+        return current
     return SOURCE / "local-data/daily"
 
 
@@ -301,7 +308,10 @@ class DailyBacktests:
         identity, command = job["id"], job["command"]
         log = (directory / "run.log").open("a" if job.get("resume_count") else "w")
         try:
-            child = subprocess.Popen(command, cwd=SOURCE, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            popen_kwargs = {"cwd": SOURCE, "stdout": log, "stderr": subprocess.STDOUT}
+            if os.name == "posix":
+                popen_kwargs["start_new_session"] = True
+            child = subprocess.Popen(command, **popen_kwargs)
         except OSError as exc:
             log.close()
             job.update(status="failed", message="回测进程未能启动：" + str(exc), finished_at=now())
@@ -409,7 +419,10 @@ class DailyBacktests:
                 job.update(status="cancelling", message="正在停止。")
                 self.save(job)
                 try:
-                    os.killpg(child.pid, signal.SIGTERM)
+                    if os.name == "posix" and hasattr(os, "killpg"):
+                        os.killpg(child.pid, signal.SIGTERM)
+                    else:
+                        child.terminate()
                 except ProcessLookupError:
                     pass
             return job

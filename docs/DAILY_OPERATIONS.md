@@ -1,6 +1,32 @@
 # 日常增量更新与本地回测
 
-本手册使用本机交接包的 Python 3.14 虚拟环境、2026-11-26 已签发的沪深日常底座，以及相邻的 `核验记录/数据规范升级` 历史原件。北交所响应保留在原件中，运行股票池按沪深登记身份生成。日常输出另存为可回溯版本。43 组验收仍引用各自的签发快照。
+## 0. 推荐入口：开箱即用统一命令（`ashare`，零外部依赖）
+
+V0.1.0 已内置全部非 Tushare 公开核验事实包（[`curated_facts/`](../curated_facts/curated_manifest.json)），新机器无需迁移任何外部基准目录即可直接通过个人 `TUSHARE_TOKEN` 完成从零建库与日常盘后增量更新：
+
+```bash
+export TUSHARE_TOKEN="<你的个人_TUSHARE_TOKEN>"
+
+# 首次从零构建（smoke30 快速验收 / full 全市场完整底座，支持断点续传）
+ashare setup --profile smoke30
+# 或全市场：ashare setup
+
+# 盘后一键增量更新至最新收盘日并原子切换 current
+ashare update
+
+# 独立验证摘要、负控红线与 PB 覆盖率
+ashare verify
+
+# 运行本地回测或启动 Web 工作台
+ashare backtest --strategy "示例策略_18策略对照/F01_BP.json" --jq-parity
+ashare web
+```
+
+---
+
+## 附录：签发基准底层维护脚本（`scripts/update_daily_precision.py`）
+
+以下章节记录原 2026-11-26 签发核验目录的底层维护方式（仅在显式提供 `--records` 与 `--issuer` 目录复核历史签发批次时使用）。北交所响应保留在原件中，运行股票池按沪深登记身份生成。日常输出另存为可回溯版本。43 组验收仍引用各自的签发快照。
 
 ## 1. 配置与窗口预览
 

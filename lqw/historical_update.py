@@ -5,7 +5,7 @@ Resuming the same plan replays successful cache entries and retains every run.
 """
 from datetime import datetime, time, timezone
 from pathlib import Path
-import fcntl
+from . import _filelock as fcntl
 import json
 import re
 from zoneinfo import ZoneInfo

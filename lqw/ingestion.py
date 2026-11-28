@@ -8,7 +8,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
-import fcntl
+from . import _filelock as fcntl
 import hashlib
 import json
 import os

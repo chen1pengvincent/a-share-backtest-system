@@ -26,6 +26,8 @@ vendor/
 
 # Runtime & local databases / large market data bundles
 .runtime/
+local-data/
+.daily-research.json
 data/
 datasets/
 out-check/
@@ -44,6 +46,8 @@ out-run/
 # Credentials & local tokens
 .env
 .env.*
+.tushare_token
+*.tushare_token
 *token*.txt
 *token*.json
 *credential*.json

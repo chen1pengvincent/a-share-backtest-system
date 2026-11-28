@@ -1,0 +1,36 @@
+{
+  "description": "A 股回测系统内置公开核验事实包清单；用于在任意机器上仅凭个人 Tushare Token 复现签发精度，无需任何外部私有文件。",
+  "files": {
+    "corporate_curated_facts.json": {
+      "bytes": 419683,
+      "sha256": "b9fd5b36246a3b6a67524a8fdcdcc04325af67dd313699a5629a1513bb9b8bf8"
+    },
+    "delisted_share_facts.json": {
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "historical_rule_catalog.json": {
+      "bytes": 220605,
+      "sha256": "ee4a7f567dc6747bf9c45e597284cab15d32ad95a1ff51d0cf54495a8ef009f2"
+    },
+    "issuer_equity_supplements.json": {
+      "blocks": 8,
+      "bytes": 457902,
+      "sha256": "7997e22be632e3f7b9fb427c100d6671b1233aeaa55be0feaa42473f7c61fbe6",
+      "versions": 1302
+    },
+    "security_aliases.json": {
+      "sha256": "3b00d9c8ebaf058cc3bb3ac6ca2277d566b10a5e08a38fbd0618c5aecb8785c5",
+      "bytes": 2840
+    },
+    "smoke30_codes.json": {
+      "bytes": 1274,
+      "companions": [],
+      "count": 30,
+      "sha256": "0b95438210152cd6a7038b7dfe0c3653cadc183784ddbf53e76bb494e78582c0"
+    }
+  },
+  "schema": "curated-facts-manifest-v1",
+  "total_bytes": 1102307,
+  "version": "0.1.0"
+}

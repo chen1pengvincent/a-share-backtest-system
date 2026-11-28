@@ -1,7 +1,7 @@
 """Content-addressed research detail shards with bounded write/read memory."""
 from __future__ import annotations
 
-import fcntl
+from . import _filelock as fcntl
 import gzip
 import hashlib
 import json

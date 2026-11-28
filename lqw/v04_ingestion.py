@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from copy import deepcopy
 from datetime import datetime, timedelta
 from decimal import Decimal, ROUND_HALF_UP
-import fcntl
+from . import _filelock as fcntl
 import hashlib
 import json
 import os

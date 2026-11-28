@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
-import fcntl
+from . import _filelock as fcntl
 import importlib
 import json
 import os

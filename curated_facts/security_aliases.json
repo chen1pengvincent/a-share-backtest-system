@@ -1,0 +1,105 @@
+{
+  "count": 4,
+  "description": "沪深 A 股跨代码更名或吸收合并导致的证券历史代码地址映射表。",
+  "schema": "security-aliases-v1",
+  "securities": [
+    {
+      "board": "SH_MAIN",
+      "code": "601360.SH",
+      "delist_date": null,
+      "list_date": "2012-01-16",
+      "market": "SSE",
+      "provider_addresses": [
+        {
+          "code": "601313.SH",
+          "end": "2018-02-28",
+          "start": "2012-01-16"
+        },
+        {
+          "code": "601360.SH",
+          "end": null,
+          "start": "2018-02-28"
+        }
+      ],
+      "security_id": "VENDOR_IDENTITY_SSE_601360_20120116"
+    },
+    {
+      "board": "SZ_MAIN",
+      "code": "001872.SZ",
+      "delist_date": null,
+      "list_date": "1993-05-05",
+      "market": "SZSE",
+      "provider_addresses": [
+        {
+          "code": "000022.SZ",
+          "end": "2018-12-26",
+          "start": "1993-05-05"
+        },
+        {
+          "code": "001872.SZ",
+          "end": null,
+          "start": "2018-12-26"
+        }
+      ],
+      "security_id": "VENDOR_IDENTITY_SZSE_001872_19930505"
+    },
+    {
+      "board": "SZ_MAIN",
+      "code": "001914.SZ",
+      "delist_date": null,
+      "list_date": "1994-09-28",
+      "market": "SZSE",
+      "provider_addresses": [
+        {
+          "code": "000043.SZ",
+          "end": "2019-12-16",
+          "start": "1994-09-28"
+        },
+        {
+          "code": "001914.SZ",
+          "end": null,
+          "start": "2019-12-16"
+        }
+      ],
+      "security_id": "VENDOR_IDENTITY_SZSE_001914_19940928"
+    },
+    {
+      "board": "CHINEXT",
+      "code": "302132.SZ",
+      "delist_date": null,
+      "list_date": "2010-08-27",
+      "market": "SZSE",
+      "provider_addresses": [
+        {
+          "code": "300114.SZ",
+          "end": "2025-02-17",
+          "start": "2010-08-27"
+        },
+        {
+          "code": "302132.SZ",
+          "end": null,
+          "start": "2025-02-17"
+        }
+      ],
+      "security_id": "VENDOR_IDENTITY_SZSE_302132_20100827"
+    }
+  ],
+  "canonical_security_ids": {
+    "600000.SH": "CN_A_SH_600000_19991110",
+    "600030.SH": "CN_A_SH_600030_20030106",
+    "600102.SH": "CN_A_SH_600102_19970828",
+    "600837.SH": "CN_A_SH_600837_19940224",
+    "601211.SH": "CN_A_SH_601211_20150626",
+    "688001.SH": "CN_A_SH_688001_20190722",
+    "000787.SZ": "CN_A_SZ_000787_19970626",
+    "300001.SZ": "CN_A_SZ_300001_20091030",
+    "300799.SZ": "CN_A_SZ_300799_20191029",
+    "000001.SZ": "CN_A_SZ_SDB_1991",
+    "688287.SH": "CN_EQUITY_GUANDIAN_832317",
+    "301192.SZ": "TRANSFER_IDENTITY_833874.BJ",
+    "301321.SZ": "TRANSFER_IDENTITY_833994.BJ",
+    "600018.SH": "VENDOR_IDENTITY_SSE_600018_20061026",
+    "T600018.SH": "VENDOR_IDENTITY_SSE_T600018_20000719",
+    "000003.SZ": "VENDOR_IDENTITY_SZSE_000003_19910703"
+  }
+}

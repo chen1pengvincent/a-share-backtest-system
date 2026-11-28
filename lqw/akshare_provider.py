@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
-import fcntl
+from . import _filelock as fcntl
 import hashlib
 import json
 import os

@@ -5,11 +5,28 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "a-share-backtest-system"
 version = "0.1.0"
-description = "A 股回测系统：以 Tushare 为日常主数据源的 macOS 本地独立 A 股日/周线量化回测与双口径对账系统"
+description = "A 股回测系统：填入个人 Tushare Token 即可跨平台从零构建全市场精度底座并运行的 A 股日/周线量化回测与双口径对账系统"
 readme = "README.md"
 license = "LicenseRef-Personal-NonCommercial"
 license-files = ["LICENSE"]
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+ashare = "lqw.cli:main"
 
 [tool.setuptools]
 packages = ["lqw"]

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-import fcntl
+from . import _filelock as fcntl
 import json
 import os
 from pathlib import Path

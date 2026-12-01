@@ -270,7 +270,10 @@ def _dispatch(store, task):
         guard_scheduled_task(store, task)
     from .historical_access import guard_task
     guard_task(store,kind,payload)
-    if kind == "v04_research":
+    if kind == "tushare_pull":
+        from .tushare_pull import run_task
+        run_task(store, task)
+    elif kind == "v04_research":
         from .v04_service import research_task
         research_task(store, task)
     elif kind == "v04_update":
@@ -655,7 +658,7 @@ def _work_loop(store, fd, worker_id, *, once, drain):
             time.sleep(0.5)
 
 
-def run_worker(store: Store, once=False, *, drain=False):
+def run_worker(store: Store, once=False, *, drain=False, scheduled=True):
     previous_term = None
     if threading.current_thread() is threading.main_thread():
         previous_term = signal.getsignal(signal.SIGTERM)
@@ -672,7 +675,7 @@ def run_worker(store: Store, once=False, *, drain=False):
             code = None
             schedule_stop = threading.Event()
             from .v04_scheduler import start_monitor
-            schedule_thread = start_monitor(store, schedule_stop) if not once else None
+            schedule_thread = start_monitor(store, schedule_stop) if scheduled and not once else None
             try:
                 code = _work_loop(store, fd, worker_id, once=once, drain=drain)
                 return code

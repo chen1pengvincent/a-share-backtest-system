@@ -153,7 +153,7 @@ class StrategyAdapter:
                 "history_gaps": gaps, "calendar_through_date": list(self.panel.calendar[:day_ordinal + 1]),
                 "account": deepcopy(account_view), **account_view}
 
-    def evaluate(self, day_ordinal, account, *, exit_policy="legacy", last_close=None):
+    def evaluate(self, day_ordinal, account, *, exit_policy="legacy", last_close=None, macro=None):
         context = self.context(day_ordinal, account)
         frozen = set()
         if exit_policy == "frozen_close":
@@ -173,9 +173,9 @@ class StrategyAdapter:
             context["_frozen_price_securities"] = sorted(frozen)
             if self.spec["kind"] != "python":
                 context["securities"] = [sid for sid in context["securities"] if sid not in frozen]
-        macro = {"mode": "independent"}
+        macro = macro or {"mode": "independent"}
         bound = {self.spec["version"]: self.spec}
-        entries, bbi_trace = self.bbi_funnel.entry_results(day_ordinal) if self.bbi_funnel is not None else (None, None)
+        entries, bbi_trace = self.bbi_funnel.entry_results(day_ordinal) if self.bbi_funnel is not None and macro.get("status") != "deny" else (None, None)
         strategy_context = self.requirement_guard.context(context) if self.requirement_guard is not None else context
         evaluated = evaluate_strategy(self.spec, strategy_context, lots=account["lots"],
                                       exit_definitions=bound, macro=macro, state=self.state, _entry_results=entries)
@@ -202,6 +202,8 @@ class StrategyAdapter:
         evaluated["position_management"] = management
         evaluated["candidates"] = candidates
         evaluated["exits"] = list(combined.values())
+        if macro["mode"] == "linked":
+            evaluated["macro"] = deepcopy(macro)
         self.state = deepcopy(evaluated["state"])
         self.last_evaluation = evaluated
         trace = {"date": context["date"], "strategy_kind": self.spec["kind"],

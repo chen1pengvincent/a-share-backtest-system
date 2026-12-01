@@ -1,0 +1,370 @@
+.pick-chart {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: var(--pick-chart-height, clamp(380px, 72vh, 1600px));
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.pick-chart * {
+  box-sizing: border-box;
+}
+.pick-chart button,
+.pick-chart select,
+.pick-chart input {
+  font: inherit;
+  color: inherit;
+}
+.pick-chart button,
+.pick-chart select {
+  border: 1px solid #d7e1da;
+  background: #fff;
+  border-radius: 5px;
+  min-height: 27px;
+  padding: 2px 7px;
+}
+.pick-chart button:hover:not(:disabled) {
+  background: #edf4ef;
+}
+.pick-chart button[aria-pressed="true"],
+.pick-chart button[aria-expanded="true"] {
+  background: #e5f1e9;
+  border-color: #92b8a4;
+  color: #22684f;
+}
+.pick-chart .pc-controls,
+.pick-chart .pc-bar,
+.pick-chart .pc-facts,
+.pick-chart .pc-zoom,
+.pick-chart .pc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.pick-chart .pc-controls,
+.pick-chart .pc-bar {
+  font-size: 13px;
+}
+.pick-chart .pc-controls {
+  position: relative;
+  z-index: 3;
+}
+.pick-chart .pc-period {
+  display: inline-flex;
+  margin-right: 3px;
+}
+.pick-chart .pc-period button + button {
+  margin-left: -1px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.pick-chart .pc-period button:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.pick-chart .pc-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 4;
+  width: min(410px, 100%);
+  max-height: min(60vh, 560px);
+  overflow: auto;
+  display: grid;
+  gap: 9px;
+  padding: 12px;
+  background: var(--paper, #fff);
+  border: 1px solid #c6d6cb;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px #203b3026;
+}
+.pick-chart .pc-options header,
+.pick-chart .pc-order li,
+.pick-chart .pc-saved {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.pick-chart .pc-options header {
+  justify-content: space-between;
+}
+.pick-chart .pc-options p,
+.pick-chart .pc-help p {
+  margin: 0;
+}
+.pick-chart .pc-options label:not(.pc-choice) {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.pick-chart .pc-options input:not([type="checkbox"]),
+.pick-chart .pc-options select {
+  width: 100%;
+  border: 1px solid #c7d7cd;
+  border-radius: 5px;
+  padding: 5px;
+  min-height: 31px;
+}
+.pick-chart .pc-options input[type="color"] {
+  padding: 2px;
+}
+.pick-chart .pc-style-fields,
+.pick-chart .pc-choices {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pick-chart .pc-style-fields label {
+  flex: 1;
+}
+.pick-chart .pc-line-preview {
+  width: 30px;
+  align-self: center;
+}
+.pick-chart .pc-options small {
+  color: #506259;
+  font-size: 12px;
+}
+.pick-chart .pc-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.pick-chart .pc-choice input {
+  accent-color: var(--green);
+}
+.pick-chart .pc-order {
+  padding-left: 16px;
+  margin: 0;
+}
+.pick-chart .pc-order li + li {
+  margin-top: 3px;
+}
+.pick-chart .pc-order li span {
+  flex: 1;
+}
+.pick-chart .pc-saved {
+  border-bottom: 1px solid var(--border);
+  padding: 5px 0;
+}
+.pick-chart .pc-saved code {
+  font-size: 12px;
+  flex: 1 1 100%;
+  overflow-wrap: anywhere;
+}
+.pick-chart .pc-options pre {
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pick-chart .pc-facts,
+.pick-chart .pc-dates,
+.pick-chart .pc-help {
+  font-size: 12px;
+  color: #596e61;
+}
+.pick-chart .pc-up {
+  color: #a63443;
+}
+.pick-chart .pc-down {
+  color: #167252;
+}
+.pick-chart .pc-bar {
+  gap: 4px 9px;
+}
+.pick-chart .pc-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.pick-chart .pc-count {
+  font-weight: 600;
+}
+.pick-chart .pc-zoom {
+  margin-inline-start: auto;
+}
+.pick-chart .pc-viewport {
+  flex: 1;
+  min-height: 110px;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pick-chart .pc-pane {
+  margin: 0;
+  padding: 0;
+}
+.pick-chart .pc-pane-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 9px;
+  min-height: 19px;
+  font-size: 12px;
+  color: #4a6154;
+}
+.pick-chart .pc-pane-head strong {
+  color: var(--ink);
+}
+.pick-chart .pc-pane-head b {
+  font-weight: 500;
+}
+.pick-chart .pc-pane-head i {
+  display: inline-block;
+  width: 13px;
+  margin-right: 3px;
+  vertical-align: middle;
+}
+.pick-chart .pc-plot {
+  position: relative;
+}
+.pick-chart .pc-canvas {
+  position: absolute;
+  inset: 0;
+}
+.pick-chart .pc-surface {
+  position: absolute;
+  left: 62px;
+  right: 10px;
+  top: 0;
+  bottom: 0;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: crosshair;
+}
+.pick-chart .pc-surface:active {
+  cursor: grabbing;
+}
+.pick-chart .pc-surface i {
+  position: absolute;
+  pointer-events: none;
+}
+.pick-chart .pc-vertical,
+.pick-chart .pc-signal {
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed #73877c;
+}
+.pick-chart .pc-signal {
+  border-color: #a07837;
+}
+.pick-chart .pc-horizontal {
+  left: 0;
+  right: 0;
+  border-top: 1px dotted #73877c;
+}
+.pick-chart .pc-horizontal span {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  background: #334b3c;
+  color: #fff;
+  font: 11px system-ui;
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+.pick-chart .pc-horizontal span:empty {
+  display: none;
+}
+.pick-chart .pc-no-value {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #627568;
+  font-size: 12px;
+  pointer-events: none;
+}
+.pick-chart .pc-grip {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 11px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: row-resize;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.pick-chart .pc-grip:before,
+.pick-chart .pc-grip:after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  pointer-events: none;
+}
+.pick-chart .pc-grip:before {
+  left: 0;
+  right: 0;
+  background: var(--border);
+  height: 1px;
+}
+.pick-chart .pc-grip:after {
+  left: 50%;
+  width: 32px;
+  height: 3px;
+  border-radius: 3px;
+  transform: translate(-50%, -50%);
+  background: #8c9c91;
+}
+.pick-chart .pc-grip:focus-visible:after,
+.pick-chart .pc-grip:hover:after {
+  width: 46px;
+  background: var(--green);
+}
+.pick-chart .pc-dates {
+  position: relative;
+  height: 19px;
+  margin: 0 10px 0 62px;
+  white-space: nowrap;
+}
+.pick-chart .pc-dates time {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+.pick-chart .pc-dates time.pc-first {
+  left: 0;
+  transform: none;
+}
+.pick-chart .pc-dates time.pc-last {
+  right: 0;
+  transform: none;
+  font-weight: 600;
+}
+.pick-chart .pc-dates-narrow {
+  height: 35px;
+}
+.pick-chart .pc-dates-narrow time.pc-last {
+  top: 16px;
+}
+.pick-chart .pc-help summary {
+  cursor: pointer;
+}
+.pick-chart .pc-empty,
+.pick-chart .pc-error {
+  padding: 8px;
+}
+.pick-chart .pc-error {
+  color: #a34236;
+}
+@media (pointer: coarse) {
+  .pick-chart .pc-grip {
+    height: 22px;
+  }
+  .pick-chart .pc-controls button,
+  .pick-chart .pc-options button {
+    min-height: 35px;
+  }
+}

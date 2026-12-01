@@ -468,3 +468,115 @@ def test_factor_strategy_save_does_not_run_python(client,tmp_path):
     response=api.post("/api/v1/strategies",json={"name":"factor","spec":{"strategy":spec}})
     assert response.status_code == 200, response.text
     assert not marker.exists()
+
+
+def test_workspace_backup_history_download_and_restore(client, tmp_path):
+    import hashlib
+    import io
+    import zipfile
+    from lqw.worker import _dispatch
+    from lqw.research_assets import save_version, resolve_asset
+
+    api, store, guard = client
+    asset = save_version(store, {"asset_type": "factor", "family_id": "saved-factor",
+        "definition": {"name": "备份读回", "kind": "momentum", "window": 5, "price_basis": "raw"}})
+    unregistered = store.root / "daily-backtests/run/result/only-in-original.txt"
+    unregistered.parent.mkdir(parents=True)
+    unregistered.write_text("unregistered run file")
+    initial = api.post("/api/v1/migrations/export", json={}).json()
+    task_id = initial["task_id"]
+    uri = f"/api/v1/migrations/exports/{task_id}/download"
+    assert api.get(uri).status_code == 409
+    _dispatch(store, store.claim("worker"))
+    archive = api.get(uri)
+    assert archive.status_code == 200
+    assert archive.headers["content-type"] == "application/zip"
+    assert archive.headers["content-disposition"].startswith('attachment; filename="workspace-')
+    assert hashlib.sha256(archive.content).hexdigest() == store.task(task_id)["result"]["sha256"]
+    with zipfile.ZipFile(io.BytesIO(archive.content)) as zip_file:
+        assert "workspace.sqlite3" in zip_file.namelist() and "manifest.json" in zip_file.namelist()
+        assert not any(name.startswith("daily-backtests/") for name in zip_file.namelist())
+    source = tmp_path / "downloaded.lqw.zip"
+    source.write_bytes(archive.content)
+    restored = api.post("/api/v1/migrations/import", json={"path": str(source)}).json()
+    _dispatch(store, store.claim("worker"))
+    page = api.get("/api/v1/migrations/tasks?limit=1").json()
+    assert page["next_offset"] == 1 and page["latest_export"]["id"] == task_id
+    assert page["latest_export"]["download_url"] == uri
+    imported = page["tasks"][0]
+    assert imported["id"] == restored["task_id"] and imported["kind"] == "import"
+    assert imported["result"]["activated"] is False and imported["result"]["schedule_enabled"] is False
+    assert imported["result"]["archive_sha256"] == hashlib.sha256(archive.content).hexdigest()
+    assert imported["download_url"] is None and imported["result"]["exact_replay_available"] is True
+    copy = Store(imported["result"]["path"])
+    assert copy.root != store.root and copy.meta("instance_id") == imported["result"]["instance_id"]
+    assert resolve_asset(copy, asset["id"])["definition"] == asset["definition"]
+    assert not (copy.root / "daily-backtests/run/result/only-in-original.txt").exists()
+    # Plenty of newer unrelated jobs must not displace migration history.
+    with store.connect() as db:
+        db.executemany("INSERT INTO tasks(id,kind,payload,idempotency_key,status,created_at,updated_at) VALUES(?, 'demo', '{}', ?, 'queued', ?, ?)",
+                       [(f"other-{i}", f"k-{i}", "2100-01-01", "2100-01-01") for i in range(505)])
+    assert not any(task["id"] == task_id for task in store.tasks())
+    assert api.get("/api/v1/migrations/tasks?offset=1&limit=1").json()["tasks"][0]["id"] == task_id
+    assert api.get("/api/v1/migrations/exports/other-0/download").status_code == 404
+    denied = {"Origin": "https://outside.example"}
+    assert api.get(uri, headers=denied).status_code == 403
+    api.cookies.clear()
+    assert api.get(uri).status_code == 403 and api.get("/api/v1/migrations/tasks").status_code == 403
+
+
+def test_workspace_backup_only_serves_intact_regular_file_from_current_exports(client, tmp_path):
+    from lqw.worker import _dispatch
+    api, store, _ = client
+    old = api.post("/api/v1/migrations/export", json={}).json()["task_id"]
+    _dispatch(store, store.claim("worker"))
+    task = api.post("/api/v1/migrations/export", json={}).json()["task_id"]
+    _dispatch(store, store.claim("worker"))
+    path = Path(store.task(task)["result"]["path"])
+    uri = f"/api/v1/migrations/exports/{task}/download"
+    outside = tmp_path / "elsewhere.lqw.zip"
+    path.rename(outside)
+    assert api.get(uri).status_code == 404
+    path.symlink_to(outside)
+    assert api.get(uri).status_code == 404
+    history = api.get("/api/v1/migrations/tasks?limit=1").json()
+    assert history["tasks"][0]["download_url"] is None and history["latest_export"]["id"] == old
+    path.unlink()
+    path.write_bytes(bytes(outside.stat().st_size))
+    assert api.get(uri).status_code == 409
+
+
+def test_market_csv_from_registered_panel_without_a_backtest(client, tmp_path):
+    import csv
+    import io
+    from test_data_integrity import make_fixture
+    api, store, _ = client
+    panel = tmp_path / "selected-panel"
+    make_fixture(panel)
+    meta = json.loads((panel / "meta.json").read_text())
+    meta["benchmarks"] = {"CSI300": {"ts_code": "000300.SH", "rows": [
+        {"date": "2020-01-02", "close": "3000.00"}, {"date": "2020-01-06", "close": "3300.125"}]}}
+    meta["securities"][0]["name"] = "=external name"
+    (panel / "meta.json").write_text(json.dumps(meta))
+    api.app.state.daily_backtests.data = panel
+    query = {"dataset": meta["dataset_identity"], "kind": "index", "code": "CSI300",
+             "start": "2020-01-02", "end": "2020-01-06"}
+    route = "/api/v1/workbench/market-csv"
+    response = api.get(route, params=query)
+    assert response.status_code == 200 and response.content.startswith(b"\xef\xbb\xbf")
+    assert response.headers["X-Row-Count"] == "3" and 'index-CSI300-2020-01-02-2020-01-06.csv' in response.headers["content-disposition"]
+    def rows(reply):
+        return list(csv.DictReader(io.StringIO(reply.content.decode("utf-8-sig"))))
+    assert [r["收盘点位（点）"] for r in rows(response)] == ["3000.00", "", "3300.125"]
+    assert all(r["数据版本"] == meta["dataset_identity"] for r in rows(response))
+    symbol = meta["securities"][0]["code"]
+    stock = api.get(route, params={**query, "kind": "stock", "code": symbol, "end": "2020-01-05"})
+    assert stock.status_code == 200 and stock.headers["X-Row-Count"] == "2"
+    assert rows(stock)[0]["原始收盘价（元）"] == "1.0000" and rows(stock)[0]["证券代码"] == symbol
+    assert rows(stock)[0]["证券名称"] == "'=external name"
+    assert not (store.root / "daily-backtests").exists() or not list((store.root / "daily-backtests").iterdir())
+    for wrong in ({"dataset": "unregistered"}, {"kind": "arbitrary"}, {"code": "unknown"},
+                  {"start": "2020-01-04", "end": "2020-01-05"}):
+        assert api.get(route, params={**query, **wrong}).status_code in {400, 409}
+    api.cookies.clear()
+    assert api.get(route, params=query).status_code == 403

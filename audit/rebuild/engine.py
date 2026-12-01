@@ -244,7 +244,7 @@ class Engine:
                  fill_model="full", participation="0.05", exit_policy="frozen_close",
                  dividend_tax="none", data_requirement=None, corporate_evidence_gaps=None,
                  fractional_shares="require_evidence", delisting_policy="require_evidence", rebalance_at_open=False,
-                 history_calendar_window=None, registered_inputs=False, joinquant_target_shares=False, joinquant_reference_fees=False, recorded_openings=None):
+                 history_calendar_window=None, registered_inputs=False, joinquant_target_shares=False, joinquant_reference_fees=False, recorded_openings=None, research_window=None):
         self.panel, self.table, self.spec = panel, table, normalize_strategy(spec)
         self.data_requirement = data_requirement
         self.corporate_evidence_gaps = corporate_evidence_gaps or {}
@@ -256,6 +256,7 @@ class Engine:
         self.fractional_shares, self.delisting_policy = fractional_shares, delisting_policy
         self.rebalance_at_open, self._opening_intent = rebalance_at_open, None
         self.recorded_openings = recorded_openings or {}
+        self.research_window = research_window
         self.joinquant_reference_fees = joinquant_reference_fees
         self.joinquant_target_shares = joinquant_target_shares
         self.history_calendar_window = history_calendar_window
@@ -269,7 +270,7 @@ class Engine:
         self.corporate = corporate or Corporate(panel)
         self.rules = RuleResolver(panel)
         self._corporate_reconciled = {}
-        fast_bbi = self.spec["kind"] == "bbi_pullback" and not self.spec["factor_layers"]
+        fast_bbi = self.spec["kind"] == "bbi_pullback" and not self.spec["factor_layers"] and not research_window
         self.funnel = S.Funnel(panel, table, self.spec) if fast_bbi else None
         self.strategy_adapter = None if fast_bbi else StrategyAdapter(panel, self.spec, kdj_mode=kdj_mode, table=table,
                                                                        data_requirement=data_requirement, history_calendar_window=history_calendar_window, registered_inputs=registered_inputs)
@@ -1267,8 +1268,14 @@ class Engine:
                     candidates = [row for row in candidates if row["security_id"] not in selling
                                   and (spec["portfolio"]["add_to_existing"] or row["security_id"] not in held)]
                 else:
+                    macro = None
+                    if self.research_window is not None:
+                        window = self.research_window
+                        macro = {"mode": "linked", "date": day, "rule_version": window["version"],
+                                 "status": "allow" if window["start"] <= day <= window["end"] else "deny",
+                                 "evidence_kind": "retrospective_window"}
                     candidates, trace, exit_rows, proposals = self.strategy_adapter.evaluate(
-                        day_ordinal, account, exit_policy=self.exit_policy, last_close=self._frozen_close_for_day)
+                        day_ordinal, account, exit_policy=self.exit_policy, last_close=self._frozen_close_for_day, macro=macro)
                 for row in exit_rows:
                     for reason in row.get("reasons") or ["none"]:
                         self.exit_reasons[reason.split(":")[0]] = self.exit_reasons.get(reason.split(":")[0], 0) + 1

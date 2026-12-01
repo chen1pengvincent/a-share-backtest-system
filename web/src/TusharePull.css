@@ -1,0 +1,279 @@
+.ts-pull {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.ts-pull h2,
+.ts-pull p,
+.ts-pull-summary p {
+  margin: 0;
+}
+.ts-pull p,
+.ts-pull small,
+.ts-pull-count,
+.ts-pull-summary p {
+  color: var(--muted, #53645e);
+  line-height: 1.6;
+}
+.ts-pull fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.ts-pull legend {
+  font-weight: 650;
+  margin-bottom: 0.25rem;
+}
+.ts-pull form,
+.ts-pull-job {
+  display: grid;
+  gap: 0.75rem;
+}
+.ts-pull label {
+  display: grid;
+  gap: 0.35rem;
+}
+.ts-pull input:not([type="checkbox"]) {
+  border: 1px solid #bdc8c3;
+  border-radius: 6px;
+  padding: 0.65rem;
+  width: 100%;
+  min-width: 0;
+  color: inherit;
+  background: transparent;
+}
+.ts-pull-line,
+.ts-pull-actions,
+.ts-pull-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.ts-pull-actions {
+  justify-content: flex-start;
+}
+.ts-pull-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+.ts-pull-groups label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.ts-pull-job {
+  background: #f3f6f4;
+  border-radius: 8px;
+  padding: 1rem;
+}
+.ts-pull-job progress {
+  width: 100%;
+  height: 0.75rem;
+  accent-color: #28705b;
+}
+.ts-pull-job code {
+  overflow-wrap: anywhere;
+}
+.ts-pull-job button,
+.ts-pull form button {
+  justify-self: start;
+}
+.ts-pull-summary {
+  padding: 1rem 0;
+}
+
+.ts-chooser,
+.ts-directory,
+.ts-entry-detail,
+.ts-panel-help {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ts-chooser {
+  border-top: 1px solid var(--border);
+  padding-top: 1.1rem;
+}
+.ts-chooser h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.ts-account,
+.ts-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ts-account,
+.ts-roster,
+.ts-panel-help {
+  padding: 14px;
+  border-radius: 8px;
+  background: #eef4ef;
+}
+.ts-account small,
+.ts-entry-line small,
+.ts-field-list small {
+  display: block;
+}
+.ts-account a,
+.ts-entry-detail a {
+  color: var(--green);
+  text-decoration: underline;
+}
+.ts-account .table-link {
+  padding: 0;
+}
+.ts-directory {
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ts-entry + .ts-entry {
+  border-top: 1px solid var(--border);
+}
+.ts-entry-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+}
+.ts-entry-line > label {
+  flex: 1;
+  min-width: 0;
+}
+.ts-entry-line strong,
+.ts-field-list b {
+  overflow-wrap: anywhere;
+}
+.ts-pull label.ts-check,
+.ts-entry-line label,
+.ts-markets label,
+.ts-field-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ts-entry-line input,
+.ts-markets input,
+.ts-field-list input,
+.ts-tools input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+}
+.ts-purpose,
+.ts-markets,
+.ts-directory-title,
+.ts-tools,
+.ts-roster,
+.ts-pager,
+.ts-submit,
+.ts-inline-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ts-purpose button,
+.ts-chooser button:not(.button),
+.ts-inline-form button {
+  color: var(--green);
+  background: var(--paper);
+  border: 1px solid #b9cabe;
+  border-radius: 6px;
+  padding: 6px 10px;
+  min-height: 34px;
+  font: inherit;
+  font-size: 14px;
+}
+.ts-purpose button[aria-pressed="true"] {
+  color: white;
+  background: #195e49;
+  border-color: #195e49;
+}
+.ts-chooser button:disabled {
+  opacity: 0.55;
+}
+.ts-markets {
+  padding: 6px 0;
+  gap: 12px 20px;
+}
+.ts-grant {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.ts-entry-detail {
+  border-top: 1px solid var(--border);
+  padding: 14px;
+  background: #f6f8f4;
+}
+.ts-tools > label:first-child:not(.ts-check) {
+  flex: 1 1 180px;
+}
+.ts-tools input,
+.ts-tools select,
+.ts-params input {
+  background: white;
+  font: inherit;
+}
+.ts-tools select {
+  border: 1px solid #bdc8c3;
+  border-radius: 6px;
+  min-height: 40px;
+}
+.ts-field-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 6px;
+  max-height: 300px;
+  overflow: auto;
+}
+.ts-field-list label {
+  align-items: flex-start;
+  padding: 5px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+.ts-field-list b {
+  font-size: 13px;
+  font-weight: 500;
+}
+.ts-params {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  margin-top: 10px;
+}
+.ts-pager {
+  justify-content: center;
+}
+.ts-submit {
+  padding: 12px 0;
+}
+@media (max-width: 640px) {
+  .ts-account,
+  .ts-dates {
+    grid-template-columns: 1fr;
+  }
+  .ts-entry-line {
+    flex-wrap: wrap;
+  }
+  .ts-entry-line > label {
+    min-width: 62%;
+  }
+  .ts-grant {
+    overflow-wrap: anywhere;
+  }
+  .ts-entry-line button {
+    margin-left: 24px;
+  }
+}

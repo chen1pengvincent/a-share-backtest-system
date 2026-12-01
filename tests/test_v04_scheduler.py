@@ -462,7 +462,7 @@ def test_v04_tick_cli_invokes_scheduler_and_drains_worker_without_ui(tmp_path, m
     with pytest.raises(SystemExit) as exited:
         launcher.main()
     assert exited.value.code == 0
-    assert calls == [("tick", tmp_path.resolve()), ("worker", {"drain": True})]
+    assert calls == [("tick", tmp_path.resolve()), ("worker", {"drain": True, "scheduled": False})]
 
 
 def test_schedule_api_rejects_forged_time_and_has_no_implicit_install(tmp_path, monkeypatch):

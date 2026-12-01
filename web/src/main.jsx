@@ -33,7 +33,6 @@ import {
   AISavedDrafts,
 } from "./AIControls.jsx";
 import {
-  pages,
   statusLabels,
   evidenceLabels,
   isActive,
@@ -62,6 +61,17 @@ import {
   issueTerms,
 } from "./glossary.js";
 import "./styles.css";
+import "./workbench.css";
+import { version as workbenchVersion } from "../package.json";
+import { ResearchAssets } from "./ResearchAssets.jsx";
+import { ResearchRuns } from "./ResearchRuns.jsx";
+import DailyStrategyPicks from "./DailyStrategyPicks.jsx";
+import { ResearchReportDownload } from "./ResearchReportDownload.jsx";
+import { WorkspaceExports } from "./WorkspaceExports.jsx";
+import { TusharePull, TusharePullStatus } from "./TusharePull.jsx";
+import { ResearchDataGuide } from "./ResearchDataGuide.jsx";
+import { workPages, ownerOf, readRoute } from "./workbenchRoutes.js";
+import { ResearchHome, DataOverview, ResearchHistory, Archive, TaskLinks } from "./WorkbenchOverview.jsx";
 
 echarts.use([
   LineChart,
@@ -161,6 +171,7 @@ function Icon({ name, size = 20 }) {
       "M20 6c0 2-4 3-8 3S4 8 4 6s4-3 8-3 8 1 8 3z M4 6v6c0 2 4 3 8 3s8-1 8-3V6 M4 12v6c0 2 4 3 8 3s8-1 8-3v-6",
     play: "m8 4 12 8-12 8z",
     chart: "M3 3v18h18 M6 16l4-6 4 3 6-8",
+    candles: "M5 3v4m0 8v5m-2-13h4v8H3z M12 1v4m0 8v6m-2-14h4v8h-4z M19 5v4m0 8v5m-2-13h4v8h-4z",
     layers: "m12 3 10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5",
     globe:
       "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M3 12h18 M12 3c5 5 5 13 0 18-5-5-5-13 0-18z",
@@ -691,7 +702,85 @@ function Curve({ run }) {
 
 function App() {
   const [state, setState] = useState(initialState);
-  const [page, setPage] = useState(() => new URLSearchParams(window.location.search).get("page") === "daily-backtests" ? "daily-backtests" : "v04");
+  const [route, setRoute] = useState(readRoute);
+  const page = route.page;
+  const position = useRef(Number(window.history.state?.researchIndex) || 0);
+  const travel = useRef(0);
+  const applyLocation = useCallback(() => {
+    setRoute(readRoute());
+    setTask(null);
+    setError("");
+    setNotice("");
+    window.scrollTo(0, 0);
+  }, []);
+  const setPage = useCallback(
+    (next, args = {}) => {
+      const ticket = ++travel.current;
+      const resume = () => {
+        if (ticket !== travel.current) return;
+        const url = new URL(window.location.href);
+        url.search = "";
+        url.hash = "";
+        url.searchParams.set("page", next);
+        for (const [key, value] of Object.entries(args || {})) {
+          if (value !== undefined && value !== null && value !== "")
+            url.searchParams.set(key, String(value));
+        }
+        if (url.href !== window.location.href) {
+          const current = readRoute();
+          if (
+            current.page === "assets" &&
+            current.action === "new" &&
+            next === "assets" &&
+            args.action === "draft"
+          ) {
+            window.history.replaceState(
+              { researchIndex: position.current },
+              "",
+              url,
+            );
+          } else {
+            position.current++;
+            window.history.pushState(
+              { researchIndex: position.current },
+              "",
+              url,
+            );
+          }
+        }
+        applyLocation();
+      };
+      const event = new CustomEvent("workbench-before-navigate", {
+        cancelable: true,
+        detail: { resume },
+      });
+      if (window.dispatchEvent(event)) resume();
+    },
+    [applyLocation],
+  );
+  useEffect(() => {
+    function back() {
+      const target = Number(window.history.state?.researchIndex) || 0;
+      if (target === position.current) return;
+      const ticket = ++travel.current;
+      const resume = () => {
+        if (ticket !== travel.current) return;
+        position.current = target;
+        applyLocation();
+      };
+      const cancel = () => {
+        if (ticket === travel.current)
+          window.history.go(position.current - target);
+      };
+      const event = new CustomEvent("workbench-before-navigate", {
+        cancelable: true,
+        detail: { resume, cancel },
+      });
+      if (window.dispatchEvent(event)) resume();
+    }
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, [applyLocation]);
   const [loading, setLoading] = useState(true);
   const [connected, setConnected] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -707,7 +796,6 @@ function App() {
     }),
   );
   const start = useCallback(async () => {
-    setLoading(true);
     try {
       await openSession();
       await refresh();
@@ -774,18 +862,31 @@ function App() {
         : "请求已接受，处理结果见任务记录。",
     );
   const viewRun = async (id) => {
-    const run = await act(() => api(`/runs/${encodeURIComponent(id)}`));
-    if (run) {
-      setSelectedRun(run);
-      setPage("results");
-    }
+    setPage("results", { id });
   };
+  useEffect(() => {
+    let live = true;
+    setSelectedRun(null);
+    if (connected && page === "results" && route.id) {
+      api("/runs/" + encodeURIComponent(route.id))
+        .then((r) => {
+          if (live) setSelectedRun(r);
+        })
+        .catch((e) => {
+          if (live) setError(e.message);
+        });
+    }
+    return () => {
+      live = false;
+    };
+  }, [connected, page, route.id]);
   const viewTask = async (id) => {
     const result = await act(() => api(`/tasks/${encodeURIComponent(id)}`));
     if (result) setTask(result);
   };
   const demo = () => enqueue("/demo", {});
-  const title = pages.find((x) => x[0] === page)?.[1];
+  const group = ownerOf(route);
+  const title = workPages.find((x) => x[0] === group)?.[1];
   const shared = {
     state,
     busy,
@@ -797,13 +898,12 @@ function App() {
     viewRun,
     viewTask,
   };
-  const active = state.tasks.filter((t) => isActive(t.status));
   return (
-    <div className="app-shell">
+    <div className={page === "picks" ? "app-shell app-shell-picks" : "app-shell"}>
       <aside className="sidebar">
         <a
-          href="#"
           className="brand"
+          href="?page=home"
           onClick={(e) => {
             e.preventDefault();
             setPage("home");
@@ -816,41 +916,22 @@ function App() {
           </span>
           <span>
             <b>知衡</b>
-            <small>LOCAL QUANT LAB</small>
+            <small>A 股研究工作台</small>
           </span>
         </a>
-        <div className="workspace-tag">
-          <span className="dot" />
-          个人研究工作区<span>LOCAL</span>
-        </div>
         <nav aria-label="工作台导航">
-          {pages.filter(([id]) => state.environment?.mode !== "daily_research" || id === "daily-backtests").map(([id, label, icon], i) => (
-            <React.Fragment key={id}>
-              {(i === 0 || i === 5 || i === 8) && (
-                <div className="nav-label">
-                  {i === 0
-                    ? "研究工作区"
-                    : i === 5
-                      ? "证据与探索"
-                      : "工作区管理"}
-                </div>
-              )}
-              <button
-                className={`nav-item ${page === id ? "active" : ""}`}
-                aria-label={label}
-                aria-current={page === id ? "page" : undefined}
-                onClick={() => {
-                  setPage(id);
-                  setError("");
-                }}
-              >
-                <Icon name={icon} />
-                <span>{label}</span>
-                {id === "daily" && active.length > 0 && (
-                  <em>{active.length}</em>
-                )}
-              </button>
-            </React.Fragment>
+          <div className="nav-label">个人研究</div>
+          {workPages.map(([id, label, icon]) => (
+            <button
+              key={id}
+              className={`nav-item ${group === id ? "active" : ""}`}
+              aria-label={label}
+              aria-current={group === id ? "page" : undefined}
+              onClick={() => setPage(id)}
+            >
+              <Icon name={icon} />
+              <span>{label}</span>
+            </button>
           ))}
         </nav>
         <div className="sidebar-footer">
@@ -858,8 +939,8 @@ function App() {
             <Icon name="database" />
           </div>
           <div>
-            <b>本机研究 · 明确外发</b>
-            <small>AI 仅按预览手动发送</small>
+            <b>本机研究工作区</b>
+            <small>V{workbenchVersion} · 草稿与版本存于本机</small>
           </div>
         </div>
       </aside>
@@ -885,7 +966,6 @@ function App() {
           </div>
         </header>
         <main>
-          <PageTerms page={page} />
           {error && (
             <div role="alert" className="message error">
               <Icon name="warning" />
@@ -928,18 +1008,141 @@ function App() {
               <span className="spinner" />
               正在打开本地研究工作区…
             </div>
-          ) : !connected ? (
-            <Empty title="从本地应用建立安全会话" icon="settings">
-              请通过应用启动器打开此工作台。地址中的一次性凭证会立即移除；页面不会保存
-              Token。
+          ) : !connected && !state.workspace ? (
+            <Empty title="重新打开本地工作台" icon="settings">
+              在 Mac 上双击项目 scripts 文件夹里的「打开研究工作台.command」。它会打开已连接的首页，你可以从那里找回草稿和研究记录。
             </Empty>
           ) : (
             <>
-              {page === "home" && <Home {...shared} />}
-              {page === "v04" && <V04Workbench {...shared} />}
-              {page === "daily-backtests" && <DailyBacktests />}
-              {page === "strategies" && <Strategies {...shared} />}
-              {page === "data" && <DataPage {...shared} />}
+              {group === "runs" && (
+                <nav className="wk-subnav" aria-label="运行与结果">
+                  <button
+                    aria-current={
+                      page === "runs" && !route.record ? "page" : undefined
+                    }
+                    onClick={() => setPage("runs")}
+                  >
+                    发起研究
+                  </button>
+                  <button
+                    aria-current={
+                      page === "history" || route.record ? "page" : undefined
+                    }
+                    onClick={() => setPage("history")}
+                  >
+                    历史记录与对比
+                  </button>
+                </nav>
+              )}
+              {group === "accounts" && (
+                <nav className="wk-subnav" aria-label="每日管理">
+                  <button
+                    aria-current={page !== "daily" ? "page" : undefined}
+                    onClick={() => setPage("accounts")}
+                  >
+                    每日计划与账户
+                  </button>
+                  <button
+                    aria-current={page === "daily" ? "page" : undefined}
+                    onClick={() => setPage("daily")}
+                  >
+                    定期研究与候选
+                  </button>
+                </nav>
+              )}
+              {page === "home" && (
+                <ResearchHome state={state} onNavigate={setPage} />
+              )}
+              {page === "picks" && (
+                <DailyStrategyPicks onNavigate={setPage} strategyId={route.strategy}
+                  datasetId={route.dataset} date={route.date} recordId={route.record} />
+              )}
+              {page === "assets" && (
+                <ResearchAssets
+                  type={route.type || "factor"}
+                  intent={route}
+                  onNavigate={setPage}
+                  onSaved={refresh}
+                  onRun={(x) =>
+                    setPage("runs", {
+                      type:
+                        x.asset_type === "macro-period"
+                          ? "macro"
+                          : x.asset_type,
+                      id: x.id,
+                    })
+                  }
+                />
+              )}
+              {page === "assets" && (
+                <TaskLinks
+                  onNavigate={setPage}
+                  label="宏观证据与专业编辑"
+                  links={[
+                    ["宏观发布资料与研究结论", "v04", { tab: "macro" }],
+                    ["宏观历史分段与快照实验", "macro"],
+                    ["快照策略、中文草稿与 Python", "strategies"],
+                    ["结构化策略与因子作用层", "v04", { tab: "strategies" }],
+                  ]}
+                />
+              )}
+              {page === "runs" && (
+                <ResearchRuns
+                  type={route.type || "strategy"}
+                  assetId={route.id}
+                  datasetId={route.dataset}
+                  recordId={route.record}
+                  compareId={route.compare}
+                  draftId={route.draft}
+                  onNavigate={setPage}
+                />
+              )}
+              {page === "runs" && (
+                <TaskLinks
+                  onNavigate={setPage}
+                  label="其他运行方式与专业参数"
+                  links={[
+                    ["日线模板、Python 与精细回测", "daily-backtests"],
+                    ["快照策略回测", "backtest"],
+                    ["全市场研究与样例验证", "v04", { tab: "research" }],
+                    ["滚动研究、账户与因子比较", "research"],
+                    ["宏观历史分段对照", "macro"],
+                  ]}
+                />
+              )}
+              {page === "history" && (
+                <ResearchHistory route={route} onNavigate={setPage} />
+              )}
+              {page === "archive" && <Archive id={route.id} />}
+              {(page === "accounts" || page === "v04") && (
+                <V04Workbench
+                  key={[page, route.tab, route.id, route.draft].join(":")}
+                  initialTab={
+                    page === "accounts" ? "daily" : route.tab || "strategies"
+                  }
+                  accountId={page === "accounts" ? route.id : undefined}
+                  reportId={route.tab === "reports" ? route.id : undefined}
+                  draftId={route.draft}
+                  section={route.section}
+                  onNavigate={setPage}
+                />
+              )}
+              {page === "daily-backtests" && (
+                <DailyBacktests
+                  key={route.id}
+                  initialRecord={route.id}
+                  initialCompare={route.compare}
+                />
+              )}
+              {page === "strategies" && (
+                <Strategies key={route.id} {...shared} initialId={route.id} />
+              )}
+              {page === "data" && (
+                <DataOverview {...shared} onNavigate={setPage}>
+                  <TusharePullStatus onOpen={() => setPage("settings", { section: "tushare" })} />
+                </DataOverview>
+              )}
+              {page === "sources" && <DataPage {...shared} />}
               {page === "backtest" && <Backtest {...shared} />}
               {page === "results" && (
                 <Results {...shared} selectedRun={selectedRun} />
@@ -947,12 +1150,12 @@ function App() {
               {page === "research" && <Research {...shared} />}
               {page === "macro" && <Macro {...shared} />}
               {page === "daily" && <Daily {...shared} />}
-              {page === "settings" && <Settings {...shared} />}
+              {page === "settings" && <Settings {...shared} route={route} />}
             </>
           )}
           <footer className="page-footer">
             <span>知衡 · 本地 A 股量化研究</span>
-            <span>研究可信 · 可解释 · 可复现</span>
+            <span>本机工作区</span>
           </footer>
         </main>
       </div>
@@ -1299,161 +1502,6 @@ function Heading({ eyebrow, title, children, action }) {
     </div>
   );
 }
-function Home({ state, busy, demo, setPage, viewRun, viewTask }) {
-  const latest = state.snapshots[0];
-  const completed = state.runs.filter((r) => isSuccessful(r.status));
-  return (
-    <>
-      <Heading
-        eyebrow="RESEARCH OVERVIEW"
-        title="每一个结论，都有依据。"
-        action={
-          <Button icon="plus" onClick={() => setPage("backtest")}>
-            新建回测
-          </Button>
-        }
-      >
-        从策略想法到可复现的研究，先核对数据，再检验判断。
-      </Heading>
-      <div className="hero-panel">
-        <div>
-          <span className="hero-kicker">YOUR LOCAL RESEARCH LAB</span>
-          <h2>
-            {latest ? "研究从清楚的边界开始。" : "从第一个可复现的实验开始。"}
-          </h2>
-          <p>
-            {latest
-              ? `当前快照覆盖 ${coverageText(latest.coverage)}。每次运行保留独立版本与执行记录。`
-              : "先初始化合成示例，走通策略、回测与账本流程，再连接真实数据并检查覆盖。"}
-          </p>
-          <div className="actions">
-            <Button
-              kind="dark"
-              icon={latest ? "arrow" : "plus"}
-              disabled={busy}
-              onClick={latest ? () => setPage("data") : demo}
-            >
-              {latest ? "检查数据覆盖" : "初始化合成示例"}
-            </Button>
-            <span className="hero-note">合成示例不构成投资证据</span>
-          </div>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <span className="art-label">EVIDENCE BEFORE CONCLUSIONS</span>
-          <svg viewBox="0 0 300 130">
-            <path
-              d="M0 105H300M0 65H300M0 25H300"
-              stroke="rgba(13,76,62,.09)"
-              fill="none"
-            />
-            <path
-              d="M5 108l30-8 25 4 30-35 28 9 24-17 28 11 30-34 28 9 31-26 31 8"
-              fill="none"
-              stroke="#237b62"
-              strokeWidth="3"
-            />
-            <path
-              d="M5 115l30-2 25-7 30-2 28-7 24 2 28-9 30 3 28-7 31-2 31-8"
-              fill="none"
-              stroke="#8cb4a6"
-              strokeWidth="2"
-              strokeDasharray="5 5"
-            />
-          </svg>
-          <small>研究流程示意 · 非回测结果</small>
-        </div>
-      </div>
-      <div className="metrics-grid">
-        <Metric
-          label="策略版本"
-          value={state.strategies.length}
-          sub="修订只增加版本"
-        />
-        <Metric
-          label="数据快照"
-          value={state.snapshots.length}
-          sub={`${state.snapshots.filter((s) => s.evidence === "verified").length} 个已核验快照`}
-        />
-        <Metric
-          label="完成运行"
-          value={completed.length}
-          sub={`${state.runs.length} 条全部运行记录`}
-        />
-        <Metric
-          label="进行中的任务"
-          value={state.tasks.filter((t) => isActive(t.status)).length}
-          sub="独立 worker · 持久记录"
-        />
-      </div>
-      <div className="two-columns">
-        <Panel
-          title="最近运行"
-          eyebrow="EXPERIMENT LOG"
-          aside={
-            <Button kind="text" onClick={() => setPage("results")}>
-              全部运行 <Icon name="arrow" size={15} />
-            </Button>
-          }
-        >
-          {state.runs.length ? (
-            <Table
-              rows={state.runs.slice(0, 5)}
-              columns={[
-                {
-                  key: "id",
-                  label: "运行",
-                  render: (v, r) => (
-                    <button className="table-link" onClick={() => viewRun(v)}>
-                      {state.strategies.find((s) => s.id === r.strategy_id)
-                        ?.name || short(v)}
-                    </button>
-                  ),
-                },
-                {
-                  key: "status",
-                  label: "状态",
-                  render: (v) => <Badge status={v} />,
-                },
-                {
-                  key: "created_at",
-                  label: "时间",
-                  render: (v) => <span className="small">{formatTime(v)}</span>,
-                },
-              ]}
-            />
-          ) : (
-            <Empty title="还没有运行记录">
-              创建策略与快照后，运行结果和失败原因都会保留在这里。
-            </Empty>
-          )}
-        </Panel>
-        <Panel title="研究前的三个检查" eyebrow="QUALITY GATES">
-          <div className="gate-list">
-            {[
-              ["01", "数据是否完整", "核对实际证券、日期、制度与公司行为。"],
-              ["02", "当时能否知道", "核对信号时点、公开时间与未来信息。"],
-              ["03", "结论能否重现", "绑定策略、快照、参数与完整试验记录。"],
-            ].map(([n, t, d]) => (
-              <div key={n}>
-                <span>{n}</span>
-                <div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Panel>
-      </div>
-      <Panel
-        title="任务动态"
-        aside={<span className="muted small">失败与未完成同样保留</span>}
-      >
-        <TaskTable tasks={state.tasks.slice(0, 6)} viewTask={viewTask} />
-      </Panel>
-    </>
-  );
-}
 function TaskTable({ tasks, viewTask }) {
   return (
     <Table
@@ -1528,7 +1576,7 @@ const defaultPythonConfig = {
   universe: ["DEMO_SH"],
   parameters: { security_id: "DEMO_SH", weight: "0.5" },
 };
-function Strategies({ state, busy, post, viewTask }) {
+function Strategies({ state, busy, post, viewTask, initialId }) {
   const [name, setName] = useState("我的均线策略");
   const [description, setDescription] = useState("");
   const [spec, setSpec] = useState(JSON.stringify(defaultSpec, null, 2));
@@ -1615,6 +1663,11 @@ function Strategies({ state, busy, post, viewTask }) {
       setMode("python");
     } else setMode("spec");
   };
+  useEffect(()=>{
+    if (!initialId) return;
+    const item=state.strategies.find(r=>r.id===initialId);
+    if(item)copy(item);else setLocalError("未在当前工作区找到这个策略版本。");
+  },[initialId]);
   const useDraft = (draft, text) => {
     setSpec(JSON.stringify(draft.suggested_spec, null, 2));
     setDraftId(draft.id);
@@ -2052,32 +2105,21 @@ function LocalChineseDraft({ busy, post, onUse }) {
     </>
   );
 }
-function DataPage({ state, busy, enqueue, demo, viewRun, post }) {
+function DataPage({ state, busy, enqueue, demo, viewRun, post, setPage }) {
   const [selected, setSelected] = useState(null);
   return (
-    <>
-      <Heading
-        eyebrow="DATA & PROVENANCE"
-        title="先了解数据，再使用数据。"
-        action={
-          <Button
-            icon="refresh"
-            disabled={busy || state.workspace?.historical_data_mode}
-            onClick={() => enqueue("/data/sample", {})}
-          >
-            验证真实代表样本
-          </Button>
-        }
-      >
-        凭据存在、连接成功、接口获准和数据完整，分别核验。
-      </Heading>
-      <Help>
-        2012 年以来全 A
-        股是建设目标。下方只展示已落地的实际覆盖；合成数据和不完整的真实样本不能代表全市场验收。
-      </Help>
+    <ResearchDataGuide state={state} section={new URLSearchParams(window.location.search).get("section")} onNavigate={setPage}>
+      <details className="guide-legacy">
+        <summary>采集快照研究的原始资料</summary>
+        <p>先用代表样本核对数据源连接、接口权限和数据完整度。提交后，可在“数据与任务”查看这次验证。</p>
+        <Button disabled={busy || state.workspace?.historical_data_mode} onClick={() => enqueue("/data/sample", {})}>验证真实代表样本</Button>
       {state.workspace?.historical_data_mode ? <Panel title="历史资料更新"><Help>本期联网更新使用已登记、限额和保留原件的更新流程。完成后在下方导入版本。旧样本采集与自动联网在此工作区停用，本地核验继续可用。</Help></Panel> : <CollectionPanel state={state} busy={busy} enqueue={enqueue} />}
+      </details>
+      <details className="guide-legacy"><summary>导入历史资料，检查证券资格与范围</summary>
       <HistoricalData state={state} busy={busy} enqueue={enqueue} ui={{ Panel, Field, Button, Help, Detail, Table }} />
       <DailyDataPanel state={state} busy={busy} enqueue={enqueue} ui={{ Panel, Field, Button, Help, Detail, DetailBrowser }} />
+      </details>
+      <details className="guide-legacy"><summary>登记来源证据，生成或审查快照</summary>
       <DataReview
         state={state}
         busy={busy}
@@ -2085,6 +2127,8 @@ function DataPage({ state, busy, enqueue, demo, viewRun, post }) {
         post={post}
         ui={{ Panel, Field, Table, Help, Button, Detail }}
       />
+      </details>
+      <details className="guide-legacy"><summary>查找已保存的数据快照、标签与使用约束</summary>
       <Panel
         title="不可变数据快照"
         aside={
@@ -2200,7 +2244,8 @@ function DataPage({ state, busy, enqueue, demo, viewRun, post }) {
           </div>
         </div>
       </Panel>
-    </>
+      </details>
+    </ResearchDataGuide>
   );
 }
 function CollectionPanel({ state, busy, enqueue }) {
@@ -2952,6 +2997,7 @@ function Results({
                   按原输入复算核对
                 </Button>
               )}
+              <ResearchReportDownload key={selectedRun.id} source="snapshot" identity={selectedRun.id} title={selectedRun.name} status={selectedRun.result?.status || selectedRun.status} />
               <Button
                 kind="secondary"
                 icon="download"
@@ -5670,262 +5716,82 @@ function ScheduleControls({ state, busy, post }) {
     </div>
   );
 }
-function Settings({ state, busy, post, enqueue, viewTask }) {
-  const [token, setToken] = useState("");
-  const [path, setPath] = useState("");
-  const tushare = state.capabilities.tushare || {};
+function Settings({ state, busy, post, viewTask, setPage, route }) {
+  if (route.section === "exports") return <WorkspaceExports route={route} setPage={setPage} />;
+  if (route.section === "tushare") return (
+    <div className="wk-stack">
+      <div><button className="table-link" onClick={() => setPage("settings")}>返回设置</button></div>
+      <TusharePull />
+    </div>
+  );
   const environment = state.environment || {};
-  const saveToken = async (e) => {
-    e.preventDefault();
-    const candidate = token;
-    setToken("");
-    await post(
-      "/credentials/tushare",
-      { token: candidate },
-      "候选凭据已验证并安全保存。各接口状态见能力矩阵。",
-    );
-  };
   return (
-    <>
-      <Heading eyebrow="CONNECTIONS & WORKSPACE" title="本机连接，明确权限。">
-        研究资料、应用和凭据分别管理。迁移后重新配置凭据，定时运行默认关闭。
-      </Heading>
-      <div className="two-columns">
-        <Panel
-          title="Tushare Pro"
-          aside={<Badge status={tushare.status || "unverified"} />}
-        >
-          <div className="connection-state">
-            <span
-              className={`connection-logo ${tushare.configured ? "ready" : ""}`}
-            >
-              T
-            </span>
-            <div>
-              <h3>{tushare.configured ? "已配置本地凭据" : "尚未配置凭据"}</h3>
-              <p>存在凭据不等于接口获准，也不等于数据完整。</p>
-            </div>
-          </div>
-          <form onSubmit={saveToken}>
-            {state.workspace?.historical_data_mode && <Help>本期沿用已有凭据，由已登记的历史更新流程采集；此处的旧联网验证和探测已停用。</Help>}
-            <Field
-              label={tushare.configured ? "验证并更换 Token" : "输入 Token"}
-              hint="只发送至当前本地服务验证，再保存到 macOS Keychain；网页不持久保存。"
-            >
-              <input
-                type="password"
-                autoComplete="off"
-                spellCheck={false}
-                required
-                value={token}
-                onChange={(e) => setToken(e.target.value)}
-                placeholder="在此粘贴 Token"
-              />
-            </Field>
-            <div className="actions">
-              <Button type="submit" disabled={busy || !token.trim() || state.workspace?.historical_data_mode}>
-                验证并安全保存
-              </Button>
-              <Button
-                kind="secondary"
-                type="button"
-                disabled={busy || state.workspace?.historical_data_mode}
-                onClick={() => enqueue("/connections/probe", {})}
-              >
-                逐接口检测
-              </Button>
-            </div>
-          </form>
-          <a
-            className="external-link"
-            href="https://tushare.pro/document/1?doc_id=39"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            官方 Token 获取说明 ↗
-          </a>
-        </Panel>
-        <Panel title="运行环境" eyebrow="LOCAL ENVIRONMENT">
-          <dl className="environment-list">
-            {[
-              ["Python", environment.python],
-              ["SQLite 实际运行库", environment.sqlite],
-              ["系统", environment.platform],
-              ["CPU 架构", environment.arch],
-              [
-                "运行方式",
-                environment.packaged ? "应用内置运行时" : "本地开发运行时",
-              ],
-              ["工作区", state.workspace?.path],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <dt>
-                  <TermLabel>{label}</TermLabel>
-                </dt>
-                <dd title={String(value || "")}>{value || "未报告"}</dd>
-              </div>
-            ))}
-          </dl>
-          {environment.checks?.length > 0 && (
-            <Detail title="查看环境检查明细" value={environment.checks} />
-          )}
-        </Panel>
+    <div className="wk-stack">
+      <header className="wk-heading">
+        <small>工作区</small>
+        <h1>设置</h1>
+      </header>
+      <div className="wk-start wk-settings-start">
+        <button onClick={() => setPage("sources")}>
+          <span><b>管理研究数据</b><small>查看已有的股票、日期和数据缺口，选择可用行情。</small></span>
+          <span aria-hidden="true">›</span>
+        </button>
+        <button onClick={() => setPage("settings", { section: "exports" })}>
+          <span><b>导出数据与研究结果</b><small>下载完整研究报告、单独的行情表，或备份工作区。</small></span>
+          <span aria-hidden="true">›</span>
+        </button>
       </div>
-      <AISettings state={state} busy={busy} post={post} viewTask={viewTask} />
-      <Panel title="接口能力矩阵">
-        {Array.isArray(tushare.interfaces) ? (
-          <>
-            <Table
-              rows={tushare.interfaces}
-              empty="尚无逐接口核验记录。点击“逐接口检测”获取实际结果。"
-              columns={[
-                {
-                  key: "name",
-                  label: "接口",
-                  render: (v, r) => (
-                    <span>
-                      {{
-                        daily: "日线行情",
-                        adj_factor: "复权因子",
-                        stk_limit: "涨跌停价格",
-                        trade_cal: "交易日历",
-                        stock_basic: "证券基本信息",
-                        suspend_d: "停复牌",
-                        dividend: "公司分红",
-                        bse_mapping: "北交代码映射",
-                        namechange: "历史名称",
-                        index_daily: "指数行情",
-                        daily_basic: "每日指标",
-                        bak_basic: "历史基本信息",
-                      }[v || r.api] || "数据接口"}
-                      <small className="muted mono"> · {v || r.api}</small>
-                    </span>
-                  ),
-                },
-                {
-                  key: "status",
-                  label: "本次检测",
-                  render: (v) => <Badge status={v} />,
-                },
-                { key: "row_count", label: "返回行数" },
-                {
-                  key: "at_limit",
-                  label: "返回上限",
-                  render: (v) =>
-                    v === true
-                      ? "触及上限 · 需继续取数"
-                      : v === false
-                        ? "本次未触及"
-                        : "未报告",
-                },
-                {
-                  key: "accepted",
-                  label: "说明",
-                  render: (v, r) =>
-                    r.status === "accepted_empty"
-                      ? "请求合法，空响应仍需核对覆盖"
-                      : v === true
-                        ? "接口已接受，覆盖另行核验"
-                        : "请求未确认可用",
-                },
-              ]}
-            />
-            <Detail
-              title="完整接口回执与校验摘要"
-              value={tushare.last_probe || tushare.interfaces}
-            />
-          </>
-        ) : (
-          <Detail
-            title="接口检测报告"
-            value={tushare.interfaces || { status: "unverified" }}
-          />
-        )}
-      </Panel>
-      <div className="two-columns">
-        <Panel title="导出研究数据包" eyebrow="PORTABLE EVIDENCE">
-          <p className="body-copy">
-            导出策略、数据快照、账本、研究规格和版本索引。数据库与引用文件在同一冻结窗口内绑定，任务完成后显示数据包路径。
+      <TusharePull />
+      <details className="wk-expert">
+        <summary>本机环境与后台</summary>
+        <div>
+          <p>
+            当前研究进程状态为
+            {statusLabels[state.worker?.status] ||
+              (state.worker?.status === "stopped" ? "已停止" : "待核实")}
+            。
           </p>
-          <Help>
-            导出可能等待当前写任务结束。数据包不包含
-            Token、虚拟环境或已启用的调度。
-          </Help>
-          <Button
-            icon="download"
-            disabled={busy}
-            onClick={() => enqueue("/migrations/export", {})}
-          >
-            创建可校验数据包
-          </Button>
-        </Panel>
-        <Panel title="导入到新工作区" eyebrow="SAFE RESTORE">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              enqueue("/migrations/import", { path });
-            }}
-          >
-            <p className="body-copy">
-              先验证文件哈希、数据库完整性与引用关系，再导入全新目录。当前工作区不会被覆盖，结果中会给出新路径。
-            </p>
-            <Field label="本机数据包的完整路径">
-              <input
-                required
-                value={path}
-                onChange={(e) => setPath(e.target.value)}
-                placeholder="/Users/你的用户名/…/研究数据包.zip"
-              />
-            </Field>
-            <Button
-              kind="secondary"
-              type="submit"
-              disabled={busy || !path.trim()}
+          <div className="wk-links">
+            <button onClick={() => setPage("data")}>查看任务与恢复</button>
+            <button
+              onClick={() => setPage("accounts", { section: "schedule" })}
             >
-              校验并导入
-            </Button>
-          </form>
-        </Panel>
-      </div>
-      <Panel title="当前能力边界">
-        <div className="three-columns">
-          <div className="guideline">
-            <h3>付费 AI</h3>
-            <Badge
-              status={
-                state.capabilities.ai?.enabled ? "available" : "unavailable"
-              }
-            />
-            <p>
-              {state.capabilities.ai?.reason ||
-                "默认关闭。缺少明确预算与外发范围时不启用。"}
-            </p>
+              查看账户调度与后台安装
+            </button>
           </div>
-          <div className="guideline">
-            <h3>定时运行</h3>
-            <Badge
-              status={
-                state.capabilities.schedule?.enabled
-                  ? "available"
-                  : "unavailable"
-              }
-            />
-            <p>
-              {state.capabilities.schedule?.reason ||
-                "默认关闭。尚未通过完整数据与自动化验收时，不提供直接启用开关。"}
-            </p>
-          </div>
-          <div className="guideline">
-            <h3>聚宽与第二台 Mac</h3>
-            <Badge status="unverified" />
-            <p>
-              凭据和目标设备稍后提供。真实平台对账、macOS 13
-              与跨机复现保留待验收。
-            </p>
-          </div>
+          <Panel title="运行环境" eyebrow="LOCAL ENVIRONMENT">
+            <dl className="environment-list">
+              {[
+                ["Python", environment.python],
+                ["SQLite 实际运行库", environment.sqlite],
+                ["系统", environment.platform],
+                ["CPU 架构", environment.arch],
+                [
+                  "运行方式",
+                  environment.packaged ? "应用内置运行时" : "本地开发运行时",
+                ],
+                ["工作区", state.workspace?.path],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <dt>
+                    <TermLabel>{label}</TermLabel>
+                  </dt>
+                  <dd title={String(value || "")}>{value || "未报告"}</dd>
+                </div>
+              ))}
+            </dl>
+            {environment.checks?.length > 0 && (
+              <Detail title="查看环境检查明细" value={environment.checks} />
+            )}
+          </Panel>
         </div>
-      </Panel>
-    </>
+      </details>
+      <details className="wk-expert">
+        <summary>AI 连接与预算</summary>
+        <AISettings state={state} busy={busy} post={post} viewTask={viewTask} />
+      </details>
+
+    </div>
   );
 }
 class ErrorBoundary extends React.Component {
@@ -5941,9 +5807,10 @@ class ErrorBoundary extends React.Component {
       <div className="fatal">
         <h1>页面未能完成显示</h1>
         <p>
-          当前记录格式与界面不兼容。请保留本地运行记录并重新载入；不会覆盖历史结果。
+          当前页面遇到显示错误。可以重新载入，或回到首页打开其他研究。
         </p>
         <button onClick={() => window.location.reload()}>重新载入</button>
+        <a href="?page=home">返回研究首页</a>
       </div>
     ) : (
       this.props.children

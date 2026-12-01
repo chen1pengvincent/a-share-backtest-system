@@ -328,3 +328,73 @@
     flex-direction: column;
   }
 }
+
+
+.v04-account-sections {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.v04-account-tablist {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px;
+  background: #eaf0e8;
+  border: 1px solid #d2dfd3;
+  border-radius: 12px;
+}
+
+.v04-account-tablist button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #3d594c;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.v04-account-tablist button:hover {
+  background: #dce7dc;
+}
+
+.v04-account-tablist button[aria-selected="true"] {
+  background: var(--green, #165c45);
+  color: white;
+  font-weight: 700;
+}
+
+.v04-account-tablist button:focus-visible {
+  outline: 2px solid #183b30;
+  outline-offset: 1px;
+}
+
+.v04-account-tabpanel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 18px;
+  min-width: 0;
+}
+
+.v04-account-tabpanel:focus-visible {
+  outline: 2px solid var(--green, #165c45);
+  outline-offset: 3px;
+}
+
+@container (max-width: 520px) {
+  .v04-account-tablist {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

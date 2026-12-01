@@ -17,6 +17,9 @@ import urllib.error
 import urllib.request
 
 
+from . import __version__
+
+
 DEFAULT_API_URL = "https://api.tushare.pro"
 TOKEN_ENV = "TUSHARE_TOKEN"
 LOCAL_TOKEN_FILENAME = ".tushare_token"
@@ -216,7 +219,7 @@ class TushareClient:
             req = urllib.request.Request(
                 self.api_url,
                 data=body,
-                headers={"Content-Type": "application/json", "User-Agent": "a-share-backtest-system/0.1.0"},
+                headers={"Content-Type": "application/json", "User-Agent": f"a-share-backtest-system/{__version__}"},
                 method="POST",
             )
             self._last_request_at = time.monotonic()

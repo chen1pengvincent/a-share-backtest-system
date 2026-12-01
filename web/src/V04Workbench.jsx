@@ -1,4 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { ResearchReportDownload } from "./ResearchReportDownload.jsx";
+import { useResearchDraft } from "./useResearchDraft.js";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, downloadJSON } from "./api.js";
 import { V04Schedule } from "./V04Schedule.jsx";
 import { V04MacroRules } from "./V04MacroRules.jsx";
@@ -150,10 +152,7 @@ const blankMacroStudy = {
   opposing_evidence: [],
   limitations: [],
   conclusion: "",
-  not_applicable: {
-    returns: "描述研究不计算交易收益",
-    trading_rule: "本研究未定义交易放行规则",
-  },
+  not_applicable: ["描述研究无交易标签、无交易成本和收益绩效"],
 };
 
 function parseJSON(text, name, array = false) {
@@ -202,7 +201,9 @@ function Field({ label: caption, hint, wide, children }) {
   return (
     <label className={`field${wide ? " wide" : ""}`}>
       <span>{caption}</span>
-      {children}
+      {React.isValidElement(children) && ["input", "textarea", "select"].includes(children.type)
+        ? React.cloneElement(children, { "aria-label": children.props["aria-label"] || caption })
+        : children}
       {hint && <small>{hint}</small>}
     </label>
   );
@@ -539,8 +540,76 @@ function DailyEvidence({ result }) {
   );
 }
 
-export function V04Workbench() {
-  const [tab, setTab] = useState("strategies");
+const ACCOUNT_SECTIONS = [
+  ["today", "按日运行"],
+  ["account", "账户与版本"],
+  ["events", "账户事件与纠错"],
+  ["schedule", "定时与后台"],
+];
+
+function AccountSections({ active, onSelect, children }) {
+  const prefix = React.useId();
+  const tabId = key => prefix + "-tab-" + key;
+  const panelId = key => prefix + "-panel-" + key;
+
+  function handleKey(event) {
+    const tabs = Array.from(event.currentTarget.querySelectorAll('[role="tab"]'));
+    const index = tabs.indexOf(event.target);
+    if (index < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
+    const count = tabs.length;
+    let next;
+    switch (event.key) {
+      case "ArrowRight": next = (index + 1) % count; break;
+      case "ArrowLeft": next = (index + count - 1) % count; break;
+      case "Home": next = 0; break;
+      case "End": next = count - 1; break;
+      case "ArrowDown":
+      case "ArrowUp": {
+        const columns = getComputedStyle(event.currentTarget).gridTemplateColumns.split(" ").length;
+        if (columns >= count) return;
+        next = (index + count + (event.key === "ArrowDown" ? columns : -columns)) % count;
+        break;
+      }
+      default: return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    onSelect(ACCOUNT_SECTIONS[next][0]);
+  }
+
+  return (
+    <div className="v04-account-sections">
+      <div className="v04-account-tablist" role="tablist" aria-label="日常工作" onKeyDown={handleKey}>
+        {ACCOUNT_SECTIONS.map(([key, name]) => (
+          <button key={key} id={tabId(key)} type="button" role="tab" aria-selected={active === key}
+            aria-controls={panelId(key)} tabIndex={active === key ? 0 : -1} onClick={() => onSelect(key)}>
+            {name}
+          </button>
+        ))}
+      </div>
+      {ACCOUNT_SECTIONS.map(([key]) => (
+        <div key={key} id={panelId(key)} className="v04-account-tabpanel" role="tabpanel"
+          aria-labelledby={tabId(key)} tabIndex={0} hidden={active !== key}>
+          {active === key && children}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function V04Workbench({initialTab, accountId: routeAccount, reportId, draftId, section, onNavigate} = {}) {
+  const [tab, setTab] = useState(initialTab || "strategies");
+  const [dailySection, setDailySection] = useState(() =>
+    ACCOUNT_SECTIONS.some(([key]) => key === section) ? section : (routeAccount ? "account" : "today"));
+  const [newStrategyId, setNewStrategyId] = useState("");
+  const [newAccountCash, setNewAccountCash] = useState("1000000");
+  const [activationId, setActivationId] = useState("");
+  const [planDataset, setPlanDataset] = useState("");
+  const [openingDataset, setOpeningDataset] = useState("");
+  const [activePlan, setActivePlan] = useState(null);
+  const [effectiveError, setEffectiveError] = useState("");
+  const macroInputActive = useRef(false);
+  const macroDraft = useResearchDraft("macro-research", draftId);
   const [state, setState] = useState(EMPTY);
   const [templates, setTemplates] = useState({});
   const [loading, setLoading] = useState(true);
@@ -578,17 +647,20 @@ export function V04Workbench() {
   const [observationText, setObservationText] = useState("");
   const [macroStudy, setMacroStudy] = useState(blankMacroStudy);
   const [macroStudyText, setMacroStudyText] = useState("");
-  const [accountId, setAccountId] = useState("");
+  const [accountId, setAccountId] = useState(routeAccount || "");
   const [newAccountId, setNewAccountId] = useState("");
   const [accountMode, setAccountMode] = useState("historical_replay");
   const [corporatePolicy, setCorporatePolicy] = useState(
     "cn_individual_a_share",
   );
   const [account, setAccount] = useState(null);
-  const [signalDate, setSignalDate] = useState("");
-  const [executionDate, setExecutionDate] = useState("");
+  const accountRef = useRef(accountId);
+  accountRef.current = accountId;
+  const [signalDate, setSignalDate] = useState(() => initialTab === "daily" ? new URLSearchParams(location.search).get("date") || "" : "");
+  const [executionDate, setExecutionDate] = useState(() => initialTab === "daily" ? new URLSearchParams(location.search).get("execution") || "" : "");
   const [macroMode, setMacroMode] = useState("independent");
   const [macroSourceId, setMacroSourceId] = useState("");
+  const [studySource, setStudySource] = useState("");
   const [macroRule, setMacroRule] = useState("");
   const [dailyResult, setDailyResult] = useState(null);
   const [report, setReport] = useState(null);
@@ -633,7 +705,7 @@ export function V04Workbench() {
         setStudy((old) =>
           old.question ? old : copy(available.study_template),
         );
-      if (available.macro_template)
+      if (available.macro_template && !initialTab && !draftId)
         setMacroStudy((old) =>
           old.question
             ? old
@@ -652,16 +724,41 @@ export function V04Workbench() {
     setSampleResult(null);
   }, [strategyId, datasetId, study.start_date]);
   useEffect(() => {
-    if (!datasetId && state.datasets.length)
-      setDatasetId(identity(state.datasets[0]));
-    if (!strategyId && state.strategies.length)
-      setStrategyId(identity(state.strategies[0]));
-    if (!accountId && state.accounts.length) {
-      setAccountId(identity(state.accounts[0]));
-      if (state.accounts[0].strategy_id)
-        setStrategyId(state.accounts[0].strategy_id);
-    }
-  }, [state, datasetId, strategyId, accountId]);
+    if (!initialTab && !datasetId && state.datasets.length === 1) setDatasetId(identity(state.datasets[0]));
+  }, [state.datasets, datasetId, initialTab]);
+  useEffect(() => {
+    let live = true;
+    if(reportId) api("/v04/runs/" + encodeURIComponent(reportId)).then(row => {if(live)setReport(row);}).catch(e => {if(live)setError(e.message);});
+    return () => { live = false; };
+  }, [reportId]);
+  useEffect(() => {
+    let live = true;
+    if(accountId) api("/v04/accounts/" + encodeURIComponent(accountId)).then(row => {if(live)setAccount(row);}).catch(e => {if(live)setError(e.message);});
+    return () => {live=false;};
+  }, [accountId]);
+  useEffect(() => {
+    let live = true;
+    setActivePlan(null);setEffectiveError("");
+    if(accountId && signalDate) api("/v04/accounts/"+encodeURIComponent(accountId)+"/effective-version?date="+encodeURIComponent(signalDate))
+      .then(row=>{if(live)setActivePlan(row);}).catch(e=>{if(live)setEffectiveError(e.message);});
+    return ()=>{live=false;};
+  }, [accountId,signalDate,activationResult]);
+  useEffect(() => {
+    let live=true;
+    if(tab==="macro" && draftId) api("/research-assets/drafts/"+encodeURIComponent(draftId)).then(row=>{
+      if(!live)return;
+      if(row.asset_type!=="macro-research")throw new Error("这份草稿不属于宏观原件研究。");
+      const e=row.editor;setObservation(e.observation || blankObservation);setObservations(e.observations || []);
+      setObservationText(e.observationText || "");setMacroStudy(e.macroStudy || blankMacroStudy);setMacroStudyText(e.macroStudyText || "");
+      macroDraft.attach(row);
+    }).catch(e=>{if(live)setError(e.message);});
+    return ()=>{live=false;};
+  }, [draftId]);
+  useEffect(() => {
+    if (!macroInputActive.current || tab!=="macro") return;
+    macroDraft.stage({observation,observations,observationText,macroStudy,macroStudyText}, macroStudy.question || observation.series || "宏观研究草稿");
+    macroInputActive.current = false;
+  }, [observation,observations,observationText,macroStudy,macroStudyText]);
   useEffect(() => {
     if (!task?.id || TERMINAL.has(task.status)) return;
     let alive = true;
@@ -685,7 +782,7 @@ export function V04Workbench() {
                   (row) => row.id === next.result?.id,
                 ) ||
                 next.result || { status: next.status, error: next.error };
-            if (alive) {
+            if (alive && next.payload.account_id === accountRef.current) {
               setAccount(current);
               setDailyResult(detail);
             }
@@ -856,8 +953,8 @@ export function V04Workbench() {
   const viewReport = (row) =>
     act(async () => {
       const value = await api(`/v04/runs/${encodeURIComponent(identity(row))}`);
-      setReport(value);
-      setTab("reports");
+      if (initialTab && onNavigate) onNavigate("v04", {tab:"reports",id:identity(row)});
+      else { setReport(value); setTab("reports"); }
       return value;
     });
   const inspectAccount = (id = accountId) =>
@@ -867,12 +964,26 @@ export function V04Workbench() {
       setAccount(value);
       return value;
     });
+  const rememberAccount = patch => {
+    if (initialTab !== "daily") return;
+    const url = new URL(window.location.href);
+    for (const [key,value] of Object.entries(patch)) {
+      if (value) url.searchParams.set(key,value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(history.state,"",url);
+  };
+  const chooseSection = section => {
+    setDailySection(section);
+    rememberAccount({section});
+  };
   const selectAccount = (id) => {
     setAccountId(id);
+    rememberAccount({id,section:dailySection});
+    setPlanDataset(""); setOpeningDataset(""); setActivePlan(null);
     setAccount(null);
     setDailyResult(null);
-    const bound = state.accounts.find((row) => row.account_id === id);
-    if (bound?.strategy_id) setStrategyId(bound.strategy_id);
+    setActivationId(""); setActivationResult(null);
   };
   const submitStudy = () => {
     let registered;
@@ -888,7 +999,7 @@ export function V04Workbench() {
     startResearch({
       type: researchType,
       dataset_id: datasetId,
-      strategy_id: strategyId || null,
+      strategy_id: researchType === "factor" ? null : strategyId,
       factor,
       study: registered,
       initial_cash: initialCash,
@@ -918,20 +1029,20 @@ export function V04Workbench() {
       : null;
 
   return (
-    <div className="v04-workbench">
+    <div className="v04-workbench" onChangeCapture={()=>{if(tab==="macro")macroInputActive.current=true;}}>
+
       <div className="page-heading">
         <div>
-          <span className="eyebrow">RESEARCH WORKBENCH · V0.4</span>
-          <h1>从证据到每日计划。</h1>
+          <h1>{initialTab ? ({strategies:"完整策略定义",research:section==="data"?"研究资料与覆盖":"按登记资料开展研究",macro:"宏观原件与研究判断",daily:"每日计划与模拟账户",reports:report?.request?.study?.question||"研究报告"})[tab] : "从证据到每日计划"}</h1>
           <p>
-            按历史时点研究，保留失败与反证；数量在发布前冻结，旧持仓由其绑定规则继续管理。
+            {({macro:"保存原始发布与修订，记录支持证据、反证与适用范围。",daily:"查看选定账户的每日发布、模拟执行和持仓归属。",reports:"按本次实际使用的资料和版本复核。",research:"用已登记的资料逐日验证问题，保留缺失和失败记录。",strategies:"可从现有模板、Python 或结构化定义保存一个版本。"})[tab]}
           </p>
         </div>
         <Button disabled={busy || loading} onClick={initialize}>
           刷新版本与结果
         </Button>
       </div>
-      <div className="v04-summary">
+      {!initialTab && <><div className="v04-summary">
         <span>
           <b>{state.datasets.length}</b> 数据版本
         </span>
@@ -957,7 +1068,7 @@ export function V04Workbench() {
             {text}
           </button>
         ))}
-      </nav>
+      </nav></>}
       {error && (
         <div role="alert" className="message error">
           <div>
@@ -978,6 +1089,7 @@ export function V04Workbench() {
           <p>{notice}</p>
         </div>
       )}
+      {tab==="macro" && macroDraft.message && <p role="status">{macroDraft.message}</p>}
       {task && (
         <div className="v04-task" role="status">
           <div>
@@ -987,6 +1099,7 @@ export function V04Workbench() {
             </span>
           </div>
           <code>{short(task.id)}</code>
+          {task.kind==="v04_research" && task.result?.id && <Button onClick={()=>viewReport({id:task.result.id})}>打开已保存的研究报告</Button>}
           {taskPercent !== null && (
             <progress max="100" value={taskPercent} aria-label="任务进度" />
           )}
@@ -1564,7 +1677,7 @@ export function V04Workbench() {
               <div className="v04-note">
                 先登记问题与已看过的历史，再运行。完整应纳范围、有效样本和缺失原因分开报告；分组标签收益不等于可交易账户净收益。
               </div>
-              <Panel title="选择资料与研究问题">
+              {section!=="data" && <Panel title="选择资料与研究问题">
                 <div className="form-grid">
                   <Field label="研究类型">
                     <select
@@ -1819,6 +1932,7 @@ export function V04Workbench() {
                   </Button>
                 </div>
               </Panel>
+              }
               <V04DataUpdates
                 datasets={list(state.datasets)}
                 task={task}
@@ -1984,6 +2098,7 @@ export function V04Workbench() {
                         );
                         return;
                       }
+                      macroInputActive.current = true;
                       setObservations([...observations, copy(observation)]);
                       setNotice(
                         "已加入本次资料清单，提交研究后与原文一起保存。",
@@ -2007,6 +2122,7 @@ export function V04Workbench() {
                       accept=".json,application/json"
                       onRead={(text) => {
                         parseJSON(text, "原件清单", true);
+                        macroInputActive.current = true;
                         setObservationText(text);
                       }}
                       onError={setError}
@@ -2014,6 +2130,7 @@ export function V04Workbench() {
                     <Button
                       onClick={() => {
                         try {
+                          macroInputActive.current = true;
                           setObservations(
                             parseJSON(observationText, "原件清单", true),
                           );
@@ -2028,6 +2145,25 @@ export function V04Workbench() {
                   </details>
                 </Panel>
                 <Panel title={`本次原件 · ${observations.length} 条`}>
+                  {state.macro_sources.length>0 && <div>
+                    <SelectRecords caption="从已保存的宏观来源载入" value={studySource} onChange={setStudySource} records={state.macro_sources} empty="选择一个来源版本"/>
+                    <Button disabled={!studySource || busy} onClick={()=>{
+                      const found=state.macro_sources.find(row=>identity(row)===studySource);
+                      if(!found)return;
+                      const key = ob => JSON.stringify([ob.series, ob.period, ob.revision]);
+                      const all = new Map(observations.map(ob => [key(ob), ob]));
+                      for (const source of found.observations) {
+                        const original = Object.fromEntries(Object.keys(blankObservation).map(k => [k, source[k]]));
+                        if (all.has(key(original)) && Object.keys(blankObservation).some(k => String(all.get(key(original))[k]) !== String(original[k]))) {
+                          setError("本次清单与保存来源含有内容不同的同名原件。请先核对指标、观察期和修订号。");
+                          return;
+                        }
+                        all.set(key(original), original);
+                      }
+                      macroInputActive.current = true;
+                      setObservations([...all.values()]);setNotice("已加入原件清单，原有资料保留。");
+                    }}>追加此来源的原件</Button>
+                  </div>}
                   <RecordTable
                     rows={observations}
                     columns={[
@@ -2045,7 +2181,7 @@ export function V04Workbench() {
                   />
                   <Button
                     disabled={!observations.length}
-                    onClick={() => setObservations([])}
+                    onClick={() => {macroInputActive.current = true; setObservations([]);}}
                   >
                     清空未提交清单
                   </Button>
@@ -2121,6 +2257,7 @@ export function V04Workbench() {
                   <Button
                     onClick={() => {
                       try {
+                        macroInputActive.current = true;
                         setMacroStudy(
                           parseJSON(macroStudyText, "宏观研究登记"),
                         );
@@ -2170,7 +2307,12 @@ export function V04Workbench() {
             </>
           )}
           {tab === "daily" && (
-            <>
+            <AccountSections active={dailySection} onSelect={chooseSection}>
+              {dailySection!=="schedule" && <Panel title="当前模拟账户"><SelectRecords caption="按账户查看" value={accountId} onChange={selectAccount} records={list(state.accounts)} empty="选择账户"/>
+                {!state.accounts.length && <p>尚无已建立的模拟账户。<Button onClick={()=>chooseSection("account")}>建立模拟账户</Button></p>}
+                {account && <p>现金 {account.cash} 元 · 持仓批次 {list(account.lots).length} · 已保留每日记录 {list(account.daily).length}</p>}
+              </Panel>}
+              {dailySection==="account" && <>
               <div className="v04-note">
                 这里是模拟账户。账户、执行日和已提交计划共用现金、股份与名额预留；卖出预计回款不能为同批买入融资。发布后不缩量、不递补。
               </div>
@@ -2186,14 +2328,14 @@ export function V04Workbench() {
                     </Field>
                     <Field label="初始现金">
                       <input
-                        value={initialCash}
-                        onChange={(e) => setInitialCash(e.target.value)}
+                        value={newAccountCash}
+                        onChange={(e) => setNewAccountCash(e.target.value)}
                       />
                     </Field>
                     <SelectRecords
                       caption="采用的入场策略版本"
-                      value={strategyId}
-                      onChange={setStrategyId}
+                      value={newStrategyId}
+                      onChange={setNewStrategyId}
                       records={list(state.strategies)}
                     />
                     <Field label="账户用途">
@@ -2256,7 +2398,7 @@ export function V04Workbench() {
                     primary
                     disabled={
                       busy ||
-                      !strategyId ||
+                      !newStrategyId ||
                       !newAccountId.trim() ||
                       (macroMode === "linked" && !macroRule)
                     }
@@ -2264,8 +2406,8 @@ export function V04Workbench() {
                       act(async () => {
                         const result = await api("/v04/accounts", {
                           account_id: newAccountId.trim(),
-                          initial_cash: initialCash,
-                          strategy_id: strategyId,
+                          initial_cash: newAccountCash,
+                          strategy_id: newStrategyId,
                           mode: accountMode,
                           micro_mode: macroMode,
                           corporate_policy: { tax_profile: corporatePolicy },
@@ -2273,7 +2415,7 @@ export function V04Workbench() {
                             ? { macro_rule_id: macroRule }
                             : {}),
                         });
-                        setAccountId(
+                        selectAccount(
                           result.account_id ||
                             identity(result) ||
                             newAccountId.trim(),
@@ -2315,6 +2457,14 @@ export function V04Workbench() {
                           <b>{label(account.mode || account.account?.mode)}</b>
                         </span>
                       </div>
+                      <h3>持仓批次</h3>
+                      <RecordTable rows={list(account.lots)} empty="当前没有持仓。"
+                        columns={[{key:"security_id",title:"股票"},{key:"quantity",title:"股数"},{key:"buy_date",title:"买入日"},
+                          {key:"strategy_version",title:"入场策略版本",render:short},{key:"exit_version",title:"退出版本",render:short}]} />
+                      <h3>尚待卖出的指令</h3>
+                      <RecordTable rows={Object.values(account.pending_sells || {})} empty="当前没有待卖指令。"
+                        columns={[{key:"security_id",title:"股票"},{key:"quantity",title:"股数"},{key:"lot_id",title:"持仓批次",render:short},
+                          {key:"status",title:"状态",render:label}]} />
                       <JsonDetail
                         title="账户完整状态与批次归属"
                         value={account}
@@ -2331,6 +2481,7 @@ export function V04Workbench() {
                 </Panel>
               </div>
               <Panel title="安排后续策略版本与暂停">
+                <p>当前账户 {accountId || "尚未选择"} · 生效日 {effectiveDate || "尚未选择"}。</p>
                 <div className="form-grid">
                   <SelectRecords
                     caption="要变更的账户"
@@ -2351,9 +2502,9 @@ export function V04Workbench() {
                   {activationAction !== "pause" && (
                     <SelectRecords
                       caption="同一规则家族内的版本"
-                      value={strategyId}
-                      onChange={setStrategyId}
-                      records={list(state.strategies)}
+                      value={activationId}
+                      onChange={setActivationId}
+                      records={list(state.strategies).filter(row=>!account || row.definition?.family_id===account.strategy_family_id)}
                     />
                   )}
                   <Field label="从哪个信号日开始生效">
@@ -2381,7 +2532,7 @@ export function V04Workbench() {
                     !accountId ||
                     !effectiveDate ||
                     !activationReason.trim() ||
-                    (activationAction !== "pause" && !strategyId)
+                    (activationAction !== "pause" && !activationId)
                   }
                   onClick={() =>
                     act(async () => {
@@ -2390,7 +2541,7 @@ export function V04Workbench() {
                         {
                           action: activationAction,
                           ...(activationAction !== "pause"
-                            ? { strategy_id: strategyId }
+                            ? { strategy_id: activationId }
                             : {}),
                           effective_date: effectiveDate,
                           reason: activationReason.trim(),
@@ -2418,7 +2569,10 @@ export function V04Workbench() {
                   />
                 )}
               </Panel>
+              </>}
+              {dailySection==="today" && <>
               <Panel title="生成并提交每日计划">
+                <p>提交对象　{accountId || "尚未选择账户"} · 信号日 {signalDate || "尚未选择"}。该日已生效的计划继续有效。</p>
                 <div className="form-grid">
                   <SelectRecords
                     caption="账户"
@@ -2426,23 +2580,19 @@ export function V04Workbench() {
                     onChange={selectAccount}
                     records={list(state.accounts)}
                   />
-                  <SelectRecords
-                    caption="用于本次新机会的策略版本"
-                    value={strategyId}
-                    onChange={setStrategyId}
-                    records={list(state.strategies)}
-                  />
+                  <div className="field"><b>该业务日生效的策略版本</b>
+                    <span>{effectiveError || (activePlan ? title(state.strategies.find(x=>identity(x)===activePlan.strategy_id))+" · "+short(activePlan.strategy_id)+(activePlan.paused?" · 暂停新增，继续已有持仓管理":"") : "先选择账户和信号日。")}</span></div>
                   <SelectRecords
                     caption="截至判断时点可用的数据版本"
-                    value={datasetId}
-                    onChange={setDatasetId}
+                    value={planDataset}
+                    onChange={setPlanDataset}
                     records={list(state.datasets)}
                   />
                   <Field label="信号日 T">
                     <input
                       type="date"
                       value={signalDate}
-                      onChange={(e) => setSignalDate(e.target.value)}
+                      onChange={(e) => {setSignalDate(e.target.value); rememberAccount({date:e.target.value});}}
                     />
                   </Field>
                   <div className="v04-note">
@@ -2472,16 +2622,16 @@ export function V04Workbench() {
                   disabled={
                     busy ||
                     !accountId ||
-                    !strategyId ||
-                    !datasetId ||
+                    !activePlan?.strategy_id ||
+                    !planDataset ||
                     !signalDate
                   }
                   onClick={() =>
                     act(async () => {
                       const result = await api("/v04/daily", {
                         account_id: accountId,
-                        strategy_id: strategyId,
-                        dataset_id: datasetId,
+                        strategy_id: activePlan.strategy_id,
+                        dataset_id: planDataset,
                         date: signalDate,
                         ...(macroSourceId
                           ? { macro_source_id: macroSourceId }
@@ -2496,6 +2646,11 @@ export function V04Workbench() {
                 </Button>
                 {dailyResult && (
                   <>
+                    {dailyResult.kind === "v04_daily" && onNavigate && (
+                      <Button onClick={() => onNavigate("picks", {record: dailyResult.id})}>
+                        查看这条记录的选股与 K 线
+                      </Button>
+                    )}
                     <DailyEvidence result={dailyResult} />
                     <JsonDetail
                       title="核对本次计划、阻断原因与提交证明"
@@ -2555,18 +2710,19 @@ export function V04Workbench() {
                 />
               </Panel>
               <Panel title="核对执行日并模拟成交">
+                <p className="v04-note">账户 {accountId || "尚未选择"} · 执行日 {executionDate || "尚未选择"}。提交后按当时市场规则核验已发布的冻结指令，成交会改变模拟账户的现金和持仓。</p>
                 <div className="form-grid">
                   <Field label="执行日 E">
                     <input
                       type="date"
                       value={executionDate}
-                      onChange={(e) => setExecutionDate(e.target.value)}
+                      onChange={(e) => {setExecutionDate(e.target.value); rememberAccount({execution:e.target.value});}}
                     />
                   </Field>
                   <SelectRecords
                     caption="用于核验成交条件的数据版本"
-                    value={datasetId}
-                    onChange={setDatasetId}
+                    value={openingDataset}
+                    onChange={setOpeningDataset}
                     records={list(state.datasets)}
                   />
                 </div>
@@ -2574,12 +2730,12 @@ export function V04Workbench() {
                   只处理该账户在此前有效提交的固定指令。开盘新信息只用于核验执行条件，不能补选、重算买量或使用同批卖出回款。
                 </p>
                 <Button
-                  disabled={busy || !accountId || !datasetId || !executionDate}
+                  disabled={busy || !accountId || !openingDataset || !executionDate}
                   onClick={() =>
                     act(async () => {
                       const result = await api("/v04/execute", {
                         account_id: accountId,
-                        dataset_id: datasetId,
+                        dataset_id: openingDataset,
                         date: executionDate,
                       });
                       setDailyResult(null);
@@ -2590,11 +2746,13 @@ export function V04Workbench() {
                   执行已冻结指令并检查账户
                 </Button>
               </Panel>
+              </>}
+              {dailySection==="events" && <>
               <Panel title="有原始依据的账户事件与纠错">
                 <V04CorporateActions
                   accountId={accountId}
-                  datasetId={datasetId}
-                  onSaved={() => selectAccount(accountId)}
+                  datasetId={openingDataset || planDataset}
+                  onSaved={() => inspectAccount(accountId)}
                 />
                 <p className="small muted">
                   分红权利确认与现金到账分别记录；送股或拆并股必须指出受影响批次。发现错误时保留原记录与复算差异，只阻断错误指令，取消不产生截止后的补发权。
@@ -2705,11 +2863,12 @@ export function V04Workbench() {
                   }}
                 />
               </Panel>
-              <V04Schedule
+              </>}
+              {dailySection==="schedule" && <V04Schedule
                 accounts={list(state.accounts)}
                 datasets={list(state.datasets)}
-              />
-            </>
+              />}
+            </AccountSections>
           )}
           {tab === "reports" && (
             <>
@@ -2869,7 +3028,8 @@ export function V04Workbench() {
                 <Panel
                   title="报告详情"
                   aside={
-                    <Button
+                    <div className="actions"><ResearchReportDownload key={identity(report)} source="v04" identity={identity(report)} title={report.request?.study?.question} status={report.status} />
+                      <Button
                       disabled={busy}
                       onClick={() =>
                         act(async () => {
@@ -2879,8 +3039,8 @@ export function V04Workbench() {
                         }, "已开始下载完整报告，完成情况请查看浏览器下载记录。")
                       }
                     >
-                      导出本份完整报告
-                    </Button>
+                      单独下载原始报告 JSON
+                    </Button></div>
                   }
                 >
                   <div className="v04-summary">

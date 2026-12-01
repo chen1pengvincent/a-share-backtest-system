@@ -253,7 +253,8 @@ def compute(panel, mode="full", *, cache=True):
     """
     if mode not in {"full", "window_restart_50"}:
         raise ValueError(mode)
-    CACHE.mkdir(exist_ok=True)
+    if cache:
+        CACHE.mkdir(exist_ok=True)
     # Cache must be keyed by the dataset as well as the KDJ mode: two panels with
     # different row counts (e.g. the full 14.1M-row dataset and a 314k-row parity
     # subset) must never share a table, otherwise row indices from one panel are

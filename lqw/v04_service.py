@@ -1305,7 +1305,7 @@ def research_task(store, task):
     return record
 
 
-def chart_data(store, run_id, security_id, basis="raw", *, strategy_version=None):
+def chart_data(store, run_id, security_id, basis="raw", *, strategy_version=None, through=None):
     if basis not in {"raw", "forward", "backward"}:
         raise ResearchBlocked("v04_chart_basis", "图表只支持原价、前复权和后复权。")
     run = store.get_document(run_id)
@@ -1332,12 +1332,13 @@ def chart_data(store, run_id, security_id, basis="raw", *, strategy_version=None
             raise ResearchBlocked("v04_chart_version", "该比较不包含所选策略版本。")
     if security_id not in dataset.securities:
         raise ResearchBlocked("v04_chart_security", "所选证券不在该研究输入内。")
-    raw_rows = [dataset.at(security_id, d) for d in dataset.calendar]
+    dates = [day for day in dataset.calendar if through is None or day <= through]
+    raw_rows = [dataset.at(security_id, d) for d in dates]
     available = [r for r in raw_rows if r and r.get("adj_factor")]
     anchor_row = available[-1] if basis == "forward" and available else available[0] if available else None
     anchor = None if basis == "raw" or anchor_row is None else {"date":anchor_row["date"],"adj_factor":anchor_row["adj_factor"]}
     rows = []
-    for day, raw in zip(dataset.calendar, raw_rows):
+    for day, raw in zip(dates, raw_rows):
         row = {"date":day, "status":"missing"}
         if raw:
             for key in ("volume", "amount", "adj_factor"):
@@ -1369,7 +1370,7 @@ def chart_data(store, run_id, security_id, basis="raw", *, strategy_version=None
 
 def state(store):
     from .v04_daily_view import daily_summary
-    runs = [{k:v for k,v in r.items() if k not in {"result", "request"}} | {"metrics": r.get("result", {}).get("metrics", {}),"correction_ids":pending_review(store,r["id"]),"review_required":bool(pending_review(store,r["id"]))} for r in store.iter_documents("v04_run")]
+    runs = [{k:v for k,v in r.items() if k not in {"result", "request"}} | {"name": r.get("request", {}).get("study", {}).get("question") or r.get("name") or r["id"],"metrics": r.get("result", {}).get("metrics", {}),"correction_ids":pending_review(store,r["id"]),"review_required":bool(pending_review(store,r["id"]))} for r in store.iter_documents("v04_run")]
     accounts = []
     for binding in store.iter_documents("v04_account_binding"):
         account = execution.get_account(store, binding["account_id"])

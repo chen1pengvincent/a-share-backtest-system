@@ -1,0 +1,219 @@
+.ex-layout {
+  display: grid;
+  grid-template-columns: minmax(185px, 0.68fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 16px;
+}
+.ex-choices {
+  display: grid;
+  gap: 6px;
+}
+.ex-choices button,
+.ex-record {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px 16px;
+  white-space: normal;
+}
+.ex-choices button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: #eaf1e6;
+  box-shadow: inset 3px 0 var(--green);
+}
+.ex-layout small {
+  display: block;
+  line-height: 1.5;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.ex-sheet {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  align-content: start;
+}
+.ex-sheet h2,
+.ex-sheet h3,
+.ex-sheet p {
+  margin: 0;
+}
+.ex-sheet label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.ex-sheet input,
+.ex-sheet select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid #bccdbd;
+  border-radius: 7px;
+  color: var(--ink);
+  background-color: var(--paper);
+  font: inherit;
+  font-weight: 400;
+}
+.ex-sheet input:focus-visible,
+.ex-sheet select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+.ex-layout .button {
+  font-size: 14px;
+  min-height: 39px;
+}
+.ex-record:hover,
+.ex-choices button:not([aria-pressed="true"]):hover {
+  background: #f0f5eb;
+}
+@media (pointer: coarse) {
+  .ex-sheet input,
+  .ex-sheet select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}
+.ex-sheet .table-link,
+.ex-sheet .button {
+  justify-self: start;
+}
+.ex-form,
+.ex-form fieldset {
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+}
+.ex-form fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.ex-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.ex-preview,
+.ex-note {
+  background: #f0f5eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.ex-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}
+.ex-downloads a,
+.ex-transfer a {
+  text-decoration: none;
+}
+.ex-record {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.ex-record span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ex-record span:last-child {
+  color: var(--green);
+  white-space: nowrap;
+}
+.ex-group {
+  display: grid;
+  gap: 8px;
+}
+.ex-sheet details {
+  margin: 0;
+}
+.ex-sheet summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--green);
+}
+.ex-sheet details[open] > summary {
+  margin-bottom: 10px;
+}
+.ex-history {
+  display: grid;
+  gap: 9px;
+}
+.ex-transfer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+.ex-transfer details,
+.ex-transfer p {
+  width: 100%;
+}
+.ex-transfer code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  user-select: all;
+}
+@media (max-width: 800px) {
+  .ex-layout {
+    grid-template-columns: 1fr;
+  }
+  .ex-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ex-choices button {
+    padding: 10px;
+  }
+}
+@media (max-width: 550px) {
+  .ex-choices {
+    grid-template-columns: 1fr;
+  }
+  .ex-fields {
+    grid-template-columns: 1fr;
+  }
+  .ex-choices button {
+    gap: 2px;
+  }
+  .ex-layout {
+    gap: 10px;
+  }
+}
+
+.research-report-download {
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+  margin-block: 8px;
+}
+.research-report-download p,
+.research-report-download small {
+  margin: 0;
+  max-width: 62em;
+  line-height: 1.5;
+  white-space: normal;
+}
+.research-report-download button {
+  font-size: 14px;
+  min-height: 40px;
+}

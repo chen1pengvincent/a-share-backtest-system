@@ -79,6 +79,8 @@ def argument_parser():
     parser = argparse.ArgumentParser()
     parser.add_argument("--opening-prints", help="经Tushare分钟成交原件核验的开盘无流动性记录")
     parser.add_argument("--registered-inputs", action="store_true", help="登记策略按当日已核实的字段依赖准备输入")
+    parser.add_argument("--research-window", nargs=3, metavar=("START", "END", "VERSION"),
+                        help="已命名的回顾观察时段，仅在该时段允许产生新风险信号")
     parser.add_argument("--start", default="2012-01-04")
     parser.add_argument("--end", default="2026-09-30")
     parser.add_argument("--tag", default="full")
@@ -187,6 +189,12 @@ def resolve_configuration(args, panel):
         config["target_order_style"] = "market_without_protection_price"
         config["target_fee_basis"] = "unrounded_reference_fees"
         config["target_quantity_basis"] = "whole_target_shares_before_lot"
+    if args.research_window:
+        from lqw.contracts import iso_date
+        window_start, window_end, version = args.research_window
+        if iso_date(window_start) > iso_date(window_end) or not version or args.rebalance_at_open:
+            raise ValueError("回顾时段无效或与开盘目标模式不兼容")
+        config["retrospective_window"] = {"start": window_start, "end": window_end, "version": version}
     if args.registered_inputs:
         config["registered_inputs"] = True
     return panel, spec, config, fast_bbi
@@ -307,6 +315,7 @@ def main(argv=None):
                       rebalance_at_open=args.rebalance_at_open, history_calendar_window=args.history_calendar_window,
                       data_requirement=requirement, corporate_evidence_gaps=corporate_evidence_gaps,
                       registered_inputs=args.registered_inputs, recorded_openings=recorded_openings,
+                      research_window=config.get("retrospective_window"),
                       joinquant_reference_fees=config.get("target_fee_basis") == "unrounded_reference_fees",
                       joinquant_target_shares=config.get("target_quantity_basis") == "whole_target_shares_before_lot")
     if not args.resume:

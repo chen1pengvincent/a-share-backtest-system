@@ -120,12 +120,13 @@ def _open_chrome(url):
     subprocess.Popen(["/usr/bin/open", "-a", "Google Chrome", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def serve(root, *, port=0, no_browser=False):
+def serve(root, *, port=0, no_browser=False, web_environment=None, browser_opener=None):
     import uvicorn
     from .app import create_app
     from .security import SessionGuard
 
-    report = environment_report(root)
+    report = web_environment if web_environment is not None else environment_report(root)
+    open_page = browser_opener or _open_chrome
     if not report["startup_ok"]:
         failed = "；".join(x["name"] + ": " + str(x["detail"]) for x in report["checks"] if not x["ok"])
         raise RuntimeError(failed)
@@ -158,7 +159,7 @@ def serve(root, *, port=0, no_browser=False):
             else:
                 raise RuntimeError("正在运行的服务未响应重新打开请求。")
             if not no_browser:
-                _open_chrome("http://" + host + "/#nonce=" + existing["nonce"])
+                open_page("http://" + host + "/#nonce=" + existing["nonce"])
             print(json.dumps({"status": "already_running", "host": host}, ensure_ascii=False))
             return
         except Exception:
@@ -166,7 +167,6 @@ def serve(root, *, port=0, no_browser=False):
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     worker = None
     thread = None
-    schedule_thread = None
     stop = threading.Event()
     original_handlers = {}
     try:
@@ -188,7 +188,11 @@ def serve(root, *, port=0, no_browser=False):
         app = create_app(store, guard, static_dir=static, environment=report)
         service = {"host": host, "pid": os.getpid(), "instance_id": store.meta("instance_id"), "nonce": guard.bootstrap_nonce}
         _write_service(service_path, service)
-        worker = subprocess.Popen(command("--workspace", store.root, "--worker"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        worker_command = command("--workspace", store.root, "--worker")
+        if web_environment is not None:
+            store.hold_previous_web_queue()
+            print(f"[ashare] 本地 Web 工作台已启动: http://{host}/#nonce={guard.bootstrap_nonce}", flush=True)
+        worker = subprocess.Popen(worker_command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         def watch():
             nonlocal worker
@@ -203,7 +207,7 @@ def serve(root, *, port=0, no_browser=False):
                             pass
                         opened = True
                         if not no_browser:
-                            _open_chrome("http://" + host + "/#nonce=" + guard.bootstrap_nonce)
+                            open_page("http://" + host + "/#nonce=" + guard.bootstrap_nonce)
                     except Exception:
                         pass
                 request = store.root / ".reopen-request"
@@ -221,17 +225,17 @@ def serve(root, *, port=0, no_browser=False):
                     if next_restart is None:
                         next_restart = time.monotonic() + 2 ** restart_count
                     if restart_count < 3 and time.monotonic() >= next_restart and not stop.is_set():
-                        worker = subprocess.Popen(command("--workspace", store.root, "--worker"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                        worker = subprocess.Popen(worker_command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                         restart_count += 1
                         next_restart = None
                 else:
                     next_restart = None
         thread = threading.Thread(target=watch, daemon=True)
         thread.start()
-        from .v04_scheduler import start_monitor
-        schedule_thread = start_monitor(store, stop)
-        from .scheduler import enqueue_daily
-        enqueue_daily(store)
+        # The process holding WorkerLock owns the periodic v0.4 account checks.
+        if web_environment is None:
+            from .scheduler import enqueue_daily
+            enqueue_daily(store)
         # Opening a local workspace must not implicitly spend provider requests.
         # Historical collection is an explicit, budgeted update operation.
         print(json.dumps({"status": "listening", "host": host, "workspace": str(store.root)}, ensure_ascii=False), flush=True)
@@ -245,8 +249,6 @@ def serve(root, *, port=0, no_browser=False):
             # replacing a crashed worker when termination was requested.
             if thread is not None:
                 thread.join(timeout=3)
-            if schedule_thread is not None:
-                schedule_thread.join(timeout=1)
             if worker and worker.poll() is None:
                 worker.terminate()
                 try:
@@ -271,6 +273,7 @@ def main():
     parser.add_argument("--historical-data-mode", action="store_true", help="本期历史资料工作区：联网只使用已登记更新流程")
     parser.add_argument("--doctor", action="store_true")
     parser.add_argument("--worker", action="store_true")
+    parser.add_argument("--research-only", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--task")
     parser.add_argument("--worker-lock-fd", type=int)
@@ -326,14 +329,14 @@ def main():
                 from .v04_scheduler import tick
                 result = tick(store)
                 print(json.dumps(result, ensure_ascii=False))
-                code = run_worker(store, drain=True)
+                code = run_worker(store, drain=True, scheduled=False)
             elif args.daily:
                 from .scheduler import enqueue_daily
                 result = enqueue_daily(store)
                 print(json.dumps(result, ensure_ascii=False))
                 code = run_worker(store, drain=True)
             else:
-                code = run_worker(store, once=args.once)
+                code = run_worker(store, once=args.once, scheduled=not args.research_only)
             raise SystemExit(code or 0)
         serve(root, port=args.port, no_browser=args.no_browser)
     except Exception as exc:

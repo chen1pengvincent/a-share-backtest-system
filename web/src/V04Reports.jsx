@@ -870,7 +870,6 @@ export function PriceTrace({ report, result, selected, onSelect, chartBase, focu
     }
     if (overlay === "bbi") {
       add("bbi", "BBI展示值");
-      add("ma60", "MA60");
     }
     if (overlay === "boll") {
       add("boll_mid", "BOLL中轨");
@@ -1003,7 +1002,7 @@ export function PriceTrace({ report, result, selected, onSelect, chartBase, focu
           <span>主图展示指标</span>
           <select aria-label="主图展示指标" value={overlay} onChange={(e) => setOverlay(e.target.value)}>
             <option value="ma">MA5 / MA20 / MA60</option>
-            <option value="bbi">BBI / MA60</option>
+            <option value="bbi">BBI</option>
             <option value="boll">布林线（20, 2）</option>
             <option value="none">不叠加</option>
           </select>

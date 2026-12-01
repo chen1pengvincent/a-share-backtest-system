@@ -105,6 +105,10 @@ class Store:
 
     @contextmanager
     def connect(self):
+        shared = getattr(self._local, "document_transaction", None)
+        if shared is not None:
+            yield shared
+            return
         db = sqlite3.connect(self.path, timeout=30)
         try:
             db.row_factory = sqlite3.Row
@@ -117,6 +121,17 @@ class Store:
                 yield db
         finally:
             db.close()
+
+    @contextmanager
+    def document_transaction(self):
+        """Publish interdependent document identities together, including existing Store callers."""
+        with self.freeze(), self.connect() as db:
+            previous = getattr(self._local, "document_transaction", None)
+            self._local.document_transaction = db
+            try:
+                yield
+            finally:
+                self._local.document_transaction = previous
 
     @contextmanager
     def freeze(self):
@@ -257,11 +272,30 @@ class Store:
         now = utcnow()
         with self.freeze(), self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
-            row = db.execute("SELECT id FROM tasks WHERE status='queued' AND cancel_requested=0 ORDER BY CASE WHEN kind IN ('v04_daily','v04_execute') THEN 0 WHEN kind='v04_update' THEN 1 ELSE 2 END,created_at,id LIMIT 1").fetchone()
+            row = db.execute("""SELECT id FROM tasks WHERE status='queued' AND cancel_requested=0
+                AND id NOT IN (SELECT value FROM json_each((SELECT value FROM meta WHERE key='web_held_tasks')))
+                ORDER BY CASE WHEN kind IN ('v04_daily','v04_execute') THEN 0 WHEN kind='v04_update' THEN 1 ELSE 2 END,created_at,id LIMIT 1""").fetchone()
             if not row:
                 return None
             identity = row[0]
             db.execute("UPDATE tasks SET status='running',started_at=?,updated_at=?,heartbeat=?,worker_id=?,message=? WHERE id=? AND status='queued'", (now, now, now, worker_id, "正在执行", identity))
+        return self.task(identity)
+
+    def hold_previous_web_queue(self):
+        """The web-only entry formerly left queued work unprocessed until explicitly started."""
+        with self.freeze(), self.connect() as db:
+            if not db.execute("SELECT 1 FROM meta WHERE key='web_held_tasks'").fetchone():
+                rows = db.execute("SELECT id FROM tasks WHERE status='queued' AND cancel_requested=0")
+                db.execute("INSERT INTO meta VALUES('web_held_tasks',?)", (canonical([r[0] for r in rows]),))
+
+    def release_web_task(self, identity):
+        with self.freeze(), self.connect() as db:
+            record = db.execute("SELECT value FROM meta WHERE key='web_held_tasks'").fetchone()
+            held = json.loads(record[0]) if record else []
+            if identity not in held:
+                raise StoreError("这项任务不在等待确认的旧队列中。")
+            held.remove(identity)
+            db.execute("UPDATE meta SET value=? WHERE key='web_held_tasks'", (canonical(held),))
         return self.task(identity)
 
     def update_task(self, identity, *, status=None, progress=None, message=None, result=None, error=None):

@@ -61,6 +61,7 @@ class DailyBacktests:
         self.python = python or sys.executable
         self.lock = threading.RLock()
         self.children = {}
+        self.closing = threading.Event()
         self.metadata = None
         self.comparison_file = SOURCE / "audit/reference/acceptance-codes.txt"
 
@@ -69,11 +70,14 @@ class DailyBacktests:
             self.metadata = json.loads((self.data / "meta.json").read_text())
         meta = self.metadata or {}
         calendar = meta.get("calendar", [])
+        known_codes = sorted({row["code"] for row in meta.get("securities", [])})
+        comparison = self.comparison_file.read_text().split() if self.comparison_file.is_file() else []
         return {"ready": bool(calendar) and all((self.data / name).is_file() for name in
                                                ("bars.npz", "day_index.npz", "corporate.json")),
                 "data_path": str(self.data), "dataset_identity": meta.get("dataset_identity"),
                 "calendar": calendar, "securities": len(meta.get("securities", [])),
-                "comparison_codes": self.comparison_file.read_text().split() if self.comparison_file.is_file() else [],
+                "comparison_codes": comparison, "known_codes": known_codes,
+                "comparison_covered": sorted(set(comparison).intersection(known_codes)),
                 "templates": [{"id": key, "name": name, "definition": json.loads(path.read_text())}
                               for key, (name, path) in TEMPLATES.items()],
                 "sample_codes": [code for code in ["601229.SH", "603218.SH", "603717.SH", "002895.SZ"] if code in {row["code"] for row in meta.get("securities", [])}],
@@ -225,7 +229,7 @@ class DailyBacktests:
         return [self.status(path.parent.name) for path in sorted(self.root.glob("*/job.json"),
                                                                key=lambda path: path.stat().st_mtime, reverse=True)][:30]
 
-    def start(self, body):
+    def start(self, body, *, identity=None, historical_window=None):
         info = self.info()
         if not info["ready"]:
             raise ResearchBlocked("daily_data_missing", "尚未找到本次真实数据，请检查本地启动配置中的数据目录。")
@@ -257,23 +261,27 @@ class DailyBacktests:
             raw = body.get("codes", "")
             if not isinstance(raw, str):
                 raise ResearchBlocked("daily_codes", "股票代码请用逗号、空格或换行分隔。")
-            codes = sorted(set(re.split(r"[\s,，;；]+", raw.strip())))
+            codes = sorted(set(filter(None,re.split(r"[\s,，;；]+", raw.strip().upper()))))
         elif universe == "all":
             codes = None
         else:
             raise ResearchBlocked("daily_universe", "请选择示例、对照股票池、全部股票或自选代码。")
         known = {item["code"] for item in self.metadata["securities"]}
-        if codes is not None and (not codes or set(codes) - known):
+        if codes == []:
+            raise ResearchBlocked("daily_codes", "所选股票范围没有可用代码，请明确选择本机覆盖的证券。")
+        if codes is not None and set(codes) - known:
             raise ResearchBlocked("daily_codes", "股票代码为空或不在当前数据中：" + ", ".join(sorted(set(codes) - known)))
         with self.lock:
             if any(job["status"] in ACTIVE for job in self.list()):
                 raise ResearchBlocked("daily_busy", "已有一项回测正在运行，请等它完成或先停止。")
-            identity = uuid.uuid4().hex
+            identity = identity or uuid.uuid4().hex
             directory = self.root / identity
             directory.mkdir()
             (directory / "strategy.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2))
             command = [self.python, "-u", str(self.runner), "--data", str(self.data), "--strategy", str(directory / "strategy.json"),
                        "--start", start, "--end", end, "--cash", str(cash), "--out", str(directory / "result"), "--tag", "run"]
+            if historical_window is not None:
+                command += ["--research-window", *historical_window]
             if profile == "jq":
                 command += ["--jq-parity", "--dividend-tax", "jq", "--quantity-mode", "jq_100"]
             else:
@@ -305,6 +313,8 @@ class DailyBacktests:
             return self._launch(job, directory)
 
     def _launch(self, job, directory):
+        if self.closing.is_set():
+            raise ResearchBlocked("daily_closing", "本地服务正在关闭。重新打开后可继续研究。")
         identity, command = job["id"], job["command"]
         log = (directory / "run.log").open("a" if job.get("resume_count") else "w")
         try:
@@ -343,24 +353,36 @@ class DailyBacktests:
         if old['status'] in ACTIVE:
             raise ResearchBlocked('daily_busy', '请先停止当前运行。')
         directory = self.directory(identity)
+        from copy import copy
+        runner = copy(self)
+        command = old.get('command', [])
+        if '--data' in command:
+            runner.data = Path(command[command.index('--data') + 1])
+            runner.metadata = None
+        if runner.info().get('dataset_identity') != old.get('dataset_identity'):
+            raise ResearchBlocked('daily_retry_data', '原始数据版本不可用，无法按原输入重跑。')
         if old.get('kind') == 'factor':
             body = {name: json.loads((directory / (name + '.json')).read_text()) for name in ('factor', 'study')}
             if (directory / 'codes.txt').is_file():
                 body['codes'] = (directory / 'codes.txt').read_text()
-            job = self.start_factor(body)
+            job = runner.start_factor(body)
         else:
             body = {key: old[key] for key in ('start', 'end', 'cash', 'profile', 'universe')}
             body.update(template='custom', strategy=json.loads((directory / 'strategy.json').read_text()), research=old.get('research', {}), execution_options=old.get('execution_options', {}))
             if (directory / 'codes.txt').is_file():
                 body['universe'] = 'custom'
                 body['codes'] = (directory / 'codes.txt').read_text()
-            job = self.start(body)
+            window = None
+            if '--research-window' in command:
+                pos = command.index('--research-window') + 1
+                window = command[pos:pos + 3]
+            job = runner.start(body, historical_window=window)
         with self.lock:
             job = json.loads((self.directory(job['id']) / 'job.json').read_text())
             job['retry_of'] = identity
             self.save(job)
         return job
-    def start_factor(self, body):
+    def start_factor(self, body, *, identity=None):
         info = self.info()
         if not info["ready"]:
             raise ResearchBlocked("factor_data", "请先配置本地历史数据。")
@@ -371,12 +393,14 @@ class DailyBacktests:
             raise ResearchBlocked("factor_dates", "请选择数据内交易日。")
         codes = None if study["scope"] == "declared_full_shsz" else sorted(set(re.split(r"[\s,，;；]+", str(body.get("codes", "")).strip())))
         known = {item["code"] for item in self.metadata["securities"]}
-        if codes is not None and (not codes or set(codes) - known):
+        if codes == []:
+            raise ResearchBlocked("daily_codes", "所选股票范围没有可用代码，请明确选择本机覆盖的证券。")
+        if codes is not None and set(codes) - known:
             raise ResearchBlocked("factor_codes", "局部研究须填写数据内的股票代码。")
         with self.lock:
             if any(job["status"] in ACTIVE for job in self.list()):
                 raise ResearchBlocked("daily_busy", "已有研究正在运行，请等待完成或先停止。")
-            identity = uuid.uuid4().hex
+            identity = identity or uuid.uuid4().hex
             directory = self.root / identity
             directory.mkdir()
             for name, value in (("factor", factor), ("study", study)):
@@ -428,6 +452,7 @@ class DailyBacktests:
             return job
 
     def close(self):
+        self.closing.set()
         for identity in list(self.children):
             self.cancel(identity)
 

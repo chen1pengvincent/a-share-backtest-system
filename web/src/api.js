@@ -93,7 +93,7 @@ export async function downloadStoredRun(identity) {
   const text = await storedRunJSON(identity);
   downloadBlob(`run-${identity}.json`, new Blob([text], { type: "application/json;charset=utf-8" }));
 }
-function downloadBlob(name, blob) {
+export function downloadBlob(name, blob) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

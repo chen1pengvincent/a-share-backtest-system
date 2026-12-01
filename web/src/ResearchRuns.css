@@ -1,0 +1,157 @@
+.rr {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+  color: var(--text, #253d3a);
+}
+.rr h1,
+.rr h2,
+.rr h3,
+.rr p {
+  margin: 0;
+}
+.rr h1 {
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.25;
+}
+.rr h2 {
+  font-size: 19px;
+}
+.rr h3 {
+  font-size: 16px;
+}
+.rr header,
+.rr .rr-section,
+.rr fieldset {
+  display: grid;
+  gap: 12px;
+}
+.rr fieldset {
+  min-width: 0;
+  border: 1px solid #dce4df;
+  border-radius: 8px;
+  padding: 14px;
+}
+.rr legend {
+  font-weight: 600;
+  padding: 0 5px;
+}
+.rr .rr-section {
+  padding: 20px;
+  background: var(--surface, #fff);
+  border: 1px solid #d9e3df;
+  border-radius: 14px;
+}
+.rr .rr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+}
+.rr .rr-label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  align-content: start;
+}
+.rr :is(input:not([type="checkbox"]), select, textarea) {
+  max-width: 100%;
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid #cad6d1;
+  border-radius: 7px;
+  background: #fff;
+  color: #243a34;
+  padding: 7px 9px;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 400;
+}
+.rr button {
+  cursor: pointer;
+}
+.rr button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.rr .rr-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rr .rr-note,
+.rr small {
+  color: #53685e;
+  font-weight: 400;
+}
+.rr .rr-alert {
+  border-left: 3px solid #a25935;
+  padding: 10px 12px;
+  background: #faf2e9;
+  color: #663f29;
+}
+.rr .rr-picks {
+  display: flex;
+  flex-wrap: wrap;
+  max-height: 160px;
+  overflow: auto;
+  gap: 6px 12px;
+  padding: 4px;
+}
+.rr .rr-picks label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: normal;
+}
+.rr .rr-tabs button {
+  background: #fff;
+  border: 1px solid #d3dfd7;
+  color: #385249;
+  border-radius: 8px;
+  padding: 8px 13px;
+}
+.rr .rr-tabs button[aria-pressed="true"] {
+  background: #174c3b;
+  color: #fff;
+}
+.rr .rr-table {
+  overflow: auto;
+  max-height: 390px;
+}
+.rr table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.rr th,
+.rr td {
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e4eae6;
+  white-space: normal;
+}
+.rr th {
+  color: #456356;
+}
+.rr td.number {
+  text-align: right;
+}
+.rr summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.rr details[open] > summary {
+  margin-bottom: 10px;
+}
+.rr pre {
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rr-chart {
+  height: 295px;
+  min-width: 0;
+}

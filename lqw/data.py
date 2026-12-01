@@ -94,7 +94,7 @@ def _business_status(code, message):
         return "business_unknown"
     if re.search(r"(?:token|TOKEN).{0,10}(?:不正确|无效|失效|错误)|(?:无效|错误).{0,6}(?:token|TOKEN)", message):
         return "credential_invalid"
-    if re.search(r"每(?:分钟|小时|天).{0,8}最多访问|访问频率|请求过于频繁|频次超", message):
+    if re.search(r"每(?:分钟|小时|天|日).{0,12}最多访问|访问频率|请求过于频繁|频次超", message):
         return "rate_limited"
     if code == 2002:
         return "permission_denied"
@@ -138,7 +138,7 @@ class TushareClient:
         import httpx
         self._token = token
         self._fields = dict(API_FIELDS if field_contract is None else field_contract)
-        if any(not isinstance(k, str) or not isinstance(v, str) or not v or len(v) > 4096
+        if any(not isinstance(k, str) or not isinstance(v, str) or not v or len(v) > 65536
                or not re.fullmatch(r"[a-zA-Z0-9_,]+", v) for k, v in self._fields.items()):
             raise DataError("INVALID_FIELD_CONTRACT")
         self._raw_sink = raw_sink
@@ -161,7 +161,7 @@ class TushareClient:
     def __exit__(self, *_):
         self.close()
 
-    def request(self, api: str, params: dict, *, limit=1000, offset=None) -> dict:
+    def request(self, api: str, params: dict, *, limit=1000, offset=None, fields=None) -> dict:
         import httpx
         if api not in self._fields or type(params) is not dict or type(limit) is not int or not 1 <= limit <= 10000:
             raise DataError("UNSUPPORTED_REQUEST")
@@ -175,7 +175,14 @@ class TushareClient:
             raise DataError("INVALID_REQUEST_PARAMETER") from None
         if len(encoded) > 4096 or self._token.encode() in encoded:
             raise DataError("INVALID_REQUEST_PARAMETER")
-        payload = {"api_name": api, "token": self._token, "params": {**params, "limit": limit}, "fields": self._fields[api]}
+        requested = self._fields[api]
+        if fields is not None:
+            if (not isinstance(fields, (list, tuple)) or not fields or
+                    any(not isinstance(name, str) for name in fields) or
+                    len(fields) != len(set(fields)) or not set(fields) <= set(requested.split(","))):
+                raise DataError("INVALID_FIELD_SELECTION")
+            requested = ",".join(fields)
+        payload = {"api_name": api, "token": self._token, "params": {**params, "limit": limit}, "fields": requested}
         if offset is not None:
             payload["params"]["offset"] = offset
         result = None
@@ -209,7 +216,7 @@ class TushareClient:
                         raise DataError("CREDENTIAL_REFLECTION")
                     if self._raw_sink is not None:
                         self._raw_sink(raw, {"api": api, "params": params, "limit": limit,
-                                            "fields": self._fields[api], "http_status": status})
+                                            "fields": requested, "http_status": status})
                     if 300 <= status < 400:
                         result = _safe_error("redirect_forbidden", api=api, attempts=attempt, http_status=status)
                     elif status == 429:
@@ -230,11 +237,17 @@ class TushareClient:
                         if code:
                             result = _safe_error(_business_status(code, value.get("msg")), api=api,
                                                  attempts=attempt, code=code)
+                            if result["status"] == "rate_limited":
+                                # Only a unit and numeric cap leave this provider diagnostic.
+                                hint = re.search(r"每(分钟|小时|天|日)[^0-9]{0,32}([1-9][0-9]{0,6})\s*次", str(value.get("msg", "")))
+                                if hint:
+                                    result["rate_hint"] = {"period": {"分钟": "minute", "小时": "hour", "天": "day", "日": "day"}[hint[1]],
+                                                           "maximum": int(hint[2])}
                         else:
                             data = value.get("data")
                             fields = data.get("fields") if isinstance(data, dict) else None
                             items = data.get("items") if isinstance(data, dict) else None
-                            expected = self._fields[api].split(",")
+                            expected = requested.split(",")
                             if not isinstance(fields, list) or len(fields) != len(set(fields)) or set(fields) != set(expected) \
                                     or not isinstance(items, list) or len(items) > limit:
                                 raise DataError("RESPONSE_SCHEMA")

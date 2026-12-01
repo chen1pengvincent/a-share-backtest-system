@@ -222,3 +222,24 @@ def test_cli_busy_worker_exit_code_is_not_silently_successful(tmp_path, monkeypa
     with pytest.raises(SystemExit) as exit:
         launcher.main()
     assert exit.value.code == 2
+
+
+@pytest.mark.parametrize("web", [True, False])
+def test_periodic_v04_checks_belong_to_single_worker(harness, monkeypatch, web):
+    def duplicate(*args, **kwargs):
+        pytest.fail("A second monitor was started outside the workspace worker lock")
+
+    monkeypatch.setattr("lqw.v04_scheduler.start_monitor", duplicate)
+    previous = harness.store.enqueue("data_collect", {"label": "prior unconfirmed task"})
+    legacy = []
+    monkeypatch.setattr("lqw.scheduler.enqueue_daily", lambda store: legacy.append(True))
+
+    def run():
+        assert len(harness.workers) == 1
+        assert "--worker" in harness.workers[0].args
+        assert "--research-only" not in harness.workers[0].args
+        assert harness.store.meta("web_held_tasks", []) == ([previous["id"]] if web else [])
+        assert legacy == ([] if web else [True])
+
+    harness.run = run
+    launcher.serve(harness.root, no_browser=True, web_environment={"startup_ok": True} if web else None)

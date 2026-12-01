@@ -253,6 +253,10 @@ def attach_routes(app, store):
                 "openings": [r for r in store.iter_documents("v04_opening") if r["account_id"] == identity],
                 "activations": [r for r in store.iter_documents("v04_activation") if r["account_id"] == identity]}
 
+    @app.get("/api/v1/v04/accounts/{identity}/effective-version")
+    def effective_version(identity: str, date: str):
+        return service.active_version(store, identity, iso_date(date))
+
     @app.post("/api/v1/v04/accounts/{identity}/activation")
     async def activation(identity: str, request: Request):
         body = await payload(request, allowed={"action", "strategy_id", "effective_date", "reason"})

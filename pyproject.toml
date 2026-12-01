@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "a-share-backtest-system"
-version = "0.1.0"
+version = "0.2.0"
 description = "A 股回测系统：填入个人 Tushare Token 即可跨平台从零构建全市场精度底座并运行的 A 股日/周线量化回测与双口径对账系统"
 readme = "README.md"
 license = "LicenseRef-Personal-NonCommercial"
@@ -20,9 +20,14 @@ web = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
     "pydantic>=2.0",
+    "httpx>=0.28,<1",
+    "pyarrow>=20,<30",
+    "arch>=7,<10",
+    "statsmodels>=0.14,<1",
 ]
 dev = [
     "pytest>=8.0",
+    "requests>=2.32,<3",
 ]
 
 [project.scripts]
@@ -34,3 +39,6 @@ packages = ["lqw"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.setuptools.package-data]
+lqw = ["tushare_catalog_data.json.gz"]

@@ -74,7 +74,8 @@ def security_rows(signature, ordinal):
     # Keep only one security in the cache, not the entire market panel.
     with np.load(signature[0], allow_pickle=False) as arrays:
         rows = np.flatnonzero(arrays['sid'] == ordinal)
-        return {key: arrays[key][rows] for key in ('date', 'open', 'high', 'low', 'close', 'volume', 'amount', 'adj_factor', 'suspended')
+        return {key: arrays[key][rows] for key in ('date', 'open', 'high', 'low', 'close', 'volume', 'amount', 'adj_factor', 'suspended',
+                                                    'daily_basic_observed', 'turnover_rate', 'pe_ttm_provider', 'pb_ratio', 'total_mv')
                 if key in arrays.files}
 
 
@@ -91,17 +92,8 @@ def selected_records(path, sid):
     return result
 
 
-def chart(output, job, configured, security_id, basis='raw'):
-    if basis not in {'raw', 'forward', 'backward'}:
-        raise ResearchBlocked('daily_chart_basis', '请选择原价、前复权或后复权。')
-    root, meta, manifest = context(output, job, configured)
-    ordinal = next((i for i, s in enumerate(meta['securities']) if s['security_id'] == security_id), None)
-    if ordinal is None:
-        raise ResearchBlocked('daily_chart_security', '所选股票不在本次保存的行情内。')
-    security = meta['securities'][ordinal]
-    arrays = security_rows(stamp(root / 'bars.npz'), ordinal)
+def market_rows(meta, security, arrays, end, basis):
     positions = {meta['calendar'][int(d)]: i for i, d in enumerate(arrays['date'])}
-    end = job['end']
     dates = [d for d in meta['calendar'] if d <= end and d >= (security.get('list_date') or meta['calendar'][0])]
     usable = [(d, i) for d, i in positions.items() if d <= end and 'adj_factor' in arrays
               and math.isfinite(float(arrays['adj_factor'][i])) and float(arrays['adj_factor'][i]) > 0]
@@ -129,6 +121,19 @@ def chart(output, job, configured, security_id, basis='raw'):
                     row[key] = str(raw * ratio) if raw is not None and ratio is not None and suspended != 1 else None
             row['status'] = 'suspended' if suspended == 1 else 'known' if all(row.get(k) for k in ('open', 'high', 'low', 'close')) else 'missing_adjustment_or_price'
         rows.append(row)
+    return rows, anchor
+
+
+def chart(output, job, configured, security_id, basis='raw'):
+    if basis not in {'raw', 'forward', 'backward'}:
+        raise ResearchBlocked('daily_chart_basis', '请选择原价、前复权或后复权。')
+    root, meta, manifest = context(output, job, configured)
+    ordinal = next((i for i, s in enumerate(meta['securities']) if s['security_id'] == security_id), None)
+    if ordinal is None:
+        raise ResearchBlocked('daily_chart_security', '所选股票不在本次保存的行情内。')
+    security = meta['securities'][ordinal]
+    arrays = security_rows(stamp(root / 'bars.npz'), ordinal)
+    rows, anchor = market_rows(meta, security, arrays, job['end'], basis)
     signals, details = [], []
     decision_path = saved_file(output, manifest, 'decisions-run.jsonl')
     if decision_path:

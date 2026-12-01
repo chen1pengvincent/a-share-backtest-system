@@ -1,4 +1,4 @@
-"""Unified cross-platform CLI entry point for A-share Backtest System V0.1.0.
+"""Unified cross-platform CLI entry point for A-share Backtest System.
 
 Commands:
   ashare doctor    — Check Python environment, curated_facts SHA-256, and Tushare permissions
@@ -259,47 +259,34 @@ def _cmd_web(args: argparse.Namespace) -> int:
         os.environ["LQW_DAILY_DATA"] = str(panel_dir)
         print(f"[ashare] Web 工作台绑定精度底座: {panel_dir}", flush=True)
     else:
-        print("[ashare] 提示: 尚未检测到已建精度底座，可先运行 `ashare setup --profile smoke30` 或 `ashare setup`。", flush=True)
+        if work_dir != DEFAULT_WORK_DIR.resolve():
+            # An explicitly isolated work directory must not inherit the checkout's saved panel.
+            os.environ.setdefault("LQW_DAILY_DATA", str(work_dir / "current"))
+        print("[ashare] 当前工作目录没有已建精度底座。可在首页生成合成练习数据，或通过设置准备真实行情。", flush=True)
 
     try:
         import uvicorn
-        from .app import create_app
-        from .security import SessionGuard
-        from .store import Store
+        from .launcher import serve
     except ImportError as exc:
-        raise SystemExit(f'启动 Web 工作台需要安装 Web 依赖（pip install -e ".[web]"）: {exc}') from exc
-
-    ws_root = Path(args.workspace).expanduser().resolve() if args.workspace else (work_dir / "web-workspace")
-    ws_root.mkdir(parents=True, exist_ok=True)
-    store = Store(ws_root, allow_standard_sqlite=True)
-    host = f"127.0.0.1:{args.port}"
-    guard = SessionGuard(host)
-    static = resolve_repo_root() / "web/dist"
+        raise SystemExit('启动 Web 工作台需要安装 Web 依赖（pip install -e ".[web]"）。') from exc
+    ws_root = Path(args.workspace).expanduser().resolve() if args.workspace else work_dir / "web-workspace"
     env_info = {
         "python": platform.python_version(),
         "platform": platform.platform(),
         "arch": platform.machine(),
         "startup_ok": True,
         "active_panel": str(panel_dir) if panel_dir else None,
+        "work_directory": str(work_dir),
         "checks": [],
     }
-    app = create_app(store, guard, static_dir=static, environment=env_info)
-    url = f"http://{host}/#nonce={guard.bootstrap_nonce}"
-    print(f"[ashare] 本地 Web 工作台已启动: {url}", flush=True)
-    if not args.no_browser:
-        try:
-            webbrowser.open(url)
-        except Exception:
-            pass
-    config = uvicorn.Config(app, host="127.0.0.1", port=args.port, log_level="warning", server_header=False)
-    uvicorn.Server(config).run()
+    serve(ws_root, port=args.port, no_browser=args.no_browser, web_environment=env_info, browser_opener=webbrowser.open)
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ashare",
-        description="A 股回测系统 V0.1.0 — 填入个人 Tushare Token 即可从零构建全市场精度底座并运行回测",
+        description=f"A 股回测系统 V{__version__} — 填入个人 Tushare Token 即可从零构建全市场精度底座并运行回测",
     )
     parser.add_argument("--version", action="version", version=f"a-share-backtest-system {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)

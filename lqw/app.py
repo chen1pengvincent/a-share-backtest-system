@@ -452,6 +452,11 @@ def create_app(store: Store, guard: SessionGuard, *, static_dir=None, environmen
         await payload(request, allowed=set())
         return store.cancel(identity)
 
+    @app.post("/api/v1/tasks/{identity}/release")
+    async def release_task(identity: str, request: Request):
+        await payload(request, allowed=set())
+        return store.release_web_task(identity)
+
     @app.post("/api/v1/tasks/{identity}/retry")
     async def retry(identity: str, request: Request):
         await payload(request, allowed=set())
@@ -700,6 +705,9 @@ def create_app(store: Store, guard: SessionGuard, *, static_dir=None, environmen
             raise ApiError("NORMALIZATION_REQUIRED", "所选版本不是资料整理报告。")
         return item
 
+    from .workbench_exports import attach_routes as attach_workspace_exports
+    attach_workspace_exports(app, store)
+
     @app.post("/api/v1/migrations/export")
     async def export(request: Request):
         await payload(request, allowed=set())
@@ -788,6 +796,18 @@ def create_app(store: Store, guard: SessionGuard, *, static_dir=None, environmen
     attach_routes(app, store)
     from .daily_backtests import attach_routes as attach_daily_backtests
     attach_daily_backtests(app, store, data=daily_data)
+    from .daily_strategy_picks import attach_routes as attach_picks_routes
+    attach_picks_routes(app, store)
+    from .research_assets import attach_routes as attach_assets
+    from .research_runs import attach_routes as attach_research
+    from .tushare_pull import attach_routes as attach_tushare
+    from .workbench_overview import attach_routes as attach_overview
+    from .research_practice import attach_routes as attach_practice
+    attach_practice(app, store)
+    attach_assets(app, store)
+    attach_research(app, store)
+    attach_tushare(app, store)
+    attach_overview(app, store, (environment or {}).get("work_directory"))
 
     static = Path(static_dir) if static_dir else Path(__file__).resolve().parents[1] / "web/dist"
     if (static / "assets").is_dir():

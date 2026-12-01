@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { api, downloadJSON } from "./api.js";
+import { formatTime } from "./contracts.js";
 
 const rows = (v) => (Array.isArray(v) ? v : []);
 const text = (v) => (v === null || v === undefined ? "—" : String(v));
@@ -84,6 +85,8 @@ export function V04Schedule({ accounts, datasets }) {
     setReason("");
   };
   const installed = state?.launchd?.installed === true;
+  const monitorResult = {disabled:"没有启用的账户", checked:"已检查到期事项", waiting:"已登记等待原因",
+    enqueued:"已登记到期任务"}[state?.monitor?.last_result];
   return (
     <section className="panel v04-schedule">
       <div className="panel-head">
@@ -172,6 +175,7 @@ export function V04Schedule({ accounts, datasets }) {
         <label className="field">
           <span>账户调度</span>
           <select
+            aria-label="账户调度"
             value={enabled ? "yes" : "no"}
             onChange={(e) => setEnabled(e.target.value === "yes")}
           >
@@ -255,7 +259,7 @@ export function V04Schedule({ accounts, datasets }) {
                   signal_end_date: signalEndDate || null,
                   end_date: endDate || null,
                 }),
-              "账户调度设置已保存；本机后台状态单独列在下方。",
+              enabled ? "已启用此账户的定时检查。服务运行期间，每 30 秒核对一次到期任务。" : "此账户已暂停定时检查。",
             )
           }
         >
@@ -268,16 +272,18 @@ export function V04Schedule({ accounts, datasets }) {
             act(
               () => api("/v04/schedule/tick", {}),
               (r) =>
-                `已按真实时间核对。${typeof r.enqueued === "number" ? `登记 ${r.enqueued} 项到期任务。` : "具体等待与阻断原因已保存。"}`,
+                "已按真实时间核对，登记 " + rows(r.enqueued).length + " 项到期任务。",
             )
           }
         >
           现在核对到期任务
         </button>
       </div>
+      {state && <p>上次自动核对　{state.monitor?.checked_at ? formatTime(state.monitor.checked_at) : "尚无记录"}
+        {state.monitor?.status === "failed" ? " · 检查失败，请查看调度记录。" : monitorResult && " · " + monitorResult}</p>}
       <h3>本机后台状态：{installed ? "已安装" : "未安装"}</h3>
       <p className="v04-note">
-        账户调度设置与本机后台运行分开管理。后台项用于在本机定时检查，实际能否运行取决于电脑开机与系统权限。安装操作会新增本机后台项，停止操作会移除它；不影响已保存的研究与账户记录。
+        工作台服务运行时，每 30 秒检查已启用账户。退出服务后，如需继续检查，可安装本机后台项，运行取决于电脑开机与系统权限。停止并移除后台项会同时暂停本工作区所有已启用账户的定时检查。
       </p>
       <div className="v04-actions">
         <button
@@ -301,7 +307,11 @@ export function V04Schedule({ accounts, datasets }) {
           onClick={() =>
             act(
               () => api("/v04/schedule/activate", {}),
-              "本机后台启用操作已完成，以刷新后的状态为准。",
+              result => {
+                if (result.installed) return "本机后台已安装。";
+                throw new Error(result.code === "schedule_not_confirmed" ? "请先明确启用至少一个账户的定时检查。" :
+                  "本机后台安装未成功，请核对系统权限与已有后台项。诊断编号 " + result.code);
+              },
             )
           }
         >
@@ -313,11 +323,14 @@ export function V04Schedule({ accounts, datasets }) {
           onClick={() =>
             act(
               () => api("/v04/schedule/deactivate", {}),
-              "本机后台停用操作已完成，以刷新后的状态为准。",
+              result => {
+                if (result.removal_confirmed) return "所有账户的定时检查已暂停，本机后台已移除。";
+                throw new Error("账户定时检查已暂停，系统尚未确认移除后台项。诊断编号 " + result.code);
+              },
             )
           }
         >
-          停止并移除本机后台
+          暂停所有定时账户并移除本机后台
         </button>
       </div>
       <h3>账户调度记录</h3>
